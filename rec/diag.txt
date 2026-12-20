@@ -1,4 +1,3 @@
-Time limit 185s outside acceptable range [1,180]
-ls: /sdcard/rec.mp4: No such file or directory
-adb: error: failed to stat remote object '/sdcard/rec.mp4': No such file or directory
-ls: cannot access 'rec.mp4': No such file or directory
+-rw------- 1 u0_a160 u0_a160 3326137 2026-12-20 15:03 /sdcard/rec.mp4
+/sdcard/rec.mp4: 1 file pulled, 0 skipped. 271.6 MB/s (3326137 bytes in 0.012s)
+-rw-r--r-- 1 runner runner 3326137 Dec 20 15:03 rec.mp4
