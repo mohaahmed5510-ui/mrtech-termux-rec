@@ -33,7 +33,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: 'adb install -r termux.apk ; adb shell settings put global window_animation_scale 0 ; adb shell settings put global transition_animation_scale 0 ; adb shell settings put global animator_duration_scale 0 ; adb shell screenrecord --time-limit 240 --bit-rate 12000000 /sdcard/rec.mp4 & REC=$! ; sleep 5 ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 ; sleep 14 ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "uname%sa" ; adb shell input keyevent 66 ; sleep 6 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%supdate%s-y" ; adb shell input keyevent 66 ; sleep 20 ; adb exec-out screencap -p > shot_pkgupdate.png ; sleep 25 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%sin%sneofetch%s-y" ; adb shell input keyevent 66 ; sleep 30 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text neofetch ; adb shell input keyevent 66 ; sleep 8 ; adb exec-out screencap -p > shot_neofetch.png ; kill -INT $REC ; wait $REC ; sleep 6 ; adb shell ls -l /sdcard/rec.mp4 ; adb pull /sdcard/rec.mp4 ./termux-raw.mp4 ; true'
+          script: 'adb install -r termux.apk ; adb shell settings put global window_animation_scale 0 ; adb shell settings put global transition_animation_scale 0 ; adb shell settings put global animator_duration_scale 0 ; adb exec-out screenrecord --output-format=h264 --time-limit 240 --bit-rate 12000000 - > termux-raw.h264 2> screenrecord.err & REC=$! ; sleep 5 ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 ; sleep 14 ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "uname%sa" ; adb shell input keyevent 66 ; sleep 6 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%supdate%s-y" ; adb shell input keyevent 66 ; sleep 20 ; adb exec-out screencap -p > shot_pkgupdate.png ; sleep 25 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%sin%sneofetch%s-y" ; adb shell input keyevent 66 ; sleep 30 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text neofetch ; adb shell input keyevent 66 ; sleep 8 ; adb exec-out screencap -p > shot_neofetch.png ; kill -INT $REC ; sleep 3 ; wait $REC ; ls -l termux-raw.h264 ; cat screenrecord.err ; ffmpeg -y -v error -f h264 -i termux-raw.h264 -c:v copy -r 30 termux-raw.mp4 ; ls -l termux-raw.mp4 ; true'
 
       - name: Upload recording
         uses: actions/upload-artifact@v4
@@ -41,6 +41,8 @@ jobs:
           name: termux-raw
           path: |
             termux-raw.mp4
+            termux-raw.h264
+            screenrecord.err
             shot_*.png
           if-no-files-found: warn
 
@@ -48,6 +50,8 @@ jobs:
         run: |
           mkdir -p rec
           cp termux-raw.mp4 rec/termux-raw.mp4 2>/dev/null || true
+          cp termux-raw.h264 rec/termux-raw.h264 2>/dev/null || true
+          cp screenrecord.err rec/screenrecord.err 2>/dev/null || true
           cp shot_*.png rec/ 2>/dev/null || true
           ls -la rec
           git config user.name "termux-recorder"
