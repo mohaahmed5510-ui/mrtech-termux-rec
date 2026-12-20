@@ -1,3 +1,3 @@
--rw------- 1 u0_a160 u0_a160 3326137 2026-12-20 15:03 /sdcard/rec.mp4
-/sdcard/rec.mp4: 1 file pulled, 0 skipped. 271.6 MB/s (3326137 bytes in 0.012s)
--rw-r--r-- 1 runner runner 3326137 Dec 20 15:03 rec.mp4
+-rw------- 1 u0_a162 u0_a162 1267918 2026-12-20 15:10 /sdcard/rec.mp4
+/sdcard/rec.mp4: 1 file pulled, 0 skipped. 194.4 MB/s (1267918 bytes in 0.006s)
+-rw-r--r-- 1 runner runner 1267918 Dec 20 15:10 rec.mp4
