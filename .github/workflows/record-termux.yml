@@ -24,10 +24,15 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           ffmpeg -version | head -1
 
-      - name: Fetch Termux APK (x86_64, official GitHub release)
+      - name: Fetch Termux APK and write the Termux settings script
         run: |
           curl -sSL -o termux.apk 'https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3%2Bgithub-debug_x86_64.apk'
           ls -l termux.apk
+          cat > setup-termux.sh <<'SH'
+          run-as com.termux sh -c 'mkdir -p files/home/.termux && printf "fontsize=30\nextra-keys = []\n" > files/home/.termux/termux.properties && cat files/home/.termux/termux.properties'
+          am force-stop com.termux
+          SH
+          cat setup-termux.sh
 
       - name: Boot emulator, install Termux, capture the screen
         uses: reactivecircus/android-emulator-runner@v2
@@ -38,7 +43,7 @@ jobs:
           profile: pixel_2
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: 'adb install -r termux.apk ; adb shell wm size 720x1280 ; adb shell wm density 480 ; adb shell settings put global window_animation_scale 0 ; adb shell settings put global transition_animation_scale 0 ; adb shell settings put global animator_duration_scale 0 ; mkdir -p frames ; S=$(date +%s) ; ( i=0 ; while true ; do i=$((i+1)) ; adb exec-out screencap -p > frames/$(printf %05d $i).png ; done ) & LOOP=$! ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 ; sleep 16 ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "uname%sa" ; adb shell input keyevent 66 ; sleep 7 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%supdate%s-y" ; adb shell input keyevent 66 ; sleep 45 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%sin%sneofetch%s-y" ; adb shell input keyevent 66 ; sleep 35 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text neofetch ; adb shell input keyevent 66 ; sleep 15 ; kill $LOOP ; sleep 1 ; E=$(date +%s) ; N=$(ls frames | wc -l) ; D=$((E-S)) ; echo "frames=$N seconds=$D" > diag.txt ; FPS=$(python3 -c "print(round($N/$D,2))") ; echo "fps=$FPS" >> diag.txt ; ffmpeg -y -v error -framerate $FPS -i frames/%05d.png -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p rec.mp4 >> diag.txt 2>&1 ; ls -l rec.mp4 >> diag.txt ; true'
+          script: 'adb install -r termux.apk ; adb push setup-termux.sh /data/local/tmp/s.sh ; adb shell sh /data/local/tmp/s.sh ; adb shell wm size 720x1280 ; adb shell wm density 360 ; adb shell settings put global window_animation_scale 0 ; adb shell settings put global transition_animation_scale 0 ; adb shell settings put global animator_duration_scale 0 ; mkdir -p frames ; S=$(date +%s) ; ( i=0 ; while true ; do i=$((i+1)) ; adb exec-out screencap -p > frames/$(printf %05d $i).png ; done ) & LOOP=$! ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 ; sleep 16 ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "uname%sa" ; adb shell input keyevent 66 ; sleep 7 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%supdate%s-y" ; adb shell input keyevent 66 ; sleep 45 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text "pkg%sin%sneofetch%s-y" ; adb shell input keyevent 66 ; sleep 35 ; adb shell input text clear ; adb shell input keyevent 66 ; sleep 2 ; adb shell input text neofetch ; adb shell input keyevent 66 ; sleep 15 ; kill $LOOP ; sleep 1 ; E=$(date +%s) ; N=$(ls frames | wc -l) ; D=$((E-S)) ; echo "frames=$N seconds=$D" > diag.txt ; FPS=$(python3 -c "print(round($N/$D,2))") ; echo "fps=$FPS" >> diag.txt ; ffmpeg -y -v error -framerate $FPS -i frames/%05d.png -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p rec.mp4 >> diag.txt 2>&1 ; ls -l rec.mp4 >> diag.txt ; true'
 
       - name: Upload capture
         uses: actions/upload-artifact@v4
