@@ -1,3 +1,3 @@
-frames=1334 seconds=142
-fps=9.39
--rw-r--r-- 1 runner runner 1000347 Dec 20 15:16 rec.mp4
+frames=862 seconds=145
+fps=5.94
+-rw-r--r-- 1 runner runner 1631651 Dec 20 15:26 rec.mp4
