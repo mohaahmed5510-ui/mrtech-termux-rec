@@ -1,37 +1,42 @@
 package:com.termux
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
-    firstInstallTime=2026-12-21 20:33:58
+    firstInstallTime=2026-12-21 20:45:24
 Physical size: 1080x1920
 Override size: 720x1280
 11
 dumps:
-total 212
--rw-r--r-- 1 runner runner 12445 Dec 21 20:32 01_chrome_download.xml
--rw-r--r-- 1 runner runner 12445 Dec 21 20:33 02_download_done.xml
--rw-r--r-- 1 runner runner 34653 Dec 21 20:33 03_notification.xml
--rw-r--r-- 1 runner runner 11213 Dec 21 20:33 04_unknown_sources_chrome.xml
--rw-r--r-- 1 runner runner 11212 Dec 21 20:33 05_chrome_allowed.xml
--rw-r--r-- 1 runner runner 11219 Dec 21 20:33 06_files_allowed.xml
--rw-r--r-- 1 runner runner 22564 Dec 21 20:34 07_installer_prompt.xml
--rw-r--r-- 1 runner runner 22564 Dec 21 20:34 08_installing.xml
--rw-r--r-- 1 runner runner 22564 Dec 21 20:34 09_installed.xml
--rw-r--r-- 1 runner runner  8683 Dec 21 20:34 10_first_open.xml
--rw-r--r-- 1 runner runner  8683 Dec 21 20:35 12_terminal_ready.xml
--rw-r--r-- 1 runner runner  8646 Dec 21 20:35 13_keyboard.xml
+total 196
+-rw-r--r-- 1 runner runner 11367 Dec 21 20:44 01_chrome_download.xml
+-rw-r--r-- 1 runner runner 11367 Dec 21 20:44 02_download_done.xml
+-rw-r--r-- 1 runner runner 37116 Dec 21 20:44 03_notification.xml
+-rw-r--r-- 1 runner runner 11213 Dec 21 20:44 04_unknown_sources_chrome.xml
+-rw-r--r-- 1 runner runner 11212 Dec 21 20:44 05_chrome_allowed.xml
+-rw-r--r-- 1 runner runner 11219 Dec 21 20:45 06_files_allowed.xml
+-rw-r--r-- 1 runner runner  5933 Dec 21 20:45 06_installer_prompt.xml
+-rw-r--r-- 1 runner runner  5893 Dec 21 20:45 07_installing.xml
+-rw-r--r-- 1 runner runner  5893 Dec 21 20:45 08_installed.xml
+-rw-r--r-- 1 runner runner 12261 Dec 21 20:45 09_app_drawer.xml
+-rw-r--r-- 1 runner runner  8683 Dec 21 20:46 10_first_open.xml
+-rw-r--r-- 1 runner runner  8683 Dec 21 20:46 11_bootstrap_done.xml
+-rw-r--r-- 1 runner runner  8683 Dec 21 20:46 12_terminal_ready.xml
+-rw-r--r-- 1 runner runner  8646 Dec 21 20:46 13_keyboard.xml
+-rw-r--r-- 1 runner runner  8646 Dec 21 20:46 14_command_output.xml
 
 shots:
-total 984
--rw-r--r-- 1 runner runner  58171 Dec 21 20:32 01_chrome_download.png
--rw-r--r-- 1 runner runner  58171 Dec 21 20:32 02_download_done.png
--rw-r--r-- 1 runner runner  85654 Dec 21 20:33 03_notification.png
--rw-r--r-- 1 runner runner  84538 Dec 21 20:33 04_unknown_sources_chrome.png
--rw-r--r-- 1 runner runner  86195 Dec 21 20:33 05_chrome_allowed.png
--rw-r--r-- 1 runner runner  51896 Dec 21 20:34 07_installer_prompt.png
--rw-r--r-- 1 runner runner  52235 Dec 21 20:34 08_installing.png
--rw-r--r-- 1 runner runner  52235 Dec 21 20:34 09_installed.png
--rw-r--r-- 1 runner runner  89604 Dec 21 20:34 10_first_open.png
--rw-r--r-- 1 runner runner  89604 Dec 21 20:34 11_bootstrap.png
--rw-r--r-- 1 runner runner  89647 Dec 21 20:35 12_terminal_ready.png
--rw-r--r-- 1 runner runner 102264 Dec 21 20:35 13_keyboard.png
--rw-r--r-- 1 runner runner  89647 Dec 21 20:35 14_keyboard_closed.png
+total 1208
+-rw-r--r-- 1 runner runner  34730 Dec 21 20:44 01_chrome_download.png
+-rw-r--r-- 1 runner runner  35233 Dec 21 20:44 02_download_done.png
+-rw-r--r-- 1 runner runner  76578 Dec 21 20:44 03_notification.png
+-rw-r--r-- 1 runner runner  84920 Dec 21 20:44 04_unknown_sources_chrome.png
+-rw-r--r-- 1 runner runner  86638 Dec 21 20:44 05_chrome_allowed.png
+-rw-r--r-- 1 runner runner  59583 Dec 21 20:45 06_installer_prompt.png
+-rw-r--r-- 1 runner runner  53324 Dec 21 20:45 07_installing.png
+-rw-r--r-- 1 runner runner  54518 Dec 21 20:45 08_installed.png
+-rw-r--r-- 1 runner runner 128222 Dec 21 20:45 09_app_drawer.png
+-rw-r--r-- 1 runner runner  89532 Dec 21 20:45 10_first_open.png
+-rw-r--r-- 1 runner runner  89571 Dec 21 20:46 11_bootstrap_done.png
+-rw-r--r-- 1 runner runner  89571 Dec 21 20:46 12_terminal_ready.png
+-rw-r--r-- 1 runner runner 102172 Dec 21 20:46 13_keyboard.png
+-rw-r--r-- 1 runner runner 111311 Dec 21 20:46 14_command_output.png
+-rw-r--r-- 1 runner runner 110696 Dec 21 20:46 15_keyboard_closed.png
