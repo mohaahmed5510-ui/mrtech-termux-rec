@@ -1,31 +1,33 @@
 package:com.termux
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
-    firstInstallTime=2026-12-21 22:34:17
+    firstInstallTime=2026-12-21 22:46:00
 Physical size: 1080x1920
 Override size: 720x1280
 11
 extra keys row1: ESC / - HOME UP END PGUP ; row2: TAB CTRL ALT LEFT DOWN RIGHT PGDN (source: dumps/04a_bar.xml)
 dumps:
-total 100
--rw-r--r-- 1 runner runner  8683 Dec 21 22:34 01_ui_terminal_clean.xml
--rw-r--r-- 1 runner runner  8683 Dec 21 22:35 03_ui_command_output.xml
--rw-r--r-- 1 runner runner  8646 Dec 21 22:34 04a_bar.xml
--rw-r--r-- 1 runner runner 19538 Dec 21 22:35 05_ui_drawer.xml
--rw-r--r-- 1 runner runner 19538 Dec 21 22:36 06_ui_sessions.xml
--rw-r--r-- 1 runner runner  8646 Dec 21 22:35 25_example_ctrl_c_after.xml
--rw-r--r-- 1 runner runner  8646 Dec 21 22:35 27_example_up_after.xml
+total 104
+-rw-r--r-- 1 runner runner  8683 Dec 21 22:46 01_ui_terminal_clean.xml
+-rw-r--r-- 1 runner runner  8683 Dec 21 22:46 03_ui_command_output.xml
+-rw-r--r-- 1 runner runner  8646 Dec 21 22:46 04a_bar.xml
+-rw-r--r-- 1 runner runner  8683 Dec 21 22:47 05a_drawer_swipe.xml
+-rw-r--r-- 1 runner runner 12354 Dec 21 22:47 05b_drawer_menu.xml
+-rw-r--r-- 1 runner runner 12354 Dec 21 22:47 06_ui_sessions.xml
+-rw-r--r-- 1 runner runner  8646 Dec 21 22:47 25_example_ctrl_c_after.xml
+-rw-r--r-- 1 runner runner  8646 Dec 21 22:47 27_example_up_after.xml
 
 shots:
-total 864
--rw-r--r-- 1 runner runner  92651 Dec 21 22:34 01_ui_terminal_clean.png
--rw-r--r-- 1 runner runner  91952 Dec 21 22:35 03_ui_command_output.png
--rw-r--r-- 1 runner runner 102293 Dec 21 22:34 04_ui_extrakeys_bar.png
--rw-r--r-- 1 runner runner  39323 Dec 21 22:35 05_ui_drawer.png
--rw-r--r-- 1 runner runner  39323 Dec 21 22:35 06_ui_sessions.png
--rw-r--r-- 1 runner runner 103174 Dec 21 22:34 22_example_tab_before.png
--rw-r--r-- 1 runner runner 103507 Dec 21 22:34 23_example_tab_after.png
--rw-r--r-- 1 runner runner  72713 Dec 21 22:35 24_example_ctrl_c_before.png
--rw-r--r-- 1 runner runner  73588 Dec 21 22:35 25_example_ctrl_c_after.png
--rw-r--r-- 1 runner runner  73698 Dec 21 22:35 26_example_up_before.png
--rw-r--r-- 1 runner runner  74897 Dec 21 22:35 27_example_up_after.png
+total 976
+-rw-r--r-- 1 runner runner  93302 Dec 21 22:46 01_ui_terminal_clean.png
+-rw-r--r-- 1 runner runner  92567 Dec 21 22:46 03_ui_command_output.png
+-rw-r--r-- 1 runner runner 103094 Dec 21 22:46 04_ui_extrakeys_bar.png
+-rw-r--r-- 1 runner runner  43313 Dec 21 22:47 05a_drawer_swipe.png
+-rw-r--r-- 1 runner runner  71900 Dec 21 22:47 05b_drawer_menu.png
+-rw-r--r-- 1 runner runner  71900 Dec 21 22:47 06_ui_sessions.png
+-rw-r--r-- 1 runner runner 103972 Dec 21 22:46 22_example_tab_before.png
+-rw-r--r-- 1 runner runner 104273 Dec 21 22:46 23_example_tab_after.png
+-rw-r--r-- 1 runner runner  72471 Dec 21 22:47 24_example_ctrl_c_before.png
+-rw-r--r-- 1 runner runner  73490 Dec 21 22:47 25_example_ctrl_c_after.png
+-rw-r--r-- 1 runner runner  73584 Dec 21 22:47 26_example_up_before.png
+-rw-r--r-- 1 runner runner  74795 Dec 21 22:47 27_example_up_after.png
