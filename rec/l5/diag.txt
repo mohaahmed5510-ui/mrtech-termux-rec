@@ -1,0 +1,30 @@
+NO_TERMUX
+Physical size: 1080x1920
+Override size: 720x1280
+11
+extra keys row1: ESC / - HOME UP END PGUP ; row2: TAB CTRL ALT LEFT DOWN RIGHT PGDN (source: dumps/04a_bar.xml)
+
+dumps:
+total 108
+-rw-r--r-- 1 runner runner 12671 Dec 21 21:56 00_launch.xml
+-rw-r--r-- 1 runner runner 11863 Dec 21 21:56 01_ui_terminal_clean.xml
+-rw-r--r-- 1 runner runner  6538 Dec 21 21:57 03_ui_command_output.xml
+-rw-r--r-- 1 runner runner 12734 Dec 21 21:56 04a_bar.xml
+-rw-r--r-- 1 runner runner 11863 Dec 21 21:57 05_ui_drawer.xml
+-rw-r--r-- 1 runner runner 11863 Dec 21 21:58 06_ui_sessions.xml
+-rw-r--r-- 1 runner runner 12734 Dec 21 21:57 25_example_ctrl_c_after.xml
+-rw-r--r-- 1 runner runner 12734 Dec 21 21:57 27_example_up_after.xml
+
+shots:
+total 1384
+-rw-r--r-- 1 runner runner 138029 Dec 21 21:56 01_ui_terminal_clean.png
+-rw-r--r-- 1 runner runner 258501 Dec 21 21:57 03_ui_command_output.png
+-rw-r--r-- 1 runner runner  47846 Dec 21 21:56 04_ui_extrakeys_bar.png
+-rw-r--r-- 1 runner runner 122925 Dec 21 21:57 05_ui_drawer.png
+-rw-r--r-- 1 runner runner 122925 Dec 21 21:57 06_ui_sessions.png
+-rw-r--r-- 1 runner runner  45658 Dec 21 21:57 22_example_tab_before.png
+-rw-r--r-- 1 runner runner  45658 Dec 21 21:57 23_example_tab_after.png
+-rw-r--r-- 1 runner runner 256966 Dec 21 21:57 24_example_ctrl_c_before.png
+-rw-r--r-- 1 runner runner  45658 Dec 21 21:57 25_example_ctrl_c_after.png
+-rw-r--r-- 1 runner runner 256966 Dec 21 21:57 26_example_up_before.png
+-rw-r--r-- 1 runner runner  45658 Dec 21 21:57 27_example_up_after.png
