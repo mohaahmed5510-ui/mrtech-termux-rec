@@ -32,3 +32,6 @@ total 932
 DRAWER_MODE=props
 DRAWER_OPEN_1=yes
 DRAWER_OPEN_2=yes
+G=none
+MODE=props
+DRAWER_KEY=yes
