@@ -29,3 +29,4 @@ total 932
 -rw-r--r-- 1 runner runner  71969 Dec 21 23:10 25_example_ctrl_c_after.png
 -rw-r--r-- 1 runner runner  72065 Dec 21 23:10 26_example_up_before.png
 -rw-r--r-- 1 runner runner  73242 Dec 21 23:10 27_example_up_after.png
+DRAWER_MODE=props
