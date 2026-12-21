@@ -1,0 +1,64 @@
+name: record-l5-drawer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  drawer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch the official F-Droid APK (Termux 0.118.3, versionCode 1002)
+        run: |
+          curl -sSL -o termux.apk 'https://f-droid.org/repo/com.termux_1002.apk'
+          ls -l termux.apk
+          sha256sum termux.apk
+
+      - name: DRAWER extra key is only a last resort
+        run: |
+          echo 'extra-keys = [["ESC","/","-","HOME","UP","END","PGUP","DRAWER"],["TAB","CTRL","ALT","LEFT","DOWN","RIGHT","PGDN"]]' > termux.properties
+          cat termux.properties
+
+      - name: Boot the emulator and re-shoot the drawer and the sessions list
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: 'set -x ; mkdir -p shots dumps ; shot() { adb exec-out screencap -p > shots/$1.png || true ; } ; dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 ; adb pull /sdcard/u.xml dumps/$1.xml >/dev/null 2>&1 || true ; } ; tap() { adb shell input tap $1 $2 ; sleep ${3:-2} ; } ; taptext() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 ; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1 ; B=$(sed -n "s/.*text=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]\".*/\1 \2 \3 \4/p" /tmp/u.xml | tail -1) ; if [ -n "$B" ] ; then set -- $B ; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) ; echo TAPPED_TEXT $1 $2 $3 $4 ; fi ; } ; chk() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 ; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1 ; grep -qi "NEW SESSION" /tmp/u.xml ; } ; sw() { adb shell input swipe $1 $2 $3 $4 $5 ; sleep 3 ; chk ; } ; swipeopen() { if sw 2 300 520 300 250 ; then echo SW1_OK ; return 0 ; fi ; if sw 1 250 600 250 180 ; then echo SW2_OK ; return 0 ; fi ; if sw 3 350 560 350 300 ; then echo SW3_OK ; return 0 ; fi ; return 1 ; } ; adb shell wm size 720x1280 ; adb shell wm density 360 ; for k in window_animation_scale transition_animation_scale animator_duration_scale ; do adb shell settings put global $k 0 ; done ; adb install -r termux.apk ; sleep 3 ; adb shell pm list packages | grep termux ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 ; sleep 8 ; tap 360 400 3 ; shot 04b_pre ; if swipeopen ; then echo DRAWER_MODE=swipe > dm.txt ; shot 05_ui_drawer ; dump 05_ui_drawer ; taptext "NEW SESSION" 6 ; swipeopen ; shot 06_ui_sessions ; dump 06_ui_sessions ; else echo DRAWER_MODE=props > dm.txt ; adb root ; sleep 4 ; adb shell mkdir -p /data/data/com.termux/files/home/.termux ; adb push termux.properties /data/data/com.termux/files/home/.termux/termux.properties ; U=$(adb shell stat -c %u /data/data/com.termux | tr -d "\r") ; adb shell chown -R $U:$U /data/data/com.termux/files/home/.termux ; adb shell am force-stop com.termux ; sleep 2 ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 ; sleep 8 ; tap 360 400 3 ; tap 669 519 4 ; taptext "KEYBOARD" 3 ; sleep 2 ; shot 05_ui_drawer ; dump 05_ui_drawer ; taptext "NEW SESSION" 6 ; tap 669 519 4 ; taptext "KEYBOARD" 3 ; sleep 2 ; shot 06_ui_sessions ; dump 06_ui_sessions ; fi ; adb shell pm list packages | grep termux > diag.txt || echo NO_TERMUX >> diag.txt ; adb shell dumpsys package com.termux | grep -E "versionName|versionCode|firstInstallTime" >> diag.txt || true ; ls -l shots dumps >> diag.txt ; true'
+
+      - name: Upload the re-shoot
+        uses: actions/upload-artifact@v4
+        with:
+          name: l5-drawer-reshoot
+          path: |
+            shots/
+            dumps/
+            dm.txt
+            diag.txt
+          if-no-files-found: warn
+
+      - name: Publish only the two re-shot pictures
+        run: |
+          cp shots/05_ui_drawer.png shots/06_ui_sessions.png rec/l5/shots/
+          cp dumps/05_ui_drawer.xml dumps/06_ui_sessions.xml rec/l5/dumps/ 2>/dev/null || true
+          cat dm.txt >> rec/l5/diag.txt 2>/dev/null || true
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l5
+          git commit -m "l5 drawer reshoot $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
