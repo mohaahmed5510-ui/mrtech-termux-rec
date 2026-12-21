@@ -30,3 +30,5 @@ total 932
 -rw-r--r-- 1 runner runner  72065 Dec 21 23:10 26_example_up_before.png
 -rw-r--r-- 1 runner runner  73242 Dec 21 23:10 27_example_up_after.png
 DRAWER_MODE=props
+DRAWER_OPEN_1=yes
+DRAWER_OPEN_2=yes
