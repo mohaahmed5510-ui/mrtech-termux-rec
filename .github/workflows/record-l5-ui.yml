@@ -1,0 +1,83 @@
+name: record-l5-ui
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch the official F-Droid APK (Termux 0.118.3, versionCode 1002)
+        run: |
+          curl -sSL -o termux.apk 'https://f-droid.org/repo/com.termux_1002.apk'
+          ls -l termux.apk
+          sha256sum termux.apk | tee apk.sha256
+
+      - name: Boot emulator, drive the Termux UI and the extra keys
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: 'set -x ; mkdir -p shots dumps ; shot() { adb exec-out screencap -p > shots/$1.png || true ; } ; dump() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 ; adb pull /sdcard/u.xml dumps/$1.xml >/dev/null 2>&1 || true ; } ; tap() { adb shell input tap $1 $2 ; sleep ${3:-2} ; } ; back() { adb shell input keyevent 4 ; sleep 1 ; } ; home() { adb shell input keyevent 3 ; sleep 3 ; } ; taptext() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1 ; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null 2>&1 ; B=$(sed -n "s/.*text=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]\".*/\1 \2 \3 \4/p" /tmp/u.xml | tail -1) ; if [ -n "$B" ] ; then set -- $B ; adb shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) ; echo TAPPED_TEXT $1 $2 $3 $4 ; fi ; } ; key() { case "$1" in q) X=75 ;; w) X=146 ;; e) X=217 ;; r) X=288 ;; t) X=359 ;; y) X=430 ;; u) X=501 ;; i) X=572 ;; o) X=643 ;; p) X=700 ;; a) X=146 ;; s) X=217 ;; d) X=288 ;; f) X=359 ;; g) X=430 ;; h) X=501 ;; j) X=572 ;; k) X=643 ;; l) X=700 ;; space) X=360 ;; enter) X=660 ;; esac ; case "$1" in a|s|d|f|g|h|j|k|l) Y=1004 ;; space|enter) Y=1226 ;; *) Y=896 ;; esac ; adb shell input tap $X $Y ; sleep 0.6 ; } ; xkey() { case "$1" in esc) X=56 ; Y=519 ;; slash) X=157 ; Y=519 ;; dash) X=258 ; Y=519 ;; home) X=359 ; Y=519 ;; up) X=460 ; Y=519 ;; end) X=562 ; Y=519 ;; pgup) X=663 ; Y=519 ;; tab) X=56 ; Y=603 ;; ctrl) X=157 ; Y=603 ;; alt) X=258 ; Y=603 ;; left) X=359 ; Y=603 ;; down) X=460 ; Y=603 ;; right) X=562 ; Y=603 ;; pgdn) X=663 ; Y=603 ;; esac ; adb shell input tap $X $Y ; sleep 0.8 ; } ; adb shell wm size 720x1280 ; adb shell wm density 360 ; for k in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $k 0; done ; home ; adb shell input swipe 360 1150 360 300 400 ; sleep 4 ; taptext "Termux" 8 ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 ; sleep 3 ; dump 00_launch ; shot 01_ui_terminal_clean ; dump 01_ui_terminal_clean ; tap 360 400 3 ; dump 04a_bar ; shot 04_ui_extrakeys_bar ; key l ; key s ; key enter ; sleep 2 ; back ; sleep 1 ; shot 03_ui_command_output ; dump 03_ui_command_output ; tap 360 400 2 ; key e ; key c ; key h ; sleep 1 ; shot 22_example_tab_before ; xkey tab ; sleep 1 ; shot 23_example_tab_after ; key h ; key i ; key enter ; sleep 2 ; back ; sleep 1 ; tap 360 400 2 ; key y ; key e ; key s ; key enter ; sleep 3 ; shot 24_example_ctrl_c_before ; xkey ctrl ; sleep 1 ; key c ; sleep 1 ; shot 25_example_ctrl_c_after ; dump 25_example_ctrl_c_after ; key enter ; sleep 1 ; shot 26_example_up_before ; xkey up ; sleep 1 ; shot 27_example_up_after ; dump 27_example_up_after ; back ; sleep 1 ; adb shell input swipe 2 600 550 600 300 ; sleep 3 ; shot 05_ui_drawer ; dump 05_ui_drawer ; taptext "NEW SESSION" 5 ; adb shell input swipe 2 600 550 600 300 ; sleep 3 ; shot 06_ui_sessions ; dump 06_ui_sessions ; adb shell input swipe 600 600 2 600 300 ; sleep 2 ; adb shell pm list packages | grep termux > diag.txt || echo NO_TERMUX >> diag.txt ; adb shell dumpsys package com.termux | grep -E "versionName|versionCode|firstInstallTime" >> diag.txt || true ; adb shell wm size >> diag.txt ; adb shell getprop ro.build.version.release >> diag.txt ; echo "extra keys row1: ESC / - HOME UP END PGUP ; row2: TAB CTRL ALT LEFT DOWN RIGHT PGDN (source: dumps/04a_bar.xml)" >> diag.txt ; echo >> diag.txt ; ls -l shots dumps >> diag.txt ; true'
+
+      - name: Magnified crops of the prompt line, the panel and every extra key
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          keys = [("08_key_esc",6,477,107,561),("09_key_slash",107,477,208,561),("10_key_dash",208,477,309,561),
+                  ("11_key_home",309,477,410,561),("12_key_up",410,477,511,561),("13_key_end",511,477,613,561),
+                  ("14_key_pgup",613,477,714,561),("15_key_tab",6,561,107,645),("16_key_ctrl",107,561,208,645),
+                  ("17_key_alt",208,561,309,645),("18_key_left",309,561,410,645),("19_key_down",410,561,511,645),
+                  ("20_key_right",511,561,613,645),("21_key_pgdn",613,561,714,645)]
+          src = Image.open("shots/04_ui_extrakeys_bar.png").convert("RGB")
+          m = 6
+          for name,x0,y0,x1,y1 in keys:
+              c = src.crop((max(0,x0-m), max(0,y0-m), min(src.width,x1+m), min(src.height,y1+m)))
+              c.resize((c.width*4, c.height*4), Image.LANCZOS).save("shots/%s.png" % name)
+          panel = src.crop((0,470,src.width,652))
+          panel.resize((panel.width*3, panel.height*3), Image.LANCZOS).save("shots/07_extrakeys_panel_zoom.png")
+          first = Image.open("shots/01_ui_terminal_clean.png").convert("RGB")
+          p = first.crop((0,660,min(560,first.width),800))
+          p.resize((p.width*3, p.height*3), Image.LANCZOS).save("shots/02_ui_prompt_zoom.png")
+          print("crops done")
+          PY
+
+      - name: Upload capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: l5-ui-capture
+          path: |
+            shots/
+            dumps/
+            diag.txt
+            apk.sha256
+          if-no-files-found: warn
+
+      - name: Publish into the repo (public raw links)
+        run: |
+          rm -rf rec/l5
+          mkdir -p rec/l5
+          cp -r shots dumps rec/l5/ 2>/dev/null || true
+          cp diag.txt apk.sha256 rec/l5/ 2>/dev/null || true
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l5
+          git commit -m "l5 ui capture $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
