@@ -1,0 +1,33 @@
+package:com.termux
+    versionCode=1002 minSdk=24 targetSdk=28
+    versionName=0.118.3
+Physical size: 1080x1920
+Override size: 720x1280
+11
+dumps:
+total 128
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:02 01_pkg_update_running.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:04 02_pkg_update_done.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:04 03_pkg_upgrade_prompt.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:06 04_pkg_upgrade_done.xml
+-rw-r--r-- 1 runner runner 5082 Dec 22 13:07 05_storage_permission_dialog.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:07 06_storage_granted.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:07 07_home_ls.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:07 08_storage_ls.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:08 09_storage_shared_ls.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:09 10_pkg_update_uptodate.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:10 11_pkg_install_error.xml
+
+shots:
+total 1196
+-rw-r--r-- 1 runner runner 103083 Dec 22 13:02 01_pkg_update_running.png
+-rw-r--r-- 1 runner runner 103094 Dec 22 13:03 02_pkg_update_done.png
+-rw-r--r-- 1 runner runner 106197 Dec 22 13:04 03_pkg_upgrade_prompt.png
+-rw-r--r-- 1 runner runner 116399 Dec 22 13:06 04_pkg_upgrade_done.png
+-rw-r--r-- 1 runner runner  99751 Dec 22 13:07 05_storage_permission_dialog.png
+-rw-r--r-- 1 runner runner 115623 Dec 22 13:07 06_storage_granted.png
+-rw-r--r-- 1 runner runner 114870 Dec 22 13:07 07_home_ls.png
+-rw-r--r-- 1 runner runner 113272 Dec 22 13:07 08_storage_ls.png
+-rw-r--r-- 1 runner runner 109329 Dec 22 13:08 09_storage_shared_ls.png
+-rw-r--r-- 1 runner runner 106995 Dec 22 13:09 10_pkg_update_uptodate.png
+-rw-r--r-- 1 runner runner 109075 Dec 22 13:10 11_pkg_install_error.png
