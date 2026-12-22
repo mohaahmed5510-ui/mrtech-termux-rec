@@ -1,20 +1,23 @@
+  mShowRequested=false mShowExplicitlyRequested=false mShowForced=false mInputShown=false
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
 Physical size: 1080x1920
 Physical density: 420
-Tue Dec 22 18:20:42 EET 2026
+Tue Dec 22 18:26:31 EET 2026
+immersive.full=*
 total 16
--rw-rw-rw- 1 u0_a167 u0_a167    0 2026-12-22 18:19 README.md
--rw-rw-rw- 1 u0_a167 u0_a167    0 2026-12-22 18:19 notes.txt
-drwxrwxrwx 2 u0_a167 u0_a167 4096 2026-12-22 18:19 projects
-total 2540
--rw-r--r-- 1 runner runner 105377 Dec 22 16:19 00-first-open.png
--rw-r--r-- 1 runner runner 519196 Dec 22 16:20 00b-focus-check.png
--rw-r--r-- 1 runner runner  60803 Dec 22 16:20 01-prompt.png
--rw-r--r-- 1 runner runner 238957 Dec 22 16:20 02-pwd-typing.png
--rw-r--r-- 1 runner runner 277621 Dec 22 16:20 03-pwd.png
--rw-r--r-- 1 runner runner 277621 Dec 22 16:20 04-ls.png
--rw-r--r-- 1 runner runner 277621 Dec 22 16:20 05-echo.png
--rw-r--r-- 1 runner runner 277621 Dec 22 16:20 06-date.png
--rw-r--r-- 1 runner runner 277621 Dec 22 16:20 07-error.png
--rw-r--r-- 1 runner runner 277621 Dec 22 16:20 08-clear.png
+-rw-rw-rw- 1 u0_a167 u0_a167    0 2026-12-22 18:25 README.md
+-rw-rw-rw- 1 u0_a167 u0_a167    0 2026-12-22 18:25 notes.txt
+drwxrwxrwx 2 u0_a167 u0_a167 4096 2026-12-22 18:25 projects
+total 1068
+-rw-r--r-- 1 runner runner 106336 Dec 22 16:25 00-first-open.png
+-rw-r--r-- 1 runner runner 529866 Dec 22 16:25 00-prelaunch.png
+-rw-r--r-- 1 runner runner 106336 Dec 22 16:25 00b-ready.png
+-rw-r--r-- 1 runner runner  22689 Dec 22 16:25 01-prompt.png
+-rw-r--r-- 1 runner runner  23951 Dec 22 16:25 02-pwd-typing.png
+-rw-r--r-- 1 runner runner  30717 Dec 22 16:25 03-pwd.png
+-rw-r--r-- 1 runner runner  41552 Dec 22 16:26 04-ls.png
+-rw-r--r-- 1 runner runner  44065 Dec 22 16:26 05-echo.png
+-rw-r--r-- 1 runner runner  51382 Dec 22 16:26 06-date.png
+-rw-r--r-- 1 runner runner  97324 Dec 22 16:26 07-error.png
+-rw-r--r-- 1 runner runner  22475 Dec 22 16:26 08-clear.png
