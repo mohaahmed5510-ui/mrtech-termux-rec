@@ -5,29 +5,29 @@ Physical size: 1080x1920
 Override size: 720x1280
 11
 dumps:
-total 132
--rw-r--r-- 1 runner runner 8646 Dec 22 13:17 01_pkg_update_running.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:18 02_pkg_update_done.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:19 03_pkg_upgrade_prompt.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:22 04_pkg_upgrade_done.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:23 05_storage_permission_dialog.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:23 06_storage_granted.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:23 07_home_ls.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:23 08_storage_ls.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:24 09_storage_shared_ls.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:25 10_pkg_update_uptodate.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:26 11_pkg_install_error.xml
+total 128
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:35 01_pkg_update_running.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:36 02_pkg_update_done.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:37 03_pkg_upgrade_prompt.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:42 04_pkg_upgrade_done.xml
+-rw-r--r-- 1 runner runner 5082 Dec 22 13:43 05_storage_permission_dialog.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:43 06_storage_granted.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:43 07_home_ls.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:44 08_storage_ls.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:44 09_storage_shared_ls.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:45 10_pkg_update_uptodate.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 13:46 11_pkg_install_error.xml
 
 shots:
-total 1224
--rw-r--r-- 1 runner runner 115874 Dec 22 13:17 01_pkg_update_running.png
--rw-r--r-- 1 runner runner 123293 Dec 22 13:18 02_pkg_update_done.png
--rw-r--r-- 1 runner runner 122311 Dec 22 13:19 03_pkg_upgrade_prompt.png
--rw-r--r-- 1 runner runner 108649 Dec 22 13:22 04_pkg_upgrade_done.png
--rw-r--r-- 1 runner runner 109225 Dec 22 13:23 05_storage_permission_dialog.png
--rw-r--r-- 1 runner runner 109225 Dec 22 13:23 06_storage_granted.png
--rw-r--r-- 1 runner runner 109225 Dec 22 13:23 07_home_ls.png
--rw-r--r-- 1 runner runner 109225 Dec 22 13:23 08_storage_ls.png
--rw-r--r-- 1 runner runner 108986 Dec 22 13:24 09_storage_shared_ls.png
--rw-r--r-- 1 runner runner 109168 Dec 22 13:25 10_pkg_update_uptodate.png
--rw-r--r-- 1 runner runner 109280 Dec 22 13:26 11_pkg_install_error.png
+total 1284
+-rw-r--r-- 1 runner runner 118607 Dec 22 13:35 01_pkg_update_running.png
+-rw-r--r-- 1 runner runner 122680 Dec 22 13:36 02_pkg_update_done.png
+-rw-r--r-- 1 runner runner 123462 Dec 22 13:37 03_pkg_upgrade_prompt.png
+-rw-r--r-- 1 runner runner 117544 Dec 22 13:42 04_pkg_upgrade_done.png
+-rw-r--r-- 1 runner runner 116014 Dec 22 13:43 05_storage_permission_dialog.png
+-rw-r--r-- 1 runner runner 117124 Dec 22 13:43 06_storage_granted.png
+-rw-r--r-- 1 runner runner 112459 Dec 22 13:43 07_home_ls.png
+-rw-r--r-- 1 runner runner 107203 Dec 22 13:44 08_storage_ls.png
+-rw-r--r-- 1 runner runner 115778 Dec 22 13:44 09_storage_shared_ls.png
+-rw-r--r-- 1 runner runner 119434 Dec 22 13:45 10_pkg_update_uptodate.png
+-rw-r--r-- 1 runner runner 120480 Dec 22 13:46 11_pkg_install_error.png
