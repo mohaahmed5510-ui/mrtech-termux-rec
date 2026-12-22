@@ -1,20 +1,6 @@
 package:com.termux
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
-Physical size: 1080x1920
-Override size: 720x1280
-11
-dumps:
-total 48
--rw-r--r-- 1 runner runner 8646 Dec 22 15:04 14_termux_info_end.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 15:06 15_termux_change_repo.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 15:05 16_open_file_shared.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 15:06 90_repo_menu.xml
-
-shots:
-total 572
--rw-r--r-- 1 runner runner 115212 Dec 22 15:04 14_termux_info_end.png
--rw-r--r-- 1 runner runner 118715 Dec 22 15:04 14b_termux_info_top.png
--rw-r--r-- 1 runner runner 114683 Dec 22 15:06 15_termux_change_repo.png
--rw-r--r-- 1 runner runner 126202 Dec 22 15:05 16_open_file_shared.png
--rw-r--r-- 1 runner runner 102806 Dec 22 15:06 90_repo_menu.png
+total 228
+-rw-r--r-- 1 runner runner 114508 Dec 22 15:11 14_termux_info_end.png
+-rw-r--r-- 1 runner runner 116776 Dec 22 15:11 14b_termux_info_top.png
