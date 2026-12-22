@@ -1,0 +1,20 @@
+    versionCode=1002 minSdk=24 targetSdk=28
+    versionName=0.118.3
+Physical size: 1080x1920
+Physical density: 420
+Override density: 700
+Tue Dec 22 18:39:43 EET 2026
+total 16
+-rw-rw-rw- 1 u0_a167 u0_a167    0 2026-12-22 18:38 README.md
+-rw-rw-rw- 1 u0_a167 u0_a167    0 2026-12-22 18:38 notes.txt
+drwxrwxrwx 2 u0_a167 u0_a167 4096 2026-12-22 18:38 projects
+total 832
+-rw-r--r-- 1 runner runner 162105 Dec 22 16:38 p5-00-first-open.png
+-rw-r--r-- 1 runner runner  50149 Dec 22 16:39 p5-01-prompt.png
+-rw-r--r-- 1 runner runner  51912 Dec 22 16:39 p5-02-pwd-typing.png
+-rw-r--r-- 1 runner runner  64491 Dec 22 16:39 p5-03-pwd.png
+-rw-r--r-- 1 runner runner  81676 Dec 22 16:39 p5-04-ls.png
+-rw-r--r-- 1 runner runner  88911 Dec 22 16:39 p5-05-echo.png
+-rw-r--r-- 1 runner runner 103674 Dec 22 16:39 p5-06-date.png
+-rw-r--r-- 1 runner runner 182120 Dec 22 16:39 p5-07-error.png
+-rw-r--r-- 1 runner runner  50149 Dec 22 16:39 p5-08-clear.png
