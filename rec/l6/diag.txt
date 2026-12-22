@@ -5,18 +5,16 @@ Physical size: 1080x1920
 Override size: 720x1280
 11
 dumps:
-total 56
--rw-r--r-- 1 runner runner 8646 Dec 22 14:54 13_storage_again.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 14:54 14_termux_info_end.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 14:56 15_termux_change_repo.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 14:56 16_open_file_shared.xml
--rw-r--r-- 1 runner runner 5082 Dec 22 14:53 90_dialog.xml
+total 48
+-rw-r--r-- 1 runner runner 8646 Dec 22 15:04 14_termux_info_end.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 15:06 15_termux_change_repo.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 15:05 16_open_file_shared.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 15:06 90_repo_menu.xml
 
 shots:
-total 616
--rw-r--r-- 1 runner runner 108959 Dec 22 14:54 13_storage_again.png
--rw-r--r-- 1 runner runner 106116 Dec 22 14:54 14_termux_info_end.png
--rw-r--r-- 1 runner runner 109365 Dec 22 14:55 14b_termux_info_top.png
--rw-r--r-- 1 runner runner 102714 Dec 22 14:56 15_termux_change_repo.png
--rw-r--r-- 1 runner runner 113379 Dec 22 14:56 16_open_file_shared.png
--rw-r--r-- 1 runner runner  79291 Dec 22 14:53 90_dialog.png
+total 572
+-rw-r--r-- 1 runner runner 115212 Dec 22 15:04 14_termux_info_end.png
+-rw-r--r-- 1 runner runner 118715 Dec 22 15:04 14b_termux_info_top.png
+-rw-r--r-- 1 runner runner 114683 Dec 22 15:06 15_termux_change_repo.png
+-rw-r--r-- 1 runner runner 126202 Dec 22 15:05 16_open_file_shared.png
+-rw-r--r-- 1 runner runner 102806 Dec 22 15:06 90_repo_menu.png
