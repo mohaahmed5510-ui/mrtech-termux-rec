@@ -5,29 +5,41 @@ Physical size: 1080x1920
 Override size: 720x1280
 11
 dumps:
-total 128
--rw-r--r-- 1 runner runner 8646 Dec 22 13:35 01_pkg_update_running.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:36 02_pkg_update_done.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:37 03_pkg_upgrade_prompt.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:42 04_pkg_upgrade_done.xml
--rw-r--r-- 1 runner runner 5082 Dec 22 13:43 05_storage_permission_dialog.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:43 06_storage_granted.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:43 07_home_ls.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:44 08_storage_ls.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:44 09_storage_shared_ls.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:45 10_pkg_update_uptodate.xml
--rw-r--r-- 1 runner runner 8646 Dec 22 13:46 11_pkg_install_error.xml
+total 48
+-rw-r--r-- 1 runner runner 8646 Dec 22 14:46 13_storage_again.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 14:46 14_termux_info_end.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 14:48 15_termux_change_repo.xml
+-rw-r--r-- 1 runner runner 8646 Dec 22 14:47 16_open_file_shared.xml
 
 shots:
-total 1284
--rw-r--r-- 1 runner runner 118607 Dec 22 13:35 01_pkg_update_running.png
--rw-r--r-- 1 runner runner 122680 Dec 22 13:36 02_pkg_update_done.png
--rw-r--r-- 1 runner runner 123462 Dec 22 13:37 03_pkg_upgrade_prompt.png
--rw-r--r-- 1 runner runner 117544 Dec 22 13:42 04_pkg_upgrade_done.png
--rw-r--r-- 1 runner runner 116014 Dec 22 13:43 05_storage_permission_dialog.png
--rw-r--r-- 1 runner runner 117124 Dec 22 13:43 06_storage_granted.png
--rw-r--r-- 1 runner runner 112459 Dec 22 13:43 07_home_ls.png
--rw-r--r-- 1 runner runner 107203 Dec 22 13:44 08_storage_ls.png
--rw-r--r-- 1 runner runner 115778 Dec 22 13:44 09_storage_shared_ls.png
--rw-r--r-- 1 runner runner 119434 Dec 22 13:45 10_pkg_update_uptodate.png
--rw-r--r-- 1 runner runner 120480 Dec 22 13:46 11_pkg_install_error.png
+total 3384
+-rw-r--r-- 1 runner runner 109724 Dec 22 14:46 13_storage_again.png
+-rw-r--r-- 1 runner runner 109724 Dec 22 14:46 14_termux_info_end.png
+-rw-r--r-- 1 runner runner 108892 Dec 22 14:46 14b_termux_info_top.png
+-rw-r--r-- 1 runner runner 109736 Dec 22 14:48 15_termux_change_repo.png
+-rw-r--r-- 1 runner runner 109437 Dec 22 14:47 16_open_file_shared.png
+-rw-r--r-- 1 runner runner 125920 Dec 22 14:39 burst_01.png
+-rw-r--r-- 1 runner runner 130896 Dec 22 14:39 burst_02.png
+-rw-r--r-- 1 runner runner 132069 Dec 22 14:40 burst_03.png
+-rw-r--r-- 1 runner runner 127948 Dec 22 14:40 burst_04.png
+-rw-r--r-- 1 runner runner 129638 Dec 22 14:40 burst_05.png
+-rw-r--r-- 1 runner runner 132708 Dec 22 14:40 burst_06.png
+-rw-r--r-- 1 runner runner 127671 Dec 22 14:40 burst_07.png
+-rw-r--r-- 1 runner runner 109374 Dec 22 14:40 burst_08.png
+-rw-r--r-- 1 runner runner 109374 Dec 22 14:40 burst_09.png
+-rw-r--r-- 1 runner runner 109374 Dec 22 14:40 burst_10.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_11.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_12.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_13.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_14.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_15.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_16.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_17.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_18.png
+-rw-r--r-- 1 runner runner 108983 Dec 22 14:41 burst_19.png
+-rw-r--r-- 1 runner runner 108868 Dec 22 14:42 burst_20.png
+-rw-r--r-- 1 runner runner 108868 Dec 22 14:42 burst_21.png
+-rw-r--r-- 1 runner runner 108868 Dec 22 14:42 burst_22.png
+-rw-r--r-- 1 runner runner 108868 Dec 22 14:42 burst_23.png
+-rw-r--r-- 1 runner runner 108868 Dec 22 14:42 burst_24.png
+-rw-r--r-- 1 runner runner 108868 Dec 22 14:42 burst_25.png
