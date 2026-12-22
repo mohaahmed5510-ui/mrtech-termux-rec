@@ -1,0 +1,59 @@
+name: record-l7-basics
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch the official F-Droid APK (Termux 0.118.3, versionCode 1002)
+        run: |
+          curl -sSL -o termux.apk 'https://f-droid.org/repo/com.termux_1002.apk'
+          ls -l termux.apk
+          sha256sum termux.apk | tee apk.sha256
+
+      - name: Boot emulator and capture the lesson-7 basics screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: 'set -x ; mkdir -p shots ; shot() { adb exec-out screencap -p > shots/$1.png || true ; } ; tap() { adb shell input tap $1 $2 ; sleep ${3:-2} ; } ; ent() { adb shell input keyevent 66 ; sleep ${1:-1.5} ; } ; tw() { w="$1" ; i=1 ; while [ $i -le ${#w} ] ; do c=$(echo "$w" | cut -c$i) ; if [ "$c" = " " ] ; then adb shell input text "%s" ; else adb shell input text "$c" ; fi ; sleep 0.3 ; i=$((i+1)) ; done ; } ; adb shell wm size 1080x1920 ; adb shell wm density 420 ; for a in window_animation_scale transition_animation_scale animator_duration_scale ; do adb shell settings put global $a 0 ; done ; adb shell settings put global policy_control immersive.full=* ; adb shell settings put secure immersive_mode_confirmations confirmed ; adb shell settings put secure show_ime_with_hard_keyboard 0 ; adb root ; sleep 5 ; adb install -r termux.apk ; sleep 3 ; adb shell setprop persist.sys.timezone Africa/Cairo ; adb shell mkdir -p /data/data/com.termux/files/home/.termux ; printf "fontsize=32\nextra-keys = []\nuse-black-ui=true\n" > termux.properties ; adb push termux.properties /data/data/com.termux/files/home/.termux/termux.properties ; U=$(adb shell stat -c %u /data/data/com.termux | tr -d "\r") ; adb shell chown -R $U:$U /data/data/com.termux/files/home/.termux ; adb shell mkdir -p /data/data/com.termux/files/home/projects ; adb shell touch /data/data/com.termux/files/home/notes.txt /data/data/com.termux/files/home/README.md ; adb shell chown -R $U:$U /data/data/com.termux/files/home ; adb shell am force-stop com.termux ; sleep 2 ; adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 ; sleep 16 ; shot 00-first-open ; tap 540 960 2 ; adb shell input keyevent 4 ; sleep 2 ; shot 00b-focus-check ; tw clear ; ent 2 ; shot 01-prompt ; tw pw ; shot 02-pwd-typing ; tw d ; ent 2 ; shot 03-pwd ; tw ls ; ent 2 ; shot 04-ls ; tw echo Mr Tech ; ent 2 ; shot 05-echo ; tw date ; ent 2 ; shot 06-date ; tw lsa ; ent 2 ; shot 07-error ; tw clear ; ent 2 ; shot 08-clear ; adb shell dumpsys package com.termux | grep -E "versionName|versionCode" > diag.txt ; adb shell wm size >> diag.txt ; adb shell wm density >> diag.txt ; adb shell date >> diag.txt ; adb shell ls -l /data/data/com.termux/files/home >> diag.txt 2>&1 || true ; ls -l shots >> diag.txt ; true'
+
+      - name: Upload the capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: l7-basics-capture
+          path: |
+            shots/
+            diag.txt
+            apk.sha256
+          if-no-files-found: warn
+
+      - name: Publish into rec/l7
+        run: |
+          rm -rf rec/l7
+          mkdir -p rec/l7/shots
+          cp shots/*.png rec/l7/shots/ 2>/dev/null || true
+          cp diag.txt apk.sha256 rec/l7/ 2>/dev/null || true
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l7
+          git commit -m "l7 basics capture $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
