@@ -1,0 +1,93 @@
+name: record-l21b-extra
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/record-l21b-extra.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3 (F-Droid, versionCode 1002)
+        run: |
+          curl -sSL -o termux.apk 'https://f-droid.org/repo/com.termux_1002.apk'
+          ls -l termux.apk
+          sha256sum termux.apk | tee apk.sha256
+
+      - name: Install helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr ffmpeg > /dev/null
+          tesseract --version | head -1
+
+      - name: Show the driver
+        run: |
+          bash -n rec/l21b/driver2.sh && echo SYNTAX_OK
+          wc -l rec/l21b/driver2.sh
+
+      - name: Boot the emulator and record the clips
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash "$GITHUB_WORKSPACE/rec/l21b/driver2.sh"
+
+      - name: Print diagnostics
+        if: always()
+        run: |
+          echo "=== diag ==="
+          cat diag.txt || true
+          echo "=== ref ==="
+          head -80 ref/*.txt 2>/dev/null || true
+          echo "=== clips ==="
+          ls -l clips shots 2>/dev/null || true
+
+      - name: Upload the raw clips
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l21b-clips
+          path: |
+            clips/
+            shots/
+            ref/
+            diag.txt
+            apk.sha256
+          if-no-files-found: warn
+
+      - name: Publish the raw clips into the repo
+        if: always()
+        run: |
+          rm -rf rec/l21b/clips rec/l21b/shots rec/l21b/ref
+          mkdir -p rec/l21b/shots rec/l21b/ref
+          cp clips/clip6.mp4 rec/l21b/6-search-editor.mp4 2>/dev/null || echo NO_CLIP6
+          cp clips/clip7.mp4 rec/l21b/7-already-installed.mp4 2>/dev/null || echo NO_CLIP7
+          cp clips/clip8.mp4 rec/l21b/8-not-installed.mp4 2>/dev/null || echo NO_CLIP8
+          cp clips/clip9.mp4 rec/l21b/9-not-found.mp4 2>/dev/null || echo NO_CLIP9
+          cp diag.txt apk.sha256 rec/l21b/ 2>/dev/null || true
+          cp shots/*.png rec/l21b/shots/ 2>/dev/null || true
+          cp ref/*.txt rec/l21b/ref/ 2>/dev/null || true
+          for f in rec/l21b/*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -show_entries format=duration,size -of csv=p=0 "$f" | tr '\n' ' ')" ; done | tee rec/l21b/summary.txt
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l21
+          git commit -m "l21 packages clips raw $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
