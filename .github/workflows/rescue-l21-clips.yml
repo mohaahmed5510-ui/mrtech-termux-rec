@@ -1,0 +1,55 @@
+name: rescue-l21-clips
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rescue-l21-clips.yml'
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  rescue:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download the artifacts from the recording runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 52162805452 -n l21-clips -D art1 || echo DOWNLOAD1_FAILED
+          gh run download 52163978831 -n l21c-clips -D art2 || echo DOWNLOAD2_FAILED
+          echo "=== art1 ==="
+          find art1 -maxdepth 3 -type f 2>/dev/null | head -40
+          echo "=== art2 ==="
+          find art2 -maxdepth 3 -type f 2>/dev/null | head -40
+
+      - name: Publish the clips into the repo
+        run: |
+          mkdir -p rec/l21/shots rec/l21/ref rec/l21c/shots rec/l21c/ref
+          cp art1/clips/clip1.mp4 rec/l21/1-search.mp4 2>/dev/null || echo NO1
+          cp art1/clips/clip2.mp4 rec/l21/2-show.mp4 2>/dev/null || echo NO2
+          cp art1/clips/clip3.mp4 rec/l21/3-list-installed.mp4 2>/dev/null || echo NO3
+          cp art1/clips/clip4.mp4 rec/l21/4-install.mp4 2>/dev/null || echo NO4
+          cp art1/clips/clip5.mp4 rec/l21/5-uninstall.mp4 2>/dev/null || echo NO5
+          cp art1/diag.txt rec/l21/diag.txt 2>/dev/null || true
+          cp art1/shots/*.png rec/l21/shots/ 2>/dev/null || true
+          cp art1/ref/*.txt rec/l21/ref/ 2>/dev/null || true
+          cp art2/clips/clip6.mp4 rec/l21c/6-search-editor.mp4 2>/dev/null || echo NO6
+          cp art2/clips/clip7.mp4 rec/l21c/7-already-installed.mp4 2>/dev/null || echo NO7
+          cp art2/clips/clip8.mp4 rec/l21c/8-not-installed.mp4 2>/dev/null || echo NO8
+          cp art2/clips/clip9.mp4 rec/l21c/9-not-found.mp4 2>/dev/null || echo NO9
+          cp art2/diag.txt rec/l21c/diag.txt 2>/dev/null || true
+          cp art2/shots/*.png rec/l21c/shots/ 2>/dev/null || true
+          cp art2/ref/*.txt rec/l21c/ref/ 2>/dev/null || true
+          ls -l rec/l21 rec/l21c
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l21 rec/l21c
+          git commit -m "rescue l21 clips from artifacts" || echo NOTHING_TO_COMMIT
+          git push origin HEAD:main
