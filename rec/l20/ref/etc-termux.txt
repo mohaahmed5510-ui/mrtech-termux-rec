@@ -1,4 +1,4 @@
 total 24
-drwx------ 2 u0_a167 u0_a167 4096 2026-12-27 17:57 bootstrap
-lrwxrwxrwx 1 u0_a167 u0_a167   57 2026-12-27 18:01 chosen_mirrors -> /data/data/com.termux/files/usr/etc/termux/mirrors/europe
-drwx------ 8 u0_a167 u0_a167 4096 2026-12-27 17:57 mirrors
+drwx------ 2 u0_a167 u0_a167 4096 2026-12-27 18:13 bootstrap
+lrwxrwxrwx 1 u0_a167 u0_a167   57 2026-12-27 18:17 chosen_mirrors -> /data/data/com.termux/files/usr/etc/termux/mirrors/europe
+drwx------ 8 u0_a167 u0_a167 4096 2026-12-27 18:13 mirrors

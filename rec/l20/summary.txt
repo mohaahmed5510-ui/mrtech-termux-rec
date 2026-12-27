@@ -1,4 +1,4 @@
-rec/l20/1-pkg-update.mp4 
-rec/l20/2-termux-change-repo.mp4 
-rec/l20/3-pkg-update-after.mp4 
-rec/l20/4-install-x11-repo.mp4 
+rec/l20/1-pkg-update.mp4 h264,1080,1920 19.649956,236623 
+rec/l20/2-termux-change-repo.mp4 h264,1080,1920 51.381622,819625 
+rec/l20/3-pkg-update-after.mp4 h264,1080,1920 19.830067,463061 
+rec/l20/4-install-x11-repo.mp4 h264,1080,1920 39.205089,2784416 
