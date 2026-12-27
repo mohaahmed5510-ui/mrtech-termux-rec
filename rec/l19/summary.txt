@@ -1,7 +1,7 @@
-out/1-pkg-update.mp4 1080,1920,8165/8964 25.250704 
-out/2-apt-update.mp4 1080,1920,247/252 19.384615 
-out/3-pkg-install-nano.mp4 1080,1920,403/420 32.307692 
-out/4-pkg-uninstall-nano.mp4 1080,1920,23/24 24.000000 
-out/5-apt-install-nano.mp4 1080,1920,91/116 26.769231 
-out/6-apt-remove-nano.mp4 1080,1920,91/100 23.076923 
-out/7-apt-purge-nano.mp4 1080,1920,247/264 20.307692 
+rec/l19/1-pkg-update.mp4 h264,1080,1920 25.652933,254421 
+rec/l19/2-apt-update.mp4 h264,1080,1920 19.848644,175264 
+rec/l19/3-pkg-install-nano.mp4 h264,1080,1920 24.675800,1898027 
+rec/l19/4-pkg-uninstall-nano.mp4 h264,1080,1920 33.143022,566076 
+rec/l19/5-apt-install-nano.mp4 h264,1080,1920 24.976489,820767 
+rec/l19/6-apt-remove-nano.mp4 h264,1080,1920 22.290778,562911 
+rec/l19/7-apt-purge-nano.mp4 h264,1080,1920 30.308900,570069 

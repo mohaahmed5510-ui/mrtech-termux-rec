@@ -12,38 +12,38 @@ AFTER_CLIP4=NANO_ABSENT
 AFTER_CLIP5=NANO_PRESENT
 AFTER_CLIP6=NANO_ABSENT
 AFTER_CLIP7=NANO_ABSENT
-clips/clip1.mp4 1080,1920 30.759200 
-clips/clip2.mp4 1080,1920 21.691278 
-clips/clip3.mp4 1080,1920 32.237844 
-clips/clip4.mp4 1080,1920 25.818056 
-clips/clip5.mp4 1080,1920 31.621267 
-clips/clip6.mp4 1080,1920 22.943689 
-clips/clip7.mp4 1080,1920 21.889078 
+clips/clip1.mp4 1080,1920 25.652933 
+clips/clip2.mp4 1080,1920 19.848644 
+clips/clip3.mp4 1080,1920 24.675800 
+clips/clip4.mp4 1080,1920 33.143022 
+clips/clip5.mp4 1080,1920 24.976489 
+clips/clip6.mp4 1080,1920 22.290778 
+clips/clip7.mp4 1080,1920 30.308900 
 clips:
-total 5212
--rw-r--r-- 1 runner runner  279717 Dec 27 09:38 clip1.mp4
--rw-r--r-- 1 runner runner  197713 Dec 27 09:39 clip2.mp4
--rw-r--r-- 1 runner runner 2291603 Dec 27 09:40 clip3.mp4
--rw-r--r-- 1 runner runner  562791 Dec 27 09:40 clip4.mp4
--rw-r--r-- 1 runner runner  868824 Dec 27 09:41 clip5.mp4
--rw-r--r-- 1 runner runner  549737 Dec 27 09:42 clip6.mp4
--rw-r--r-- 1 runner runner  568347 Dec 27 09:42 clip7.mp4
+total 4752
+-rw-r--r-- 1 runner runner  254421 Dec 27 09:59 clip1.mp4
+-rw-r--r-- 1 runner runner  175264 Dec 27 09:59 clip2.mp4
+-rw-r--r-- 1 runner runner 1898027 Dec 27 10:00 clip3.mp4
+-rw-r--r-- 1 runner runner  566076 Dec 27 10:01 clip4.mp4
+-rw-r--r-- 1 runner runner  820767 Dec 27 10:01 clip5.mp4
+-rw-r--r-- 1 runner runner  562911 Dec 27 10:02 clip6.mp4
+-rw-r--r-- 1 runner runner  570069 Dec 27 10:03 clip7.mp4
 
 shots:
-total 2936
--rw-r--r-- 1 runner runner 161825 Dec 27 09:36 00-first-open.png
--rw-r--r-- 1 runner runner 226296 Dec 27 09:38 01-before-clips.png
--rw-r--r-- 1 runner runner 190673 Dec 27 09:38 clip1_end_noprompt.png
--rw-r--r-- 1 runner runner 191924 Dec 27 09:38 clip1_final.png
--rw-r--r-- 1 runner runner 127901 Dec 27 09:39 clip2_end_noprompt.png
--rw-r--r-- 1 runner runner 129239 Dec 27 09:39 clip2_final.png
--rw-r--r-- 1 runner runner 205727 Dec 27 09:40 clip3_final.png
--rw-r--r-- 1 runner runner 229358 Dec 27 09:39 clip3_prompt.png
--rw-r--r-- 1 runner runner 185717 Dec 27 09:40 clip4_final.png
--rw-r--r-- 1 runner runner 192294 Dec 27 09:40 clip4_prompt.png
--rw-r--r-- 1 runner runner 193230 Dec 27 09:41 clip5_end_noprompt.png
--rw-r--r-- 1 runner runner 194479 Dec 27 09:41 clip5_final.png
--rw-r--r-- 1 runner runner 185679 Dec 27 09:42 clip6_final.png
--rw-r--r-- 1 runner runner 191032 Dec 27 09:42 clip6_prompt.png
--rw-r--r-- 1 runner runner 179320 Dec 27 09:42 clip7_final.png
--rw-r--r-- 1 runner runner 192340 Dec 27 09:42 clip7_prompt.png
+total 2908
+-rw-r--r-- 1 runner runner 161736 Dec 27 09:56 00-first-open.png
+-rw-r--r-- 1 runner runner 226106 Dec 27 09:58 01-before-clips.png
+-rw-r--r-- 1 runner runner 182496 Dec 27 09:58 clip1_end_noprompt.png
+-rw-r--r-- 1 runner runner 182672 Dec 27 09:59 clip1_final.png
+-rw-r--r-- 1 runner runner 123209 Dec 27 09:59 clip2_end_noprompt.png
+-rw-r--r-- 1 runner runner 124706 Dec 27 09:59 clip2_final.png
+-rw-r--r-- 1 runner runner 204049 Dec 27 10:00 clip3_final.png
+-rw-r--r-- 1 runner runner 228170 Dec 27 10:00 clip3_prompt.png
+-rw-r--r-- 1 runner runner 184346 Dec 27 10:01 clip4_final.png
+-rw-r--r-- 1 runner runner 190926 Dec 27 10:00 clip4_prompt.png
+-rw-r--r-- 1 runner runner 192595 Dec 27 10:01 clip5_end_noprompt.png
+-rw-r--r-- 1 runner runner 193863 Dec 27 10:01 clip5_final.png
+-rw-r--r-- 1 runner runner 185129 Dec 27 10:02 clip6_final.png
+-rw-r--r-- 1 runner runner 190481 Dec 27 10:02 clip6_prompt.png
+-rw-r--r-- 1 runner runner 179007 Dec 27 10:03 clip7_final.png
+-rw-r--r-- 1 runner runner 191853 Dec 27 10:02 clip7_prompt.png
