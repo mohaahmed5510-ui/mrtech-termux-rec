@@ -9,22 +9,18 @@ shot() { scr ; cp /tmp/scr.png shots/$1.png ; }
 ocr() { tesseract /tmp/scr.png stdout 2>/dev/null | tr -d '\r' ; }
 RECPID=""
 startrec() {
-  adb exec-out screenrecord --bit-rate 12000000 --time-limit 200 --output-format=h264 - > clips/$1.h264 2>clips/$1.err &
+  adb shell screenrecord --bit-rate 12000000 --time-limit 220 /sdcard/$1.mp4 >/dev/null 2>&1 &
   RECPID=$!
   sleep 2
 }
 stoprec() {
-  kill -INT $RECPID 2>/dev/null || true
-  sleep 2
-  kill $RECPID 2>/dev/null || true
-  adb shell "pkill -INT screenrecord" 2>/dev/null || true
+  adb shell pkill -INT screenrecord 2>/dev/null || true
   sleep 3
-  adb shell "pkill -9 screenrecord" 2>/dev/null || true
+  adb shell "ls -l /sdcard/$1.mp4" 2>&1 | tee -a diag.txt
+  adb pull /sdcard/$1.mp4 clips/$1.mp4 2>>diag.txt || true
+  kill $RECPID 2>/dev/null || true
   sleep 1
-  echo "PGREP: $(adb shell pgrep screenrecord | tr -d '\r')" | tee -a diag.txt
-  ls -l clips/$1.h264 | tee -a diag.txt
-  ffmpeg -v error -y -i clips/$1.h264 -vf "fps=30" -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p clips/$1.mp4 2>>clips/$1.err || true
-  if [ -f clips/$1.mp4 ] ; then echo "OK_MP4_$1 $(stat -c%s clips/$1.mp4)" | tee -a diag.txt ; else echo "NO_MP4_$1" | tee -a diag.txt ; fi
+  if [ -s clips/$1.mp4 ] ; then echo "OK_MP4_$1 $(stat -c%s clips/$1.mp4)" | tee -a diag.txt ; else echo "NO_MP4_$1" | tee -a diag.txt ; fi
   ls -l clips/ | tee -a diag.txt
 }
 
@@ -38,7 +34,6 @@ adb shell setprop persist.sys.timezone Africa/Cairo
 adb install -r termux.apk
 adb shell pm list packages | grep termux
 adb shell dumpsys package com.termux | grep -E "versionName|versionCode" | tee diag.txt
-echo "SCREENRECORD_TEST: $(adb shell 'screenrecord --time-limit 2 /sdcard/t.mp4 && ls -l /sdcard/t.mp4' 2>&1 | tr -d '\r')" | tee -a diag.txt
 
 adb shell am force-stop com.termux
 adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
