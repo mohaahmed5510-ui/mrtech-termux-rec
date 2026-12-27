@@ -1,0 +1,4 @@
+# The x11 termux repository, with cloudflare cache
+deb https://packages-cf.termux.dev/apt/termux-x11/ x11 main
+# The x11 termux repository, without cloudflare cache
+# deb https://packages.termux.dev/apt/termux-x11/ x11 main

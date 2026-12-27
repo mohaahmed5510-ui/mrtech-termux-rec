@@ -1,0 +1,41 @@
+    versionCode=1002 minSdk=24 targetSdk=28
+    versionName=0.118.3
+OCR_A: 3:29 9. @ VL
+
+termux-change-repo
+Do you want to choose a mirror
+group or a single mirror?
+Select with space.
+
+—irror Rotate between se
+
+( ) Single Choose a single m
+
+EOS «= <Cancel>
+
+HOM
+
+ESC / E
+
+t END PGUP
+
+s CTRL ALT ~— { + PGDN
+
+< @ a
+MODE_MENU_PRESENT
+clips/clip*.mp4 
+clips:
+total 0
+
+shots:
+total 1820
+-rw-r--r-- 1 runner runner 167270 Dec 27 15:26 00-first-open.png
+-rw-r--r-- 1 runner runner 244256 Dec 27 15:28 01-after-warmup.png
+-rw-r--r-- 1 runner runner 169493 Dec 27 15:28 clip1-end.png
+-rw-r--r-- 1 runner runner 113003 Dec 27 15:29 clip2-a.png
+-rw-r--r-- 1 runner runner 153082 Dec 27 15:29 clip2-b.png
+-rw-r--r-- 1 runner runner 152948 Dec 27 15:29 clip2-c.png
+-rw-r--r-- 1 runner runner 231322 Dec 27 15:29 clip2-end.png
+-rw-r--r-- 1 runner runner 140458 Dec 27 15:30 clip3-end.png
+-rw-r--r-- 1 runner runner 241861 Dec 27 15:31 clip4-end.png
+-rw-r--r-- 1 runner runner 228096 Dec 27 15:31 clip4-prompt.png

@@ -1,0 +1,7 @@
+asia
+chinese_mainland
+default
+europe
+north_america
+oceania
+russia
