@@ -1,1 +1,1 @@
-/data/data/com.termux/files/usr/etc/termux/mirrors/all
+/data/data/com.termux/files/usr/etc/termux/mirrors/europe

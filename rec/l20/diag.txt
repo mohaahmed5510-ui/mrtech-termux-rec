@@ -1,6 +1,14 @@
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
-OCR_A: 3:29 9. @ VL
+SCREENRECORD_TEST: -rw------- 1 u0_a160 u0_a160 256062 2026-12-27 17:46 /sdcard/t.mp4
+PGREP: 
+-rw-r--r-- 1 runner runner 49 Dec 27 15:48 clips/clip1.h264
+OK_MP4_clip1 0
+total 8
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
+OCR_A: 3:49 0). @ LTE A
 
 termux-change-repo
 Do you want to choose a mirror
@@ -23,19 +31,73 @@ s CTRL ALT ~— { + PGDN
 
 < @ a
 MODE_MENU_PRESENT
-clips/clip*.mp4 
+PGREP: 
+-rw-r--r-- 1 runner runner 49 Dec 27 15:49 clips/clip2.h264
+OK_MP4_clip2 0
+total 16
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
+CHOSEN: /data/data/com.termux/files/usr/etc/termux/mirrors/europe
+PGREP: 
+-rw-r--r-- 1 runner runner 49 Dec 27 15:50 clips/clip3.h264
+OK_MP4_clip3 0
+total 24
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip3.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:50 clip3.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip3.mp4
+PGREP: 
+-rw-r--r-- 1 runner runner 49 Dec 27 15:51 clips/clip4.h264
+OK_MP4_clip4 0
+total 32
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip3.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:50 clip3.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip3.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:52 clip4.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:51 clip4.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:52 clip4.mp4
+clips/clip1.mp4 
+clips/clip2.mp4 
+clips/clip3.mp4 
+clips/clip4.mp4 
 clips:
-total 0
+total 32
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip3.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:50 clip3.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip3.mp4
+-rw-r--r-- 1 runner runner 1525 Dec 27 15:52 clip4.err
+-rw-r--r-- 1 runner runner   49 Dec 27 15:51 clip4.h264
+-rw-r--r-- 1 runner runner    0 Dec 27 15:52 clip4.mp4
 
 shots:
-total 1820
--rw-r--r-- 1 runner runner 167270 Dec 27 15:26 00-first-open.png
--rw-r--r-- 1 runner runner 244256 Dec 27 15:28 01-after-warmup.png
--rw-r--r-- 1 runner runner 169493 Dec 27 15:28 clip1-end.png
--rw-r--r-- 1 runner runner 113003 Dec 27 15:29 clip2-a.png
--rw-r--r-- 1 runner runner 153082 Dec 27 15:29 clip2-b.png
--rw-r--r-- 1 runner runner 152948 Dec 27 15:29 clip2-c.png
--rw-r--r-- 1 runner runner 231322 Dec 27 15:29 clip2-end.png
--rw-r--r-- 1 runner runner 140458 Dec 27 15:30 clip3-end.png
--rw-r--r-- 1 runner runner 241861 Dec 27 15:31 clip4-end.png
--rw-r--r-- 1 runner runner 228096 Dec 27 15:31 clip4-prompt.png
+total 1548
+-rw-r--r-- 1 runner runner 165522 Dec 27 15:47 00-first-open.png
+-rw-r--r-- 1 runner runner 238841 Dec 27 15:48 01-after-warmup.png
+-rw-r--r-- 1 runner runner 164247 Dec 27 15:49 clip1-end.png
+-rw-r--r-- 1 runner runner 112165 Dec 27 15:49 clip2-a.png
+-rw-r--r-- 1 runner runner 152354 Dec 27 15:49 clip2-b.png
+-rw-r--r-- 1 runner runner 152259 Dec 27 15:49 clip2-c.png
+-rw-r--r-- 1 runner runner 232271 Dec 27 15:50 clip2-end.png
+-rw-r--r-- 1 runner runner 134162 Dec 27 15:50 clip3-end.png
+-rw-r--r-- 1 runner runner 212082 Dec 27 15:51 clip4-end.png

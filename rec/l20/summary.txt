@@ -1,1 +1,4 @@
-rec/l20/*.mp4 
+rec/l20/1-pkg-update.mp4 
+rec/l20/2-termux-change-repo.mp4 
+rec/l20/3-pkg-update-after.mp4 
+rec/l20/4-install-x11-repo.mp4 
