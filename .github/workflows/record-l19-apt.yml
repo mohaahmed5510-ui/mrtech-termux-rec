@@ -173,27 +173,23 @@ jobs:
             apk.sha256
           if-no-files-found: warn
 
-      - name: Compress and publish into the repo
+      - name: Publish the raw clips into the repo
         if: always()
         run: |
-          mkdir -p out
-          ffmpeg -y -loglevel error -i clips/clip1.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/1-pkg-update.mp4 || echo NO_CLIP1
-          ffmpeg -y -loglevel error -i clips/clip2.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/2-apt-update.mp4 || echo NO_CLIP2
-          ffmpeg -y -loglevel error -i clips/clip3.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/3-pkg-install-nano.mp4 || echo NO_CLIP3
-          ffmpeg -y -loglevel error -i clips/clip4.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/4-pkg-uninstall-nano.mp4 || echo NO_CLIP4
-          ffmpeg -y -loglevel error -i clips/clip5.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/5-apt-install-nano.mp4 || echo NO_CLIP5
-          ffmpeg -y -loglevel error -i clips/clip6.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/6-apt-remove-nano.mp4 || echo NO_CLIP6
-          ffmpeg -y -loglevel error -i clips/clip7.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/7-apt-purge-nano.mp4 || echo NO_CLIP7
-          ls -l out || true
-          for f in out/*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,avg_frame_rate -show_entries format=duration -of csv=p=0 "$f" | tr '\n' ' ')" ; done | tee out/summary.txt
           rm -rf rec/l19
           mkdir -p rec/l19/shots
-          cp out/*.mp4 rec/l19/ 2>/dev/null || true
-          cp out/summary.txt rec/l19/ 2>/dev/null || true
+          cp clips/clip1.mp4 rec/l19/1-pkg-update.mp4 2>/dev/null || echo NO_CLIP1
+          cp clips/clip2.mp4 rec/l19/2-apt-update.mp4 2>/dev/null || echo NO_CLIP2
+          cp clips/clip3.mp4 rec/l19/3-pkg-install-nano.mp4 2>/dev/null || echo NO_CLIP3
+          cp clips/clip4.mp4 rec/l19/4-pkg-uninstall-nano.mp4 2>/dev/null || echo NO_CLIP4
+          cp clips/clip5.mp4 rec/l19/5-apt-install-nano.mp4 2>/dev/null || echo NO_CLIP5
+          cp clips/clip6.mp4 rec/l19/6-apt-remove-nano.mp4 2>/dev/null || echo NO_CLIP6
+          cp clips/clip7.mp4 rec/l19/7-apt-purge-nano.mp4 2>/dev/null || echo NO_CLIP7
           cp diag.txt apk.sha256 rec/l19/ 2>/dev/null || true
           cp shots/*.png rec/l19/shots/ 2>/dev/null || true
+          for f in rec/l19/*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name -show_entries format=duration,size -of csv=p=0 "$f" | tr '\n' ' ')" ; done | tee rec/l19/summary.txt
           git config user.name "termux-recorder"
           git config user.email "termux-recorder@users.noreply.github.com"
           git add -A rec/l19
-          git commit -m "l19 apt clips $(date -u +%Y%m%d-%H%M%S)" || true
+          git commit -m "l19 apt clips raw $(date -u +%Y%m%d-%H%M%S)" || true
           git push || true
