@@ -7,22 +7,37 @@ down() { adb shell input keyevent 20 ; sleep 0.9 ; }
 scr() { adb exec-out screencap -p > /tmp/scr.png 2>/dev/null ; }
 shot() { scr ; cp /tmp/scr.png shots/$1.png ; }
 ocr() { tesseract /tmp/scr.png stdout 2>/dev/null | tr -d '\r' ; }
-RECPID=""
-startrec() {
-  adb shell screenrecord --bit-rate 12000000 --time-limit 220 /sdcard/$1.mp4 >/dev/null 2>&1 &
-  RECPID=$!
-  sleep 2
+
+rec() {
+  name=$1 ; limit=$2 ; action=$3
+  ( sleep 2 ; $action ) &
+  TYPER=$!
+  adb shell screenrecord --bit-rate 12000000 --time-limit $limit /sdcard/$name.mp4 2>clips/$name.err || true
+  wait $TYPER || true
+  adb shell "ls -l /sdcard/$name.mp4" 2>&1 | tee -a diag.txt
+  adb pull /sdcard/$name.mp4 clips/$name.mp4 2>>diag.txt || true
+  if [ -s clips/$name.mp4 ] ; then echo "OK_MP4_$name $(stat -c%s clips/$name.mp4)" | tee -a diag.txt ; else echo "NO_MP4_$name" | tee -a diag.txt ; fi
 }
-stoprec() {
-  adb shell pkill -INT screenrecord 2>/dev/null || true
-  sleep 3
-  adb shell "ls -l /sdcard/$1.mp4" 2>&1 | tee -a diag.txt
-  adb pull /sdcard/$1.mp4 clips/$1.mp4 2>>diag.txt || true
-  kill $RECPID 2>/dev/null || true
-  sleep 1
-  if [ -s clips/$1.mp4 ] ; then echo "OK_MP4_$1 $(stat -c%s clips/$1.mp4)" | tee -a diag.txt ; else echo "NO_MP4_$1" | tee -a diag.txt ; fi
-  ls -l clips/ | tee -a diag.txt
+
+act1() { sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1 ; typew "pkg update" ; sleep 0.8 ; ent 0.4 ; sleep 17 ; }
+act2() {
+  sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1
+  typew "termux-change-repo" ; sleep 0.8 ; ent 0.4
+  sleep 5 ; shot clip2-a
+  T="$(ocr)" ; echo "OCR_A: $T" | tee -a diag.txt
+  case "$T" in
+    *"single mirror"*|*"Single mirror"*|*"mirror group or a single"*)
+      echo "MODE_MENU_PRESENT" | tee -a diag.txt
+      ent 0.4 ; sleep 4 ; shot clip2-b
+      down ; down ; down ; sp ; sleep 0.6 ; shot clip2-c ;;
+    *)
+      echo "NO_MODE_MENU" | tee -a diag.txt
+      down ; down ; down ; sp ; sleep 0.6 ; shot clip2-b ;;
+  esac
+  ent 0.4 ; sleep 26 ; shot clip2-end
 }
+act3() { sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1 ; typew "pkg update" ; sleep 0.8 ; ent 0.4 ; sleep 15 ; }
+act4() { sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1 ; typew "pkg install x11-repo" ; sleep 0.8 ; ent 0.4 ; sleep 30 ; }
 
 adb root ; sleep 5
 adb shell wm size 1080x1920
@@ -46,49 +61,11 @@ typew "pkg update -y" ; ent 0.5 ; sleep 45 ; typew "y" ; ent 0.5 ; sleep 15
 shot 01-after-warmup
 typew "clear" ; ent 0.6 ; sleep 1
 
-startrec clip1
-typew "pkg update" ; sleep 0.8 ; ent 0.4
-sleep 18
-shot clip1-end
-stoprec clip1
-
-typew "clear" ; ent 0.6 ; sleep 1
-startrec clip2
-typew "termux-change-repo" ; sleep 0.8 ; ent 0.4
-sleep 5
-shot clip2-a
-T="$(ocr)"
-echo "OCR_A: $T" | tee -a diag.txt
-case "$T" in
-  *"single mirror"*|*"Single mirror"*|*"mirror group or a single"*)
-    echo "MODE_MENU_PRESENT" | tee -a diag.txt
-    ent 0.4 ; sleep 4 ; shot clip2-b
-    down ; down ; down ; sp ; sleep 0.6 ; shot clip2-c
-    ;;
-  *)
-    echo "NO_MODE_MENU" | tee -a diag.txt
-    down ; down ; down ; sp ; sleep 0.6 ; shot clip2-b
-    ;;
-esac
-ent 0.4
-sleep 28
-shot clip2-end
-stoprec clip2
+rec clip1 26 act1
+rec clip2 48 act2
 echo "CHOSEN: $(adb shell readlink -f /data/data/com.termux/files/usr/etc/termux/chosen_mirrors | tr -d '\r')" | tee -a diag.txt
-
-typew "clear" ; ent 0.6 ; sleep 1
-startrec clip3
-typew "pkg update" ; sleep 0.8 ; ent 0.4
-sleep 16
-shot clip3-end
-stoprec clip3
-
-typew "clear" ; ent 0.6 ; sleep 1
-startrec clip4
-typew "pkg install x11-repo" ; sleep 0.8 ; ent 0.4
-sleep 32
-shot clip4-end
-stoprec clip4
+rec clip3 24 act3
+rec clip4 40 act4
 
 adb shell "cat /data/data/com.termux/files/usr/bin/termux-change-repo" > ref/termux-change-repo.txt 2>&1 || true
 adb shell "cat /data/data/com.termux/files/usr/etc/apt/sources.list" > ref/sources.list.txt 2>&1 || true
