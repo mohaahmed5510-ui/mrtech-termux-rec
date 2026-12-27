@@ -31,9 +31,10 @@ jobs:
       - name: Install screen-detection helpers
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq tesseract-ocr > /dev/null
+          sudo apt-get install -y -qq tesseract-ocr ffmpeg > /dev/null
           python3 -m pip install --quiet pillow
           tesseract --version | head -1
+          ffmpeg -version | head -1
 
       - name: Write the driver script
         run: |
@@ -150,6 +151,16 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
           script: bash "$GITHUB_WORKSPACE/driver.sh"
 
+      - name: Print diagnostics
+        if: always()
+        run: |
+          echo "=== clips ==="
+          ls -l clips || true
+          echo "=== diag ==="
+          cat diag.txt || true
+          echo "=== shots ==="
+          ls -l shots || true
+
       - name: Upload the raw clips
         uses: actions/upload-artifact@v4
         if: always()
@@ -166,19 +177,19 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          ffmpeg -y -loglevel error -i clips/clip1.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/1-pkg-update.mp4
-          ffmpeg -y -loglevel error -i clips/clip2.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/2-apt-update.mp4
-          ffmpeg -y -loglevel error -i clips/clip3.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/3-pkg-install-nano.mp4
-          ffmpeg -y -loglevel error -i clips/clip4.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/4-pkg-uninstall-nano.mp4
-          ffmpeg -y -loglevel error -i clips/clip5.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/5-apt-install-nano.mp4
-          ffmpeg -y -loglevel error -i clips/clip6.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/6-apt-remove-nano.mp4
-          ffmpeg -y -loglevel error -i clips/clip7.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/7-apt-purge-nano.mp4
-          ls -l out
+          ffmpeg -y -loglevel error -i clips/clip1.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/1-pkg-update.mp4 || echo NO_CLIP1
+          ffmpeg -y -loglevel error -i clips/clip2.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/2-apt-update.mp4 || echo NO_CLIP2
+          ffmpeg -y -loglevel error -i clips/clip3.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/3-pkg-install-nano.mp4 || echo NO_CLIP3
+          ffmpeg -y -loglevel error -i clips/clip4.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/4-pkg-uninstall-nano.mp4 || echo NO_CLIP4
+          ffmpeg -y -loglevel error -i clips/clip5.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/5-apt-install-nano.mp4 || echo NO_CLIP5
+          ffmpeg -y -loglevel error -i clips/clip6.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/6-apt-remove-nano.mp4 || echo NO_CLIP6
+          ffmpeg -y -loglevel error -i clips/clip7.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/7-apt-purge-nano.mp4 || echo NO_CLIP7
+          ls -l out || true
           for f in out/*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,avg_frame_rate -show_entries format=duration -of csv=p=0 "$f" | tr '\n' ' ')" ; done | tee out/summary.txt
           rm -rf rec/l19
           mkdir -p rec/l19/shots
-          cp out/*.mp4 rec/l19/
-          cp out/summary.txt rec/l19/
+          cp out/*.mp4 rec/l19/ 2>/dev/null || true
+          cp out/summary.txt rec/l19/ 2>/dev/null || true
           cp diag.txt apk.sha256 rec/l19/ 2>/dev/null || true
           cp shots/*.png rec/l19/shots/ 2>/dev/null || true
           git config user.name "termux-recorder"
