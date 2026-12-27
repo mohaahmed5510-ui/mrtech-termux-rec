@@ -1,0 +1,390 @@
+    versionName=0.118.3
+8:39 0. @ 71
+
+~ $ pkg search nano
+
+No mirror or mirror group selected. You might wa
+
+nt to select one by running 'termux-change-repo'
+
+Checking availability of current mirror:
+
+[*] https://packages-cf.termux.dev/apt/termux-ma
+
+in: ok
+
+Hit:1 https://packages-cf.termux.dev/apt/termux-
+
+main stable InRelease
+
+Reading package lists... Done
+
+Building dependency tree... Done
+
+75 packages can be upgraded. Run ‘apt list --upg
+
+radable' to see them.
+
+Sorting... Done
+
+Full Text Search... Done
+
+nano/stable 9.4 x86_64 [upgradable from: 8.3]
+Small, free and friendly text editor
+
+~$f
+
+ESC / — HOME t END PGUP
+
+CTRL ALT < { = PGDN
+
+i
+
+< @ a
+/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 3.4 MB/s (202783 bytes in 0.057s)
+OK_MP4_clip1 202783
+8:40 0. @ 71
+
+~ $ pkg show nano
+
+Package: nano
+
+Version: 9.4
+
+Maintainer: @termux
+
+Installed-Size: 1061 kB
+
+Depends: libandroid-support, ncurses, libmagic
+Homepage: https://ww.nano-editor.org/
+Download-Size: 256 kB
+
+APT-Sources: https://packages-cf.termux.dev/apt/
+termux-main stable/main x86_64 Packages
+Description: Small, free and friendly text edito
+r
+
+N: There is 1 additional record. Please use the
+"-a' switch to see it
+~$f
+
+ESC / — HOME t END PGUP
+
+CTRL ALT < { = PGDN
+
+i
+
+< @ a
+/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 4.9 MB/s (232460 bytes in 0.045s)
+OK_MP4_clip2 232460
+8:40 0. @ 71
+
+to: 8.3.6]
+
+resolv-conf/now 1.3 x86_64 [installed,upgradable
+to: 1.3-1]
+
+sed/now 4.9-1 x86_64 [installed,upgradable to: 4
+.10]
+tar/now 1.35 x86_64 [installed,upgradable to: 1.
+35-3]
+termux-am-socket/now 1.5.0 x86_64 [installed,upg
+radable to: 1.5.0-1]
+termux-am/now 0.8.0-1 all [installed,upgradable
+to: 0.8.1]
+termux-core/now 0.3.0 x86_64 [installed,upgradab
+le to: 0.4.0-1]
+termux-exec/now 1:2.3.0 x86_64 [installed,upgrad
+able to: 1:2.5.0-1]
+termux-keyring/now 3.12-1 all [installed,upgrada
+ble to: 3.15]
+termux-licenses/now 2.1 all [installed,upgradabl
+e to: 2.2]
+termux-tools/now 1.45.0 x86_64 [installed,upgrad
+able to: 1.46.0+really1.45.0-1]
+
+unzip/now 6.0-9 x86_64 [installed,upgradable to:
+6.0-11]
+
+util-linux/now 2,.40.2-3 x86_64 [installed,upgrad
+able to: 2.42.4-1]
+
+xxhash/now 0.8.3 x86_64 [installed,upgradable to
+
+0.8.4]
+
+xz-utils/now 5.8.0 x86_64 [installed,upgradable
+to: 5.8.5]
+
+zlib/now 1.3.1 x86_64 [installed,upgradable to:
+1.4]
+
+zstd/now 1.5.7 x86_64 [installed,upgradable to:
+1.6.0]
+
+~$f
+ESC / - HOME t END PGUP
+
+CTRL ALT < { = PGDN
+
+i
+
+< @ a
+/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 58.7 MB/s (641128 bytes in 0.010s)
+OK_MP4_clip3 641128
+8:41 0. @ 71
+
+No mirror or mirror group selected. You might wa
+
+nt to select one by running 'termux-change-repo'
+
+Checking availability of current mirror:
+
+[*] https://packages-cf.termux.dev/apt/termux-ma
+
+in: ok
+
+Hit:1 https://packages-cf.termux.dev/apt/termux-
+
+main stable InRelease
+
+Reading package lists... Done
+
+Building dependency tree... Done
+
+75 packages can be upgraded. Run ‘apt list --upg
+
+radable' to see them.
+
+Reading package lists... Done
+
+Building dependency tree... Done
+
+The following NEW packages will be installed:
+figlet
+
+0 upgraded, 1 newly installed, 0 to remove and 7
+
+5 not upgraded.
+
+Need to get 90.1 kB of archives.
+
+After this operation, 852 kB of additional disk
+
+space will be used.
+
+Get:1 https://packages-cf.termux.dev/apt/termux-
+
+main stable/main x86_64 figlet x86_64 2.2.5-3 [9
+
+0.1 kB]
+
+Fetched 90.1 kB in 1s (101 kB/s)
+
+Selecting previously unselected package figlet.
+
+(Reading database ... 4473 files and directories
+currently installed.)
+
+Preparing to unpack .../figlet_2.2.5-3_x86%5f64.
+
+deb ...
+
+Unpacking figlet (2.2.5-3)
+
+Setting up figlet (2.2.5-3)
+
+ESC / — HOME t END PGUP
+
+CTRL ALT < { = PGDN
+
+i
+
+< @ a
+/sdcard/clip4.mp4: 1 file pulled, 0 skipped. 67.4 MB/s (972748 bytes in 0.014s)
+OK_MP4_clip4 972748
+8:42 0. O 71
+
+~ $ pkg uninstall figlet
+
+Reading package lists... Done
+
+Building dependency tree... Done
+
+Reading state information... Done
+
+The following packages will be REMOVED:
+figlet
+
+0 upgraded, 0 newly installed, 1 to remove and 7
+
+5 not upgraded.
+
+After this operation, 852 kB disk space will be
+
+freed.
+
+Do you want to continue? [Y/n] y
+
+(Reading database ... 4542 files and directories
+currently installed.)
+
+Removing figlet (2.2.5-3)
+
+~$f
+ESC / — HOME t END PGUP
+Si CTRL ALT < { = PGDN
+
+< @ a
+/sdcard/clip5.mp4: 1 file pulled, 0 skipped. 6.3 MB/s (348474 bytes in 0.053s)
+OK_MP4_clip5 348474
+8:42 0. O 71
+
+parted/stable 3.8 x86_64
+Versatile partition editor
+
+poke/stable 5.0 x86_64
+Interactive, extensible editor for binary data
+
+sed/stable 4.10 x86_64 [upgradable from: 4.9-1]
+GNU stream editor for filtering/transforming t
+ext
+
+sensible-utils/stable 0.0.26 all
+
+Small utilities used by programs to sensibly s
+elect and spawn an appropriate browser, editor,
+or pager
+
+tilde/stable 1.1.3-2 x86_64
+A text editor for the console/terminal
+
+vim/stable 9.2.1600 x86_64
+Vi IMproved - enhanced vi editor
+
+vis/stable 0.9-p20250111-1 x86_64
+Modern, legacy free, simple yet efficient vim-
+like editor
+
+wakatime-cli/stable 2.28.5 x86_64
+Command line interface used by all WakaTime te
+xt editor plugins
+
+zile/stable 2.6.4-3 x86_64
+Lightweight clone of the Emacs text editor
+
+~$f
+ESC / - HOME t END PGUP
+
+CTRL ALT < { = PGDN
+
+i
+
+< @ a
+/sdcard/clip6.mp4: 1 file pulled, 0 skipped. 16.2 MB/s (401478 bytes in 0.024s)
+OK_MP4_clip6 401478
+8:48 0. @ 71
+
+~ $ pkg install figlet
+
+No mirror or mirror group selected. You might wa
+nt to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+
+[*] https://packages-cf.termux.dev/apt/termux-ma
+in: ok
+
+Hit:1 https://packages-cf.termux.dev/apt/termux-
+main stable InRelease
+
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+
+75 packages can be upgraded. Run ‘apt list --upg
+radable' to see them.
+
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+
+figlet is already the newest version (2.2.5-3).
+0 upgraded, 0 newly installed, 0 to remove and 7
+5 not upgraded.
+
+ESC / — HOME t END PGUP
+
+CTRL ALT < { = PGDN
+
+i
+
+< @ a
+/sdcard/clip7.mp4: 1 file pulled, 0 skipped. 39.6 MB/s (412743 bytes in 0.010s)
+OK_MP4_clip7 412743
+8:44 >. @ V4
+~ $ pkg uninstall figlet
+
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+
+Package 'figlet' is not installed, so not remove
+d
+
+0 upgraded, 0 newly installed, 0 to remove and 7
+5 not upgraded.
+
+~$f
+ESC / — HOME t END PGUP
+Si CTRL ALT < { = PGDN
+
+< @ a
+/sdcard/clip8.mp4: 1 file pulled, 0 skipped. 168.7 MB/s (278554 bytes in 0.002s)
+OK_MP4_clip8 278554
+8:44 0. @ VA
+
+~ $ pkg install figlett
+
+No mirror or mirror group selected. You might wa
+nt to select one by running 'termux-change-repo'
+Checking availability of current mirror:
+
+[*] https://packages-cf.termux.dev/apt/termux-ma
+in: ok
+
+Hit:1 https://packages-cf.termux.dev/apt/termux-
+main stable InRelease
+
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+
+75 packages can be upgraded. Run ‘apt list --upg
+radable' to see them.
+
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+
+E: Unable to locate package figlett
+
+~$f
+
+ESC / — HOME t END PGUP
+
+CTRL ALT < { = PGDN
+
+i
+
+< @ a
+/sdcard/clip9.mp4: 1 file pulled, 0 skipped. 45.6 MB/s (262465 bytes in 0.005s)
+OK_MP4_clip9 262465
+clips/clip1.mp4 9.794889
+clips/clip2.mp4 7.363933
+clips/clip3.mp4 7.407178
+clips/clip4.mp4 11.775767
+clips/clip5.mp4 37.497011
+clips/clip6.mp4 9.342911
+clips/clip7.mp4 9.113633
+clips/clip8.mp4 25.873433
+clips/clip9.mp4 10.452222
