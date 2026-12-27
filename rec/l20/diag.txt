@@ -1,14 +1,10 @@
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
-SCREENRECORD_TEST: -rw------- 1 u0_a160 u0_a160 256062 2026-12-27 17:46 /sdcard/t.mp4
-PGREP: 
--rw-r--r-- 1 runner runner 49 Dec 27 15:48 clips/clip1.h264
-OK_MP4_clip1 0
-total 8
--rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
-OCR_A: 3:49 0). @ LTE A
+ls: /sdcard/clip1.mp4: No such file or directory
+adb: error: failed to stat remote object '/sdcard/clip1.mp4': No such file or directory
+NO_MP4_clip1
+total 0
+OCR_A: 4:01 0. @ VL
 
 termux-change-repo
 Do you want to choose a mirror
@@ -31,73 +27,31 @@ s CTRL ALT ~— { + PGDN
 
 < @ a
 MODE_MENU_PRESENT
-PGREP: 
--rw-r--r-- 1 runner runner 49 Dec 27 15:49 clips/clip2.h264
-OK_MP4_clip2 0
-total 16
--rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
+ls: /sdcard/clip2.mp4: No such file or directory
+adb: error: failed to stat remote object '/sdcard/clip2.mp4': No such file or directory
+NO_MP4_clip2
+total 0
 CHOSEN: /data/data/com.termux/files/usr/etc/termux/mirrors/europe
-PGREP: 
--rw-r--r-- 1 runner runner 49 Dec 27 15:50 clips/clip3.h264
-OK_MP4_clip3 0
-total 24
--rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip3.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:50 clip3.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip3.mp4
-PGREP: 
--rw-r--r-- 1 runner runner 49 Dec 27 15:51 clips/clip4.h264
-OK_MP4_clip4 0
-total 32
--rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip3.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:50 clip3.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip3.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:52 clip4.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:51 clip4.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:52 clip4.mp4
-clips/clip1.mp4 
-clips/clip2.mp4 
-clips/clip3.mp4 
-clips/clip4.mp4 
+ls: /sdcard/clip3.mp4: No such file or directory
+adb: error: failed to stat remote object '/sdcard/clip3.mp4': No such file or directory
+NO_MP4_clip3
+total 0
+ls: /sdcard/clip4.mp4: No such file or directory
+adb: error: failed to stat remote object '/sdcard/clip4.mp4': No such file or directory
+NO_MP4_clip4
+total 0
+clips/*.mp4 
 clips:
-total 32
--rw-r--r-- 1 runner runner 1525 Dec 27 15:49 clip1.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:48 clip1.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:49 clip1.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip2.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:49 clip2.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip2.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:50 clip3.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:50 clip3.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:50 clip3.mp4
--rw-r--r-- 1 runner runner 1525 Dec 27 15:52 clip4.err
--rw-r--r-- 1 runner runner   49 Dec 27 15:51 clip4.h264
--rw-r--r-- 1 runner runner    0 Dec 27 15:52 clip4.mp4
+total 0
 
 shots:
-total 1548
--rw-r--r-- 1 runner runner 165522 Dec 27 15:47 00-first-open.png
--rw-r--r-- 1 runner runner 238841 Dec 27 15:48 01-after-warmup.png
--rw-r--r-- 1 runner runner 164247 Dec 27 15:49 clip1-end.png
--rw-r--r-- 1 runner runner 112165 Dec 27 15:49 clip2-a.png
--rw-r--r-- 1 runner runner 152354 Dec 27 15:49 clip2-b.png
--rw-r--r-- 1 runner runner 152259 Dec 27 15:49 clip2-c.png
--rw-r--r-- 1 runner runner 232271 Dec 27 15:50 clip2-end.png
--rw-r--r-- 1 runner runner 134162 Dec 27 15:50 clip3-end.png
--rw-r--r-- 1 runner runner 212082 Dec 27 15:51 clip4-end.png
+total 1552
+-rw-r--r-- 1 runner runner 167287 Dec 27 15:58 00-first-open.png
+-rw-r--r-- 1 runner runner 239548 Dec 27 15:59 01-after-warmup.png
+-rw-r--r-- 1 runner runner 162359 Dec 27 16:00 clip1-end.png
+-rw-r--r-- 1 runner runner 111998 Dec 27 16:01 clip2-a.png
+-rw-r--r-- 1 runner runner 152254 Dec 27 16:01 clip2-b.png
+-rw-r--r-- 1 runner runner 152162 Dec 27 16:01 clip2-c.png
+-rw-r--r-- 1 runner runner 231189 Dec 27 16:01 clip2-end.png
+-rw-r--r-- 1 runner runner 132793 Dec 27 16:02 clip3-end.png
+-rw-r--r-- 1 runner runner 220844 Dec 27 16:03 clip4-end.png
