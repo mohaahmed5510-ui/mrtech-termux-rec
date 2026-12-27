@@ -1,0 +1,173 @@
+name: record-l19-apt
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/record-l19-apt.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3 (F-Droid, versionCode 1002)
+        run: |
+          curl -sSL -o termux.apk 'https://f-droid.org/repo/com.termux_1002.apk'
+          ls -l termux.apk
+          sha256sum termux.apk | tee apk.sha256
+
+      - name: Install screen-detection helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr > /dev/null
+          python3 -m pip install --quiet pillow
+          tesseract --version | head -1
+
+      - name: Boot the emulator and record the seven clips
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set -x
+            mkdir -p clips shots
+            cat > /tmp/crop.py <<'PY'
+            from PIL import Image
+            im = Image.open('/tmp/scr.png').convert('L')
+            w, h = im.size
+            im.crop((0, int(h * 0.40), w, int(h * 0.99))).save('/tmp/scr_crop.png')
+            PY
+            cat > /tmp/diff.py <<'PY'
+            from PIL import Image, ImageChops
+            a = Image.open('/tmp/prev.png').convert('L')
+            b = Image.open('/tmp/cur.png').convert('L')
+            if a.size != b.size:
+                print(1.0)
+            else:
+                h = ImageChops.difference(a, b).histogram()
+                print(sum(h[12:]) / float(a.size[0] * a.size[1]))
+            PY
+            ent() { adb shell input keyevent 66 ; sleep ${1:-1} ; }
+            sp() { adb shell input keyevent 62 ; sleep 0.35 ; }
+            typew() { w="$1" ; i=0 ; n=${#w} ; while [ $i -lt $n ] ; do c=$(printf '%s' "$w" | cut -c$((i+1))) ; if [ "$c" = " " ] ; then sp ; else adb shell input text "$c" ; sleep 0.4 ; fi ; i=$((i+1)) ; done ; }
+            scr() { adb exec-out screencap -p > /tmp/scr.png 2>/dev/null ; }
+            ocr_prompt() { python3 /tmp/crop.py ; tesseract /tmp/scr_crop.png stdout 2>/dev/null | tr -d '\r' | grep -qiE '\[[YVW]/[Nn]\]|[YVW]/[Nn][^a-z]|do you want' ; }
+            still() { cp /tmp/scr.png /tmp/cur.png ; r=$(python3 /tmp/diff.py) ; cp /tmp/cur.png /tmp/prev.png ; awk "BEGIN{exit !($r < 0.005)}" ; }
+            wait_still() { need=$1 ; max=$2 ; same=0 ; i=0 ; scr ; cp /tmp/scr.png /tmp/prev.png ; while [ $i -lt $max ] ; do sleep 1 ; scr ; if still ; then same=$((same+1)) ; else same=0 ; fi ; if [ $same -ge $need ] ; then echo "STILL_${i}s" ; return 0 ; fi ; i=$((i+1)) ; done ; echo STILL_TIMEOUT ; return 1 ; }
+            nanocheck() { adb shell "test -e /data/data/com.termux/files/usr/bin/nano && echo NANO_PRESENT || echo NANO_ABSENT" | tr -d '\r' ; }
+            clip() {
+              idx=$1 ; cmd=$2 ; limit=$3
+              adb shell rm -f /sdcard/clip$idx.mp4
+              typew "clear" ; ent 0.6 ; sleep 0.8
+              adb shell "nohup screenrecord --bit-rate 12000000 --time-limit 180 /sdcard/clip$idx.mp4 >/dev/null 2>&1 &"
+              sleep 1.6
+              typew "$cmd"
+              sleep 1.0
+              ent 0.4
+              got=0 ; same=0 ; t=0
+              scr ; cp /tmp/scr.png /tmp/prev.png
+              while [ $t -lt $limit ] ; do
+                sleep 1
+                scr
+                if [ $t -ge 1 ] && ocr_prompt ; then got=1 ; cp /tmp/scr.png shots/clip${idx}_prompt.png ; echo "PROMPT_CLIP${idx}_AT_${t}s" ; break ; fi
+                if still ; then same=$((same+1)) ; else same=0 ; fi
+                if [ $same -ge 3 ] ; then echo "ENDED_CLIP${idx}_AT_${t}s" ; cp /tmp/scr.png shots/clip${idx}_end_noprompt.png ; break ; fi
+                t=$((t+1))
+              done
+              if [ $got -eq 1 ] ; then sleep 1.4 ; ent 0.4 ; wait_still 3 100 || true ; else sleep 1.0 ; fi
+              sleep 1.6
+              scr ; cp /tmp/scr.png shots/clip${idx}_final.png
+              adb shell pkill -INT screenrecord || true
+              sleep 5
+              adb pull /sdcard/clip$idx.mp4 clips/clip$idx.mp4
+              ls -l clips/
+            }
+            adb root ; sleep 5
+            adb shell wm size 1080x1920
+            adb shell wm density 700
+            for a in window_animation_scale transition_animation_scale animator_duration_scale ; do adb shell settings put global $a 0 ; done
+            adb shell settings put secure show_ime_with_hard_keyboard 0
+            adb shell settings put global policy_control immersive.full=*
+            adb shell setprop persist.sys.timezone Africa/Cairo
+            adb install -r termux.apk
+            adb shell pm list packages | grep termux
+            adb shell am force-stop com.termux
+            adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+            sleep 35
+            scr ; cp /tmp/scr.png shots/00-first-open.png
+            adb shell dumpsys package com.termux | grep -E "versionName|versionCode" | tee diag.txt
+            adb shell wm size | tee -a diag.txt
+            adb shell wm density | tee -a diag.txt
+            echo "NANO_BEFORE_WARMUP=$(nanocheck)" | tee -a diag.txt
+            typew "pkg update -y" ; ent 0.5 ; sleep 40 ; typew "y" ; ent 0.5 ; sleep 20
+            if [ "$(nanocheck)" = "NANO_PRESENT" ] ; then typew "pkg uninstall nano -y" ; ent 0.5 ; sleep 12 ; typew "y" ; ent 0.5 ; sleep 10 ; fi
+            echo "NANO_BEFORE_RECORDING=$(nanocheck)" | tee -a diag.txt
+            typew "clear" ; ent 0.6 ; sleep 1
+            clip 1 "pkg update" 20
+            echo "AFTER_CLIP1=$(nanocheck)" | tee -a diag.txt
+            clip 2 "apt update" 20
+            echo "AFTER_CLIP2=$(nanocheck)" | tee -a diag.txt
+            clip 3 "pkg install nano" 12
+            echo "AFTER_CLIP3=$(nanocheck)" | tee -a diag.txt
+            clip 4 "pkg uninstall nano" 12
+            echo "AFTER_CLIP4=$(nanocheck)" | tee -a diag.txt
+            clip 5 "apt install nano" 12
+            echo "AFTER_CLIP5=$(nanocheck)" | tee -a diag.txt
+            clip 6 "apt remove nano" 12
+            echo "AFTER_CLIP6=$(nanocheck)" | tee -a diag.txt
+            clip 7 "apt purge nano" 12
+            echo "AFTER_CLIP7=$(nanocheck)" | tee -a diag.txt
+            for f in clips/clip*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -show_entries format=duration -of csv=p=0 "$f" | tr '\n' ' ')" | tee -a diag.txt ; done
+            ls -l clips shots >> diag.txt
+            true
+
+      - name: Upload the raw clips
+        uses: actions/upload-artifact@v4
+        with:
+          name: l19-clips
+          path: |
+            clips/
+            shots/
+            diag.txt
+            apk.sha256
+          if-no-files-found: error
+
+      - name: Compress and publish into the repo
+        run: |
+          mkdir -p out
+          ffmpeg -y -loglevel error -i clips/clip1.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/1-pkg-update.mp4
+          ffmpeg -y -loglevel error -i clips/clip2.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/2-apt-update.mp4
+          ffmpeg -y -loglevel error -i clips/clip3.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/3-pkg-install-nano.mp4
+          ffmpeg -y -loglevel error -i clips/clip4.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/4-pkg-uninstall-nano.mp4
+          ffmpeg -y -loglevel error -i clips/clip5.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/5-apt-install-nano.mp4
+          ffmpeg -y -loglevel error -i clips/clip6.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/6-apt-remove-nano.mp4
+          ffmpeg -y -loglevel error -i clips/clip7.mp4 -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an out/7-apt-purge-nano.mp4
+          ls -l out
+          for f in out/*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,avg_frame_rate -show_entries format=duration -of csv=p=0 "$f" | tr '\n' ' ')" ; done | tee out/summary.txt
+          rm -rf rec/l19
+          mkdir -p rec/l19/shots
+          cp out/*.mp4 rec/l19/
+          cp out/summary.txt rec/l19/
+          cp diag.txt apk.sha256 rec/l19/ 2>/dev/null || true
+          cp shots/*.png rec/l19/shots/ 2>/dev/null || true
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l19
+          git commit -m "l19 apt clips $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
