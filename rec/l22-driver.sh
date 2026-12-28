@@ -18,13 +18,15 @@ rec() {
  if [ -s clips/$name.mp4 ] ; then echo "OK_MP4_$name $(stat -c%s clips/$name.mp4)" | tee -a diag.txt ; else echo "NO_MP4_$name" | tee -a diag.txt ; fi
 }
 
-# clip1: pkg upgrade الحقيقي — القايمة، سؤال التأكيد، التنزيل والتركيب
+# clip1: pkg upgrade الحقيقي — القايمة، سؤال التأكيد، أي أسئلة dpkg، التنزيل والتركيب
 act1() {
  sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1
  typew "pkg upgrade" ; sleep 0.8 ; ent 0.4
- sleep 14 ; shot clip1-list
+ sleep 12 ; shot clip1-list
  typew "y" ; ent 0.5
- sleep 75 ; shot clip1-end
+ # اضغط Enter كل 5 ثواني: يقبل الافتراضي في أسئلة dpkg ويخلي الشاشة صاحية
+ for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 ; do ent 4.6 ; done
+ sleep 2 ; shot clip1-end
 }
 # clip2: تشغيل تاني للتأكيد إن كل حاجة محدثة
 act2() { sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1 ; typew "pkg upgrade" ; sleep 0.8 ; ent 0.4 ; sleep 10 ; shot clip2-end ; }
@@ -32,7 +34,7 @@ act2() { sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1 ; typew "pkg upgrade" ; sle
 act3() {
  sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1
  typew "pkg update" ; sleep 0.8 ; ent 0.4 ; sleep 18 ; shot clip3-err
- adb shell cmd connectivity airplane-mode disable ; sleep 8
+ adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell svc wifi enable ; adb shell svc data enable ; } ; sleep 8
  typew "clear" ; ent 0.6 ; sleep 1
  typew "pkg update" ; sleep 0.8 ; ent 0.4 ; sleep 15 ; shot clip3-ok
 }
@@ -43,6 +45,8 @@ adb shell wm density 640
 for a in window_animation_scale transition_animation_scale animator_duration_scale ; do adb shell settings put global $a 0 ; done
 adb shell settings put secure show_ime_with_hard_keyboard 0
 adb shell settings put global policy_control immersive.full=*
+adb shell settings put system screen_off_timeout 1800000
+adb shell svc power stayon true
 adb shell setprop persist.sys.timezone Africa/Cairo
 adb install -r termux.apk
 adb shell pm list packages | grep termux
@@ -56,21 +60,20 @@ if adb shell dumpsys input_method | grep -q "mInputShown=true" ; then adb shell 
 typew "clear" ; ent 0.6 ; sleep 1
 
 # تسخين: تحديث القوايم بس (من غير ترقية) عشان تفضل حزم قابلة للترقية
-typew "pkg update -y" ; ent 0.5 ; sleep 40 ; typew "y" ; ent 0.5 ; sleep 12
+typew "pkg update -y" ; ent 0.5 ; sleep 35 ; typew "y" ; ent 0.5 ; sleep 10
 adb shell "apt list --upgradable 2>/dev/null | wc -l" > ref/upgradable-count.txt 2>&1 || true
 adb shell "apt list --upgradable 2>/dev/null" > ref/upgradable.txt 2>&1 || true
 cat ref/upgradable-count.txt | tee -a diag.txt
 shot 01-after-warmup
 typew "clear" ; ent 0.6 ; sleep 1
 
-rec clip1 105 act1
+rec clip1 130 act1
 rec clip2 20 act2
 
 adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell svc wifi disable ; adb shell svc data disable ; } ; sleep 6
 rec clip3 50 act3
 adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell svc wifi enable ; adb shell svc data enable ; } ; sleep 4
 
-# تأكيد إن الشبكة رجعت وسليمة قبل أي حاجة تانية
 adb shell "ping -c 2 8.8.8.8" > ref/ping.txt 2>&1 || true
 typew "clear" ; ent 0.6 ; sleep 1
 typew "pkg update -y" ; ent 0.5 ; sleep 25
