@@ -1,0 +1,48 @@
+boot=1 api=30
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+package:com.termux.styling
+package:com.termux
+uid=10167
+== extract real schemes + fonts from the add-on apk ==
+argonaut.properties
+base16-3024-dark.properties
+base16-3024-light.properties
+base16-apathy-dark.properties
+base16-apathy-light.properties
+Anonymous-Pro.ttf
+Bedstead-Condensed.ttf
+CascadiaCode.ttf
+Courier-Prime.ttf
+D2-Coding.ttf
+scheme=assets/colors/base16-default-light.properties font=assets/fonts/JetBrains-Mono.ttf
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: now disabled for user #0
+Input method com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService: now disabled for user #0
+-- ui[00-ready]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+== clip BEFORE (default theme) ==
+/sdcard/l25v4-before.mp4: 1 file pulled, 0 skipped. 124.6 MB/s (200771 bytes in 0.002s)
+== ladder 1: keyevent 82 ==
+-- ui[L1-key82]: Select URL Share transcript Autofill username Autofill password Reset Kill process (4741) Style Keep screen on Help Settings Report Issue 
+L1_more=
+== ladder 2: swipe 1200 ==
+-- ui[L2-swipe]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+L2_more=
+== ladder 3: motionevent ==
+-- ui[L3-motion]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+L3_more=
+MENU_OK=
+== file path: scheme ==
+assets/colors/base16-default-light.properties: 1 file pushed, 0 skipped. 8.8 MB/s (547 bytes in 0.000s)
+total 16
+-rw-rw-rw- 1 u0_a167 u0_a167 547 1981-01-01 01:01 colors.properties
+-rw-rw-rw- 1 u0_a167 u0_a167  15 2026-12-28 23:42 termux.properties
+/sdcard/l25v3-file-color.mp4: 1 file pulled, 0 skipped. 199.1 MB/s (911740 bytes in 0.004s)
+== file path: font ==
+assets/fonts/JetBrains-Mono.ttf: 1 file pushed, 0 skipped. 2.0 MB/s (136708 bytes in 0.064s)
+/sdcard/l25v3-file-font.mp4: 1 file pulled, 0 skipped. 223.5 MB/s (704024 bytes in 0.003s)
+== file path: restore ==
+/sdcard/l25v3-file-restore.mp4: 1 file pulled, 0 skipped. 236.2 MB/s (1267100 bytes in 0.005s)
+== done ==
