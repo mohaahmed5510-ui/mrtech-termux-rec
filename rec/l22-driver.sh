@@ -25,11 +25,11 @@ act1() {
  sleep 12 ; shot clip1-list
  typew "y" ; ent 0.5
  # اضغط Enter كل 5 ثواني: يقبل الافتراضي في أسئلة dpkg ويخلي الشاشة صاحية
- for i in $(seq 1 26) ; do ent 4.6 ; done
+ for i in $(seq 1 50) ; do ent 4.6 ; done
  sleep 2 ; shot clip1-end
 }
 # clip2: تشغيل تاني للتأكيد إن كل حاجة محدثة
-act2() { sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1 ; typew "pkg upgrade" ; sleep 0.8 ; ent 0.4 ; sleep 34 ; shot clip2-end ; }
+act2() { sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1 ; typew "pkg upgrade" ; sleep 0.8 ; ent 0.4 ; sleep 58 ; shot clip2-end ; }
 # clip3: خطأ اتصال حقيقي (طيران) ثم رجوع الشبكة والتأكد
 act3() {
  sleep 1 ; typew "clear" ; ent 0.6 ; sleep 1
@@ -67,8 +67,8 @@ cat ref/upgradable-count.txt | tee -a diag.txt
 shot 01-after-warmup
 typew "clear" ; ent 0.6 ; sleep 1
 
-rec clip1 175 act1
-rec clip2 45 act2
+rec clip1 260 act1
+rec clip2 70 act2
 
 adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell svc wifi disable ; adb shell svc data disable ; } ; sleep 6
 rec clip3 50 act3
