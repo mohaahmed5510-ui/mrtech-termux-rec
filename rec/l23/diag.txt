@@ -7,11 +7,12 @@ Input method com.google.android.googlequicksearchbox/com.google.android.voicesea
 index_retry=1
 index_ok_after=2
 warm=1
--rw------- 1 u0_a164 u0_a164 3232 2026-12-28 19:03 /sdcard/clip1.mp4
-installed=0
-/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 268.0 MB/s (1263127 bytes in 0.004s)
--rw------- 1 u0_a164 u0_a164 3232 2026-12-28 19:13 /sdcard/clip2.mp4
-/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 344.8 MB/s (3939942 bytes in 0.011s)
--rw------- 1 u0_a164 u0_a164 3232 2026-12-28 19:14 /sdcard/clip3.mp4
-/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 192.5 MB/s (352915 bytes in 0.002s)
+-rw------- 1 u0_a165 u0_a165 3232 2026-12-28 19:20 /sdcard/clip1.mp4
+installed_after=10s
+installed=1
+/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 350.2 MB/s (6663550 bytes in 0.018s)
+-rw------- 1 u0_a165 u0_a165 3232 2026-12-28 19:21 /sdcard/clip2.mp4
+/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 306.1 MB/s (1543797 bytes in 0.005s)
+-rw------- 1 u0_a165 u0_a165 3232 2026-12-28 19:22 /sdcard/clip3.mp4
+/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 239.4 MB/s (547648 bytes in 0.002s)
 == done ==
