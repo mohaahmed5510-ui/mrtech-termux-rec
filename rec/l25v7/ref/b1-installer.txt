@@ -1,0 +1,3 @@
+TermuxFileReceiver
+Cannot open file: /sdcard/Download/Termux-Styling.apk: open failed: EACCES (Permission denied).
+OK

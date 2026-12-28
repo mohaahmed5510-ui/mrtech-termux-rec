@@ -1,0 +1,41 @@
+boot=1
+== browsers ==
+package:com.google.android.overlay.googlewebview
+package:com.google.android.webview
+package:com.android.chrome
+== install termux only ==
+Performing Streamed Install
+Success
+styling.apk: 1 file pushed, 0 skipped. 160.8 MB/s (32930486 bytes in 0.195s)
+package:com.termux
+== clip A: official F-Droid page in a browser ==
+Starting: Intent { act=android.intent.action.VIEW dat=https://f-droid.org/... }
+-- ui[a1-page]: Welcome to Chrome By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and Chrome OS Additional Terms of Service. Help make Chrome better by sending usage statistics and crash reports to Google. Accept & continue 
+-- ui[a2-scroll]: Welcome to Chrome By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and Chrome OS Additional Terms of Service. Help make Chrome better by sending usage statistics and crash reports to Google. Accept & continue 
+/sdcard/l25v7-fdroid-page.mp4: 1 file pulled, 0 skipped. 294.8 MB/s (685192 bytes in 0.002s)
+== clip B: real package installer ==
+Starting: Intent { act=android.intent.action.VIEW dat=file:///sdcard/Download/Termux-Styling.apk typ=application/vnd.android.package-archive }
+-- ui[b1-installer]: TermuxFileReceiver Cannot open file: /sdcard/Download/Termux-Styling.apk: open failed: EACCES (Permission denied). OK 
+-- ui[b2-tap]: Apps list Monday, Dec 28 | Monday, Dec 28 40°F | Light rain, 40°F Messages | Messages Chrome | Chrome Search Voice search 
+-- ui[b3-done]: Terms of service and Privacy policy Google assistant Hi. Your Google Assistant here. There's a lot I can help with. Here are a few popular actions. Try saying Tap to cancel Type mode Open explore page Unlock more Assistant features GET STARTED 
+-- ui[b4-after]: Google Assistant logo Sign in to make the Google Assistant yours | Sign in to make the Google Assistant yours Your Assistant knows you by your Google Account and can help you with your calendar, commute, and more. | Your Assistant knows you by your Google Account and can help you with your calendar, commute, and more. Sign In | Sign In 
+/sdcard/l25v7-install.mp4: 1 file pulled, 0 skipped. 336.7 MB/s (1724510 bytes in 0.005s)
+after_install=
+== clip C: open the add-on once ==
+  bash arg: -p
+  bash arg: com.termux.styling
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux.styling, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux.styling"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux.styling"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
+-- ui[c1-open]: Google Assistant logo Sign in to make the Google Assistant yours | Sign in to make the Google Assistant yours Your Assistant knows you by your Google Account and can help you with your calendar, commute, and more. | Your Assistant knows you by your Google Account and can help you with your calendar, commute, and more. Sign In | Sign In 
+/sdcard/l25v7-open.mp4: 1 file pulled, 0 skipped. 4.8 MB/s (211083 bytes in 0.042s)
+== done ==
