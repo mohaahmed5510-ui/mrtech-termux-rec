@@ -1,0 +1,103 @@
+== adb ==
+id=uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:su:s0
+boot=1  model=sdk_gphone_x86_64  api=30  res=Physical size: 1080x1920
+== install termux 0.118.3 (f-droid) ==
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+package:org.fdroid.fdroid
+package:com.termux
+uid=10167
+== launch termux, wait bootstrap ==
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: now disabled for user #0
+Input method com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService: now disabled for user #0
+== clip01 default look ==
+/sdcard/l25-01-before.mp4: 1 file pulled, 0 skipped. 4.5 MB/s (198662 bytes in 0.042s)
+== fdroid client ==
+Starting: Intent { cmp=org.fdroid.fdroid/.views.main.MainActivity }
+Error type 3
+Error: Activity class {org.fdroid.fdroid/org.fdroid.fdroid.views.main.MainActivity} does not exist.
+tap_miss=next
+tap_miss=allow|skip|ok|got it|continue
+== waiting for fdroid index ==
+wait_timeout=latest|categories|nearby|browse|search
+== clip02 fdroid search + app page + install ==
+tap_miss=search
+tap_any_failed=search
+tap_miss=Termux:Styling|Termux Styling
+tap_miss=styling
+wait_timeout=install
+tap_miss=^install$|install
+tap_miss=install
+tap_miss=allow
+tap_miss=ok
+tap_miss=continue
+tap_any_failed=install|allow|ok|continue
+tap_miss=open
+tap_miss=done
+tap_any_failed=open|done
+/sdcard/l25-02-fdroid.mp4: 1 file pulled, 0 skipped. 15.5 MB/s (705561 bytes in 0.043s)
+fdroid_result=
+fdroid_path_failed -> installing styling.apk from f-droid.org/repo
+Performing Streamed Install
+Success
+styling_after=package:com.termux.styling
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+== clip03 color ==
+tap_miss=more
+tap_any_failed=more
+tap_miss=style
+tap_any_failed=style
+tap_miss=choose color
+tap_miss=color
+tap_any_failed=choose color|color
+colorpick=
+tapped color 844 1644 END
+/sdcard/l25-03-color.mp4: 1 file pulled, 0 skipped. 152.4 MB/s (254694 bytes in 0.002s)
+== clip04 color 2 ==
+tap_miss=more
+tap_any_failed=more
+tap_miss=style
+tap_any_failed=style
+tap_miss=choose color
+tap_miss=color
+tap_any_failed=choose color|color
+color2=
+tapped color2 387 1742 ALT
+/sdcard/l25-04-color2.mp4: 1 file pulled, 0 skipped. 233.0 MB/s (456501 bytes in 0.002s)
+== clip05 font ==
+tap_miss=more
+tap_any_failed=more
+tap_miss=style
+tap_any_failed=style
+tap_miss=choose font
+tap_miss=font
+tap_any_failed=choose font|font
+fontpick=
+tapped font 692 1644 ↑
+/sdcard/l25-05-font.mp4: 1 file pulled, 0 skipped. 230.3 MB/s (845429 bytes in 0.004s)
+== clip06 restore ==
+tap_miss=more
+tap_any_failed=more
+tap_miss=style
+tap_any_failed=style
+tap_miss=choose font
+tap_miss=font
+tap_any_failed=choose font|font
+defaultfont=
+tapped default font 83 1644 ESC
+tap_miss=more
+tap_any_failed=more
+tap_miss=style
+tap_any_failed=style
+tap_miss=choose color
+tap_miss=color
+tap_any_failed=choose color|color
+defaultcolor=
+tapped default color 83 1644 ESC
+/sdcard/l25-06-restore.mp4: 1 file pulled, 0 skipped. 174.4 MB/s (488800 bytes in 0.003s)
+== clip07 files ==
+/sdcard/l25-07-files.mp4: 1 file pulled, 0 skipped. 207.7 MB/s (922225 bytes in 0.004s)
+== done ==

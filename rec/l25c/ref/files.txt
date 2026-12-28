@@ -1,0 +1,24 @@
+== ls -l ~/.termux ==
+total 8
+-rw-rw-rw- 1 u0_a167 u0_a167 15 2026-12-28 22:45 termux.properties
+
+== head colors.properties ==
+head: /data/data/com.termux/files/home/.termux/colors.properties: No such file or directory
+
+== font.ttf ==
+ls: /data/data/com.termux/files/home/.termux/font.ttf: No such file or directory
+
+== packages ==
+package:com.termux.styling
+package:org.fdroid.fdroid
+package:com.termux
+
+== dumpsys signatures ==
+    signatures=PackageSignatures{a0d14e5 version:3, signatures:[7c3fcce], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    declared permissions:
+    signatures=PackageSignatures{16d19c8 version:3, signatures:[7c3fcce], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    install permissions:
