@@ -1,0 +1,31 @@
+boot=1 api=30
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+package:com.termux.styling
+package:com.termux
+uid=10167
+== extract real schemes + fonts from the add-on apk ==
+argonaut.properties
+base16-3024-dark.properties
+base16-3024-light.properties
+base16-apathy-dark.properties
+base16-apathy-light.properties
+Anonymous-Pro.ttf
+Bedstead-Condensed.ttf
+CascadiaCode.ttf
+Courier-Prime.ttf
+D2-Coding.ttf
+scheme=assets/colors/base16-default-light.properties font=assets/fonts/JetBrains-Mono.ttf
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: now disabled for user #0
+Input method com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService: now disabled for user #0
+-- ui[00-ready]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+== clip BEFORE (default theme) ==
+/sdcard/l25v4-before.mp4: 1 file pulled, 0 skipped. 145.6 MB/s (197973 bytes in 0.001s)
+== menu probe: keyevent 82 ==
+-- ui[m0-menu]: Select URL Share transcript Autofill username Autofill password Reset Kill process (5164) Style Keep screen on Help Settings Report Issue 
+style_item=540 1053 Style
+== clip MENU-COLOR ==
+tap=style -> 540 1053 Style
