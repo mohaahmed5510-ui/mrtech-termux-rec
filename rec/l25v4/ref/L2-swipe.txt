@@ -1,0 +1,14 @@
+ESC
+/
+―
+HOME
+↑
+END
+PGUP
+↹
+CTRL
+ALT
+←
+↓
+→
+PGDN
