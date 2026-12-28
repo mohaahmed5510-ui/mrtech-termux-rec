@@ -1,0 +1,100 @@
+name: record-l25b-styling
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/record-l25b-styling.yml'
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Fetch Termux 0.118.3 (F-Droid signed)
+        timeout-minutes: 10
+        run: |
+          set -x
+          for u in \
+            'https://f-droid.org/repo/com.termux_1002.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/com.termux_1002.apk' ; do
+            curl -fL --retry 2 --retry-delay 3 --max-time 240 --connect-timeout 20 -o termux.apk "$u" && break || true
+            echo "retry next mirror"
+          done
+          ls -l termux.apk && sha256sum termux.apk | tee apk.sha256
+      - name: Fetch Termux:Styling 0.32.1 (F-Droid signed, fallback install)
+        timeout-minutes: 6
+        run: |
+          set -x
+          for u in \
+            'https://f-droid.org/repo/com.termux.styling_1000.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/com.termux.styling_1000.apk' ; do
+            curl -fL --retry 2 --retry-delay 3 --max-time 120 --connect-timeout 20 -o styling.apk "$u" && break || true
+          done
+          ls -l styling.apk || true
+      - name: Fetch F-Droid client (best effort)
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          set -x
+          for u in \
+            'https://f-droid.org/repo/org.fdroid.fdroid_2000053.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/org.fdroid.fdroid_2000053.apk' ; do
+            curl -fL --retry 1 --retry-delay 2 --max-time 120 --connect-timeout 20 -o fdroid.apk "$u" && break || true
+          done
+          ls -l fdroid.apk || (echo 'no fdroid client' && echo -n > fdroid.apk)
+      - name: Helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -version | head -1
+      - name: Boot and record
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: bash $GITHUB_WORKSPACE/l25rec.sh
+      - name: Diagnostics
+        if: always()
+        run: |
+          cat diag.txt || true
+          ls -l clips shots ref 2>/dev/null || true
+      - name: Upload the raw clips
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l25b-clips
+          path: |
+            clips/
+            shots/
+            ref/
+            diag.txt
+      - name: Publish into the repo
+        if: always()
+        run: |
+          rm -rf rec/l25b
+          mkdir -p rec/l25b/shots rec/l25b/ref
+          for f in clips/*.mp4; do
+            [ -e "$f" ] || continue
+            cp "$f" "rec/l25b/$(basename "$f")" || true
+          done
+          cp diag.txt apk.sha256 rec/l25b/ 2>/dev/null || true
+          cp shots/*.png rec/l25b/shots/ 2>/dev/null || true
+          cp ref/*.txt rec/l25b/ref/ 2>/dev/null || true
+          cp clips/summary.txt rec/l25b/ 2>/dev/null || true
+          for f in rec/l25b/*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -show_entries format=duration,size -of csv=p=0 "$f" | tr '\n' ' ')"; done | tee rec/l25b/summary.txt
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l25b
+          git commit -m "l25 styling clips $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
