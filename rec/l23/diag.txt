@@ -2,11 +2,16 @@ id=uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(s
 Performing Streamed Install
 Success
 Starting: Intent { cmp=com.termux/.app.TermuxActivity }
--rw------- 1 u0_a166 u0_a166 3232 2026-12-28 18:44 /sdcard/clip1.mp4
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: now disabled for user #0
+Input method com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService: now disabled for user #0
+index_retry=1
+index_ok_after=2
+warm=1
+-rw------- 1 u0_a164 u0_a164 3232 2026-12-28 19:03 /sdcard/clip1.mp4
 installed=0
-/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 353.2 MB/s (996716 bytes in 0.003s)
--rw------- 1 u0_a166 u0_a166 3232 2026-12-28 18:52 /sdcard/clip2.mp4
-/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 333.0 MB/s (763383 bytes in 0.002s)
--rw------- 1 u0_a166 u0_a166 3232 2026-12-28 18:52 /sdcard/clip3.mp4
-/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 7.6 MB/s (335846 bytes in 0.042s)
+/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 268.0 MB/s (1263127 bytes in 0.004s)
+-rw------- 1 u0_a164 u0_a164 3232 2026-12-28 19:13 /sdcard/clip2.mp4
+/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 344.8 MB/s (3939942 bytes in 0.011s)
+-rw------- 1 u0_a164 u0_a164 3232 2026-12-28 19:14 /sdcard/clip3.mp4
+/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 192.5 MB/s (352915 bytes in 0.002s)
 == done ==
