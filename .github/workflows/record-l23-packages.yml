@@ -1,0 +1,92 @@
+name: record-l23-packages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/record-l23-packages.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3 (F-Droid, versionCode 1002)
+        run: |
+          curl -sSL -o termux.apk 'https://f-droid.org/repo/com.termux_1002.apk'
+          ls -l termux.apk
+          sha256sum termux.apk | tee apk.sha256
+
+      - name: Install helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr ffmpeg > /dev/null
+          tesseract --version | head -1
+
+      - name: Show the driver
+        run: |
+          bash -n rec/l23/driver.sh && echo SYNTAX_OK
+          wc -l rec/l23/driver.sh
+
+      - name: Boot the emulator and record the clips
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: bash "$GITHUB_WORKSPACE/rec/l23/driver.sh"
+
+      - name: Print diagnostics
+        if: always()
+        run: |
+          echo "=== diag ==="
+          cat diag.txt || true
+          echo "=== ref ==="
+          head -80 ref/*.txt 2>/dev/null || true
+          echo "=== clips ==="
+          ls -l clips shots 2>/dev/null || true
+
+      - name: Upload the raw clips
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l23-clips
+          path: |
+            clips/
+            shots/
+            ref/
+            diag.txt
+            apk.sha256
+          if-no-files-found: warn
+
+      - name: Publish the raw clips into the repo
+        if: always()
+        run: |
+          rm -rf rec/l23/clips rec/l23/shots rec/l23/ref
+          mkdir -p rec/l23/shots rec/l23/ref
+          cp clips/clip1.mp4 rec/l23/1-install-four.mp4 2>/dev/null || echo NO_CLIP1
+          cp clips/clip2.mp4 rec/l23/2-versions.mp4 2>/dev/null || echo NO_CLIP2
+          cp clips/clip3.mp4 rec/l23/3-curl-head.mp4 2>/dev/null || echo NO_CLIP3
+          cp diag.txt apk.sha256 rec/l23/ 2>/dev/null || true
+          cp shots/*.png rec/l23/shots/ 2>/dev/null || true
+          cp ref/*.txt rec/l23/ref/ 2>/dev/null || true
+          for f in rec/l23/*.mp4 ; do echo "$f $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,codec_name -show_entries format=duration,size -of csv=p=0 "$f" | tr '\n' ' ')"; done | tee rec/l23/summary.txt
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/l23
+          git commit -m "l23 packages clips raw $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
