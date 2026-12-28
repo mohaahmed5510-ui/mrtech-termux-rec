@@ -1,34 +1,32 @@
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
 0
--rw------- 1 u0_a161 u0_a161 16117725 2026-12-28 14:42 /sdcard/clip1.mp4
-/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 285.8 MB/s (16117725 bytes in 0.054s)
-OK_MP4_clip1 16117725
--rw------- 1 u0_a161 u0_a161 405034 2026-12-28 14:43 /sdcard/clip2.mp4
-/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 159.9 MB/s (405034 bytes in 0.002s)
-OK_MP4_clip2 405034
--rw------- 1 u0_a161 u0_a161 1777028 2026-12-28 14:44 /sdcard/clip3.mp4
-/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 258.1 MB/s (1777028 bytes in 0.007s)
-OK_MP4_clip3 1777028
-clips/clip1.mp4 1080,1920 167.911433 
-clips/clip2.mp4 1080,1920 20.540300 
-clips/clip3.mp4 1080,1920 48.087122 
+ls: /sdcard/clip1.mp4: No such file or directory
+adb: error: failed to stat remote object '/sdcard/clip1.mp4': No such file or directory
+NO_MP4_clip1
+-rw------- 1 u0_a159 u0_a159 345939 2026-12-28 15:09 /sdcard/clip2.mp4
+/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 142.5 MB/s (345939 bytes in 0.002s)
+OK_MP4_clip2 345939
+-rw------- 1 u0_a159 u0_a159 1878246 2026-12-28 15:10 /sdcard/clip3.mp4
+/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 265.2 MB/s (1878246 bytes in 0.007s)
+OK_MP4_clip3 1878246
+clips/clip2.mp4 1080,1920 87.078833 
+clips/clip3.mp4 1080,1920 49.054244 
 clips:
-total 17872
--rw-r--r-- 1 runner runner        0 Dec 28 12:39 clip1.err
--rw-r--r-- 1 runner runner 16117725 Dec 28 12:42 clip1.mp4
--rw-r--r-- 1 runner runner        0 Dec 28 12:42 clip2.err
--rw-r--r-- 1 runner runner   405034 Dec 28 12:43 clip2.mp4
--rw-r--r-- 1 runner runner        0 Dec 28 12:43 clip3.err
--rw-r--r-- 1 runner runner  1777028 Dec 28 12:45 clip3.mp4
+total 2180
+-rw-r--r-- 1 runner runner      49 Dec 28 13:03 clip1.err
+-rw-r--r-- 1 runner runner       0 Dec 28 13:08 clip2.err
+-rw-r--r-- 1 runner runner  345939 Dec 28 13:09 clip2.mp4
+-rw-r--r-- 1 runner runner       0 Dec 28 13:09 clip3.err
+-rw-r--r-- 1 runner runner 1878246 Dec 28 13:10 clip3.mp4
 
 shots:
-total 1476
--rw-r--r-- 1 runner runner 167999 Dec 28 12:38 00-first-open.png
--rw-r--r-- 1 runner runner 239494 Dec 28 12:39 01-after-warmup.png
--rw-r--r-- 1 runner runner 158133 Dec 28 12:45 99-final-ok.png
--rw-r--r-- 1 runner runner 110413 Dec 28 12:42 clip1-end.png
--rw-r--r-- 1 runner runner 224990 Dec 28 12:40 clip1-list.png
--rw-r--r-- 1 runner runner 214188 Dec 28 12:43 clip2-end.png
--rw-r--r-- 1 runner runner 223796 Dec 28 12:44 clip3-err.png
--rw-r--r-- 1 runner runner 157396 Dec 28 12:45 clip3-ok.png
+total 1460
+-rw-r--r-- 1 runner runner 166225 Dec 28 13:02 00-first-open.png
+-rw-r--r-- 1 runner runner 240456 Dec 28 13:03 01-after-warmup.png
+-rw-r--r-- 1 runner runner 164203 Dec 28 13:11 99-final-ok.png
+-rw-r--r-- 1 runner runner  69858 Dec 28 13:08 clip1-end.png
+-rw-r--r-- 1 runner runner 224641 Dec 28 13:03 clip1-list.png
+-rw-r--r-- 1 runner runner 221355 Dec 28 13:09 clip2-end.png
+-rw-r--r-- 1 runner runner 223213 Dec 28 13:10 clip3-err.png
+-rw-r--r-- 1 runner runner 164246 Dec 28 13:10 clip3-ok.png
