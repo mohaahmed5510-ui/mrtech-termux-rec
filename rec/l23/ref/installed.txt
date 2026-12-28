@@ -1,10 +1,8 @@
-== installed binaries ==
--rwx------ 1 u0_a167 u0_a167  326440 2026-12-10 10:19 /data/data/com.termux/files/usr/bin/curl
--rwx------ 1 u0_a167 u0_a167 3716480 2026-12-22 02:15 /data/data/com.termux/files/usr/bin/git
--rwx------ 1 u0_a167 u0_a167  424248 2026-12-17 12:21 /data/data/com.termux/files/usr/bin/nano
--rwx------ 1 u0_a167 u0_a167  475472 2026-12-13 22:48 /data/data/com.termux/files/usr/bin/wget
-== dpkg status ==
+== installed ==
+ls: /data/data/com.termux/files/usr/bin/git: No such file or directory
+ls: /data/data/com.termux/files/usr/bin/wget: No such file or directory
+-rwx------ 1 u0_a167 u0_a167 292480 2026-12-28 18:43 /data/data/com.termux/files/usr/bin/curl
+-rwx------ 1 u0_a167 u0_a167 334240 2026-12-28 18:43 /data/data/com.termux/files/usr/bin/nano
+== dpkg ==
 Package: curl
-Package: git
 Package: nano
-Package: wget

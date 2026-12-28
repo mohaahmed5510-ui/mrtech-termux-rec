@@ -1,13 +1,12 @@
-== adb start ==
-boot_completed=1
-== install apk ==
+id=uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:su:s0
 Performing Streamed Install
 Success
-package:com.termux
-== launch ==
 Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+-rw------- 1 u0_a166 u0_a166 3232 2026-12-28 18:44 /sdcard/clip1.mp4
 installed=0
-adb: error: failed to stat remote object '/sdcard/clip1.mp4': No such file or directory
-adb: error: failed to stat remote object '/sdcard/clip2.mp4': No such file or directory
-adb: error: failed to stat remote object '/sdcard/clip3.mp4': No such file or directory
+/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 353.2 MB/s (996716 bytes in 0.003s)
+-rw------- 1 u0_a166 u0_a166 3232 2026-12-28 18:52 /sdcard/clip2.mp4
+/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 333.0 MB/s (763383 bytes in 0.002s)
+-rw------- 1 u0_a166 u0_a166 3232 2026-12-28 18:52 /sdcard/clip3.mp4
+/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 7.6 MB/s (335846 bytes in 0.042s)
 == done ==

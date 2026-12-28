@@ -1,1 +1,3 @@
-rec/l23/*.mp4 
+rec/l23/1-install-four.mp4 
+rec/l23/2-versions.mp4 
+rec/l23/3-curl-head.mp4 
