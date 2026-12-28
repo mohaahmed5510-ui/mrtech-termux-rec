@@ -1,0 +1,13 @@
+== adb start ==
+boot_completed=1
+== install apk ==
+Performing Streamed Install
+Success
+package:com.termux
+== launch ==
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+installed=0
+adb: error: failed to stat remote object '/sdcard/clip1.mp4': No such file or directory
+adb: error: failed to stat remote object '/sdcard/clip2.mp4': No such file or directory
+adb: error: failed to stat remote object '/sdcard/clip3.mp4': No such file or directory
+== done ==
