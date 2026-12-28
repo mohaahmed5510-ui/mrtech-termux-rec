@@ -1,0 +1,17 @@
+Back
+App info
+Search settings
+Termux
+Open
+Uninstall
+Force stop
+Notifications
+~0 notifications per week
+Permissions
+No permissions granted
+Storage & cache
+147 MB used in internal storage
+Mobile data & Wi‑Fi
+No data used
+Advanced
+Screen time, Battery, Open by default, Advanced

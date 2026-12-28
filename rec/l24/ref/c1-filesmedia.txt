@@ -1,0 +1,8 @@
+Back
+Files and media permission
+Search settings
+Termux
+FILES AND MEDIA ACCESS FOR THIS APP
+Allow management of all files
+Deny
+See all apps with this permission

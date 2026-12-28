@@ -1,0 +1,12 @@
+Back
+App permissions
+Search settings
+Help & feedback
+More options
+Termux
+ALLOWED
+No permissions allowed
+DENIED
+Files and media
+Remove permissions if app isn’t used
+To protect your data, permissions for this app will be removed if the app is unused for a few months.

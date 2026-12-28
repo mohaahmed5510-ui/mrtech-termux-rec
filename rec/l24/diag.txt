@@ -1,0 +1,41 @@
+== adb start ==
+id=uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:su:s0
+boot_completed=1
+== install termux (no auto-grant) ==
+Performing Streamed Install
+Success
+package:com.termux
+uid=10167
+== real test files on the shared storage ==
+/tmp/l24-download.txt: 1 file pushed, 0 skipped. 0.3 MB/s (28 bytes in 0.000s)
+/tmp/my file.txt: 1 file pushed, 0 skipped. 0.5 MB/s (36 bytes in 0.000s)
+/tmp/l24-photo.jpg: 1 file pushed, 0 skipped. 37.6 MB/s (2519 bytes in 0.000s)
+/tmp/l24-photo.jpg: 1 file pushed, 0 skipped. 42.8 MB/s (2519 bytes in 0.000s)
+/tmp/l24-clip.mp4: 1 file pushed, 0 skipped. 46.7 MB/s (3272 bytes in 0.000s)
+/tmp/l24-tone.mp3: 1 file pushed, 0 skipped. 174.5 MB/s (16526 bytes in 0.000s)
+== clip1 settings ==
+tap=Permissions at 305 1026
+tap=Files and media at 335 1091
+/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 282.5 MB/s (845338 bytes in 0.003s)
+== launch termux ==
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: now disabled for user #0
+Input method com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService: now disabled for user #0
+== clip2 setup-storage ==
+tap=Allow at 540 1023
+/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 256.8 MB/s (746670 bytes in 0.003s)
+== clip3 paths ==
+/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 235.4 MB/s (680092 bytes in 0.003s)
+== clip4 folders ==
+/sdcard/clip4.mp4: 1 file pulled, 0 skipped. 298.1 MB/s (1307908 bytes in 0.004s)
+== clip5 copy phone->termux ==
+/sdcard/clip5.mp4: 1 file pulled, 0 skipped. 278.2 MB/s (942128 bytes in 0.003s)
+== clip6 move phone->termux ==
+/sdcard/clip6.mp4: 1 file pulled, 0 skipped. 288.0 MB/s (1025449 bytes in 0.003s)
+== clip7 copy termux->phone ==
+/sdcard/clip7.mp4: 1 file pulled, 0 skipped. 246.9 MB/s (924742 bytes in 0.004s)
+== clip8 move termux->phone ==
+/sdcard/clip8.mp4: 1 file pulled, 0 skipped. 252.4 MB/s (954191 bytes in 0.004s)
+== clip9 spaces ==
+/sdcard/clip9.mp4: 1 file pulled, 0 skipped. 218.0 MB/s (776445 bytes in 0.003s)
+== done ==

@@ -1,0 +1,20 @@
+/sdcard/DCIM/Camera:
+total 8
+-rw------- 1 u0_a159 u0_a159 2519 2026-12-28 20:39 photo-l24.jpg
+
+/sdcard/Download:
+total 16
+-rw------- 1 u0_a159 u0_a159 28 2026-12-28 20:39 l24-download.txt
+-rw------- 1 u0_a159 u0_a159 36 2026-12-28 20:39 my file.txt
+
+/sdcard/Movies:
+total 8
+-rw------- 1 u0_a159 u0_a159 3272 2026-12-28 20:39 clip-l24.mp4
+
+/sdcard/Music:
+total 24
+-rw------- 1 u0_a159 u0_a159 16526 2026-12-28 20:39 tone-l24.mp3
+
+/sdcard/Pictures:
+total 8
+-rw------- 1 u0_a159 u0_a159 2519 2026-12-28 20:39 picture-l24.jpg

@@ -1,0 +1,66 @@
+== ls -l ~/storage ==
+total 24
+lrwxrwxrwx 1 u0_a167 u0_a167 24 2026-12-28 20:40 dcim -> /storage/emulated/0/DCIM
+lrwxrwxrwx 1 u0_a167 u0_a167 28 2026-12-28 20:40 downloads -> /storage/emulated/0/Download
+lrwxrwxrwx 1 u0_a167 u0_a167 26 2026-12-28 20:40 movies -> /storage/emulated/0/Movies
+lrwxrwxrwx 1 u0_a167 u0_a167 25 2026-12-28 20:40 music -> /storage/emulated/0/Music
+lrwxrwxrwx 1 u0_a167 u0_a167 28 2026-12-28 20:40 pictures -> /storage/emulated/0/Pictures
+lrwxrwxrwx 1 u0_a167 u0_a167 19 2026-12-28 20:40 shared -> /storage/emulated/0
+
+== ls /sdcard ==
+Alarms
+Android
+Audiobooks
+DCIM
+Documents
+Download
+Movies
+Music
+Notifications
+Pictures
+Podcasts
+Ringtones
+ui.xml
+
+== ls ~/storage/shared ==
+Alarms
+Android
+Audiobooks
+DCIM
+Documents
+Download
+Movies
+Music
+Notifications
+Pictures
+Podcasts
+Ringtones
+ui.xml
+
+== ls ~/storage/downloads ==
+l24-download.txt
+l24-home.txt
+l24-home2.txt
+my file.txt
+
+== ls ~ (home) ==
+l24-download.txt
+l24-home.txt
+l24-move.txt
+storage
+
+== ls ~/storage/dcim/Camera ==
+photo-l24.jpg
+
+== readlink of each symlink ==
+shared -> /storage/emulated/0
+downloads -> /storage/emulated/0/Download
+dcim -> /storage/emulated/0/DCIM
+pictures -> /storage/emulated/0/Pictures
+movies -> /storage/emulated/0/Movies
+music -> /storage/emulated/0/Music
+external-1 -> 
+== df ==
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/fuse       5.8G  430M  5.3G   8% /mnt/user/0/emulated
+/dev/block/dm-5 5.8G  430M  5.3G   8% /mnt/user/0/emulated/0/Android/obb
