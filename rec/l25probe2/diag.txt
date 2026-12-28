@@ -1,0 +1,26 @@
+boot=1
+wm_size=Physical size: 1080x1920
+wm_density=Physical density: 420
+wm_size_override=Error: bad size -h
+Performing Streamed Install
+Success
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: now disabled for user #0
+Input method com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService: now disabled for user #0
+-- ui[p0-ready]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+== swipe1500 at 540,480 (y25) ==
+-- ui[p-y25]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+grep_more_y25=
+== swipe1500 at 540,768 (y40) ==
+-- ui[p-y40]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+grep_more_y40=
+== swipe1500 at 540,1152 (y60) ==
+-- ui[p-y60]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+grep_more_y60=
+== keyevent 82 ==
+-- ui[p-key82]: Select URL Share transcript Autofill username Autofill password Reset Kill process (5063) Style Keep screen on Help Settings Report Issue 
+grep_more_key82=0
+== motionevent 1152 ==
+-- ui[p-motion]: ESC / ― HOME ↑ END PGUP ↹ CTRL ALT ← ↓ → PGDN 
+grep_more_motion=0
+== probe done ==
