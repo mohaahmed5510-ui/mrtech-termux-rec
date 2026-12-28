@@ -1,34 +1,34 @@
     versionCode=1002 minSdk=24 targetSdk=28
     versionName=0.118.3
 0
--rw------- 1 u0_a162 u0_a162 4834158 2026-12-28 14:12 /sdcard/clip1.mp4
-/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 315.1 MB/s (4834158 bytes in 0.015s)
-OK_MP4_clip1 4834158
--rw------- 1 u0_a162 u0_a162 656860 2026-12-28 14:12 /sdcard/clip2.mp4
-/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 199.6 MB/s (656860 bytes in 0.003s)
-OK_MP4_clip2 656860
--rw------- 1 u0_a162 u0_a162 373126 2026-12-28 14:13 /sdcard/clip3.mp4
-/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 153.5 MB/s (373126 bytes in 0.002s)
-OK_MP4_clip3 373126
-clips/clip1.mp4 1080,1920 129.246356 
-clips/clip2.mp4 1080,1920 19.207867 
-clips/clip3.mp4 1080,1920 52.103700 
+-rw------- 1 u0_a163 u0_a163 17535990 2026-12-28 14:25 /sdcard/clip1.mp4
+/sdcard/clip1.mp4: 1 file pulled, 0 skipped. 255.9 MB/s (17535990 bytes in 0.065s)
+OK_MP4_clip1 17535990
+-rw------- 1 u0_a163 u0_a163 414884 2026-12-28 14:25 /sdcard/clip2.mp4
+/sdcard/clip2.mp4: 1 file pulled, 0 skipped. 233.3 MB/s (414884 bytes in 0.002s)
+OK_MP4_clip2 414884
+-rw------- 1 u0_a163 u0_a163 1839814 2026-12-28 14:26 /sdcard/clip3.mp4
+/sdcard/clip3.mp4: 1 file pulled, 0 skipped. 308.5 MB/s (1839814 bytes in 0.006s)
+OK_MP4_clip3 1839814
+clips/clip1.mp4 1080,1920 112.825611 
+clips/clip2.mp4 1080,1920 20.141933 
+clips/clip3.mp4 1080,1920 51.915678 
 clips:
-total 5736
--rw-r--r-- 1 runner runner       0 Dec 28 12:10 clip1.err
--rw-r--r-- 1 runner runner 4834158 Dec 28 12:12 clip1.mp4
--rw-r--r-- 1 runner runner       0 Dec 28 12:12 clip2.err
--rw-r--r-- 1 runner runner  656860 Dec 28 12:12 clip2.mp4
--rw-r--r-- 1 runner runner       0 Dec 28 12:13 clip3.err
--rw-r--r-- 1 runner runner  373126 Dec 28 12:14 clip3.mp4
+total 19336
+-rw-r--r-- 1 runner runner        0 Dec 28 12:23 clip1.err
+-rw-r--r-- 1 runner runner 17535990 Dec 28 12:25 clip1.mp4
+-rw-r--r-- 1 runner runner        0 Dec 28 12:25 clip2.err
+-rw-r--r-- 1 runner runner   414884 Dec 28 12:25 clip2.mp4
+-rw-r--r-- 1 runner runner        0 Dec 28 12:25 clip3.err
+-rw-r--r-- 1 runner runner  1839814 Dec 28 12:27 clip3.mp4
 
 shots:
-total 1640
--rw-r--r-- 1 runner runner 167224 Dec 28 12:09 00-first-open.png
--rw-r--r-- 1 runner runner 239025 Dec 28 12:10 01-after-warmup.png
--rw-r--r-- 1 runner runner 208463 Dec 28 12:15 99-final-ok.png
--rw-r--r-- 1 runner runner 208348 Dec 28 12:12 clip1-end.png
--rw-r--r-- 1 runner runner 223477 Dec 28 12:11 clip1-list.png
--rw-r--r-- 1 runner runner 206706 Dec 28 12:12 clip2-end.png
--rw-r--r-- 1 runner runner 206910 Dec 28 12:13 clip3-err.png
--rw-r--r-- 1 runner runner 206945 Dec 28 12:14 clip3-ok.png
+total 1572
+-rw-r--r-- 1 runner runner 166425 Dec 28 12:21 00-first-open.png
+-rw-r--r-- 1 runner runner 242385 Dec 28 12:23 01-after-warmup.png
+-rw-r--r-- 1 runner runner 169089 Dec 28 12:28 99-final-ok.png
+-rw-r--r-- 1 runner runner 176418 Dec 28 12:25 clip1-end.png
+-rw-r--r-- 1 runner runner 224595 Dec 28 12:23 clip1-list.png
+-rw-r--r-- 1 runner runner 224047 Dec 28 12:25 clip2-end.png
+-rw-r--r-- 1 runner runner 224514 Dec 28 12:26 clip3-err.png
+-rw-r--r-- 1 runner runner 167802 Dec 28 12:27 clip3-ok.png
