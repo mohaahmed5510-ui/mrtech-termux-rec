@@ -31,15 +31,13 @@ t "ls%s-a"; sleep 2; c 01_ls_typed; k 66; sleep 3; c 02_ls
 t clear; k 66; sleep 3
 t "pkg%supdate%s-y"; k 66; sleep 100; c 03_update
 t clear; k 66; sleep 3
-t "pkg%supgrade%s-y"; k 66; sleep 160; c 03b_upgrade
+tq "pkg install -y -o Dpkg::Options::=--force-confnew openssl"; k 66; sleep 100
 t clear; k 66; sleep 3
-t "pkg%sinstall%szsh%snano%s-y"; k 66; sleep 110; c 04_install
+t "pkg%sinstall%szsh%snano%sgit%s-y"; k 66; sleep 150; c 04_install
 t clear; k 66; sleep 3
-t "pkg%sinstall%sgit%sopenssl%s-y"; k 66; sleep 100; c 04b_git
-t clear; k 66; sleep 3
-t zsh; k 66; sleep 5; c 05_zsh
-t "which%szsh"; k 66; sleep 3; c 06_which
-t "git%s--version"; k 66; sleep 3; c 07_gitver
+t zsh; k 66; sleep 6; c 05_zsh
+t "zsh%s--version"; k 66; sleep 3; c 06_zshver
+t "git%s--version"; k 66; sleep 4; c 07_gitver
 t clear; k 66; sleep 2
 t "ls%s-a"; k 66; sleep 3; c 08_lsa
 t "nano%s~/.zshrc"; k 66; sleep 6; c 09_nano_empty
