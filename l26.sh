@@ -11,6 +11,7 @@ k(){ $ADB shell input keyevent "$1"; }
 c(){ $ADB exec-out screencap -p > "caps/$1.png" 2>/dev/null || true; log "cap $1 $(stat -c%s caps/$1.png 2>/dev/null)"; }
 ctrlo(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 43; sleep 3; }
 ctrlx(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 52; sleep 4; }
+tq(){ local s="$1"; local e="${s//\'/\'\\\'\'}"; $ADB shell "input text '$e'"; }
 ctrlc(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 40; sleep 3; }
 
 set -x
@@ -40,11 +41,11 @@ t "git%s--version"; k 66; sleep 3; c 07_gitver
 t clear; k 66; sleep 2
 t "ls%s-a"; k 66; sleep 3; c 08_lsa
 t "nano%s~/.zshrc"; k 66; sleep 6; c 09_nano_empty
-t "alias%sll='ls%s-lh'"; k 66; sleep 2
-t "alias%s..='cd%s..'"; k 66; sleep 2
-t "alias%sgs='git%sstatus'"; k 66; sleep 2
-t "alias%shome='cd%s~'"; k 66; sleep 2
-t "alias%scls='clear'"; k 66; sleep 3
+tq "alias%sll='ls%s-lh'"; k 66; sleep 2
+tq "alias%s..='cd%s..'"; k 66; sleep 2
+tq "alias%sgs='git%sstatus'"; k 66; sleep 2
+tq "alias%shome='cd%s~'"; k 66; sleep 2
+tq "alias%scls='clear'"; k 66; sleep 3
 c 10_nano_typed
 ctrlo; c 11_nano_save
 k 66; sleep 3; c 11b_nano_confirm
@@ -60,15 +61,15 @@ t "cd%sdemo"; k 66; sleep 3
 t ..; k 66; sleep 3; c 16_dotdot
 t home; k 66; sleep 4; c 17_home
 t "nano%s~/.zshrc"; k 66; sleep 6
-t "PS1='%F{green}%~%f%s%F{cyan}%n%f%s%F{red}>%f%s'"; k 66; sleep 3; c 18_ps1_typed
+tq "PS1='%F{green}%~%f%s%F{cyan}%n%f%s%F{red}>%f%s'"; k 66; sleep 3; c 18_ps1_typed
 ctrlo; k 66; sleep 3; ctrlx
 t "source%s~/.zshrc"; k 66; sleep 4; c 19_ps1_new
 t "nano%s~/.zshrc"; k 66; sleep 6
-t "PS1='%F{magenta}%1~%f%s%F{blue}>%f%s'"; k 66; sleep 3
+tq "PS1='%F{magenta}%1~%f%s%F{blue}>%f%s'"; k 66; sleep 3
 ctrlo; k 66; sleep 3; ctrlx
 t "source%s~/.zshrc"; k 66; sleep 4; c 20_ps1_new2
 t "nano%s~/.zshrc"; k 66; sleep 6
-t "alias%sbrk='echo%shi"; k 66; sleep 3
+tq "alias%sbrk='echo%shi"; k 66; sleep 3
 ctrlo; k 66; sleep 3; ctrlx
 t "source%s~/.zshrc"; k 66; sleep 5; c 21_error
 t "nano%s~/.zshrc"; k 66; sleep 6
@@ -76,7 +77,7 @@ ctrlc
 ctrlo; k 66; sleep 3; ctrlx
 t "source%s~/.zshrc"; k 66; sleep 4; c 22_fixed
 t clear; k 66; sleep 2
-t 'sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'; k 66
+tq 'sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'; k 66
 sleep 60; c 23_omz_prompt
 k 66; sleep 50; c 24_omz_done
 t clear; k 66; sleep 3
@@ -84,12 +85,12 @@ t "ls%s-a"; k 66; sleep 3; c 25_lsa2
 t "head%s-30%s~/.zshrc"; k 66; sleep 3; c 26_zshrc_omz
 t "nano%s~/.zshrc"; k 66; sleep 7
 ctrlc; sleep 1
-t 'ZSH_THEME="cloud"'; k 66; sleep 3
+tq 'ZSH_THEME="cloud"'; k 66; sleep 3
 ctrlo; k 66; sleep 3; ctrlx
 t "source%s~/.zshrc"; k 66; sleep 5; c 27_theme
 t "nano%s~/.zshrc"; k 66; sleep 7
 ctrlc; sleep 1
-t "plugins=(git%sz)"; k 66; sleep 3
+tq "plugins=(git%sz)"; k 66; sleep 3
 ctrlo; k 66; sleep 3; ctrlx
 t "source%s~/.zshrc"; k 66; sleep 5; c 28_plugins
 t "mkdir%s-p%s~/projects/app"; k 66; sleep 3
