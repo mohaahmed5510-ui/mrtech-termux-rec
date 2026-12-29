@@ -1,0 +1,327 @@
+name: record-l26
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux APK and write the settings script
+        run: |
+          curl -sSL -o termux.apk 'https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3%2Bgithub-debug_x86_64.apk'
+          ls -l termux.apk
+          cat > setup-termux.sh <<'SH'
+          run-as com.termux sh -c 'mkdir -p files/home/.termux && printf "fontsize=24\nextra-keys = []\n" > files/home/.termux/termux.properties && cat files/home/.termux/termux.properties'
+          am force-stop com.termux
+          SH
+          cat setup-termux.sh
+
+      - name: Boot emulator and capture lesson 26
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            set -x
+            adb install -r termux.apk
+            adb push setup-termux.sh /data/local/tmp/s.sh
+            adb shell sh /data/local/tmp/s.sh || true
+            adb shell wm size 720x1280
+            adb shell wm density 360
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
+            mkdir -p caps
+            t() { adb shell input text "$1"; }
+            k() { adb shell input keyevent "$1"; }
+            c() { adb exec-out screencap -p > "caps/$1.png"; }
+            adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+            sleep 25
+            k 66
+            sleep 4
+            t clear
+            k 66
+            sleep 3
+            c 00_start
+            t "ls%s-a"
+            sleep 2
+            c 01_ls_typed
+            k 66
+            sleep 3
+            c 02_ls
+            t clear
+            k 66
+            sleep 3
+            t "pkg%supdate%s-y"
+            k 66
+            sleep 100
+            c 03_update
+            t clear
+            k 66
+            sleep 3
+            t "pkg%sinstall%szsh%sgit%snano%s-y"
+            k 66
+            sleep 150
+            c 04_install
+            t clear
+            k 66
+            sleep 3
+            t zsh
+            k 66
+            sleep 5
+            c 05_zsh
+            t clear
+            k 66
+            sleep 2
+            t "which%szsh"
+            k 66
+            sleep 3
+            c 06_which
+            t "git%s--version"
+            k 66
+            sleep 3
+            c 07_gitver
+            t clear
+            k 66
+            sleep 2
+            t "ls%s-a"
+            k 66
+            sleep 3
+            c 08_lsa
+            t "nano%s~/.zshrc"
+            k 66
+            sleep 5
+            c 09_nano_empty
+            t "alias%sll='ls%s-lh'"
+            k 66
+            sleep 2
+            t "alias%s..='cd%s..'"
+            k 66
+            sleep 2
+            t "alias%sgs='git%sstatus'"
+            k 66
+            sleep 2
+            t "alias%shome='cd%s~'"
+            k 66
+            sleep 2
+            t "alias%scls='clear'"
+            k 66
+            sleep 3
+            c 10_nano_typed
+            adb shell input keycombination 113 43
+            sleep 3
+            c 11_nano_save
+            k 66
+            sleep 3
+            adb shell input keycombination 113 52
+            sleep 4
+            c 12_nano_exit
+            t "cat%s~/.zshrc"
+            k 66
+            sleep 3
+            c 13_cat
+            t "cp%s~/.zshrc%s~/.zshrc.bak"
+            k 66
+            sleep 3
+            c 14_backup
+            t "source%s~/.zshrc"
+            k 66
+            sleep 3
+            t ll
+            k 66
+            sleep 4
+            c 15_ll
+            t "mkdir%sdemo"
+            k 66
+            sleep 2
+            t "cd%sdemo"
+            k 66
+            sleep 3
+            t ..
+            k 66
+            sleep 3
+            c 16_dotdot
+            t home
+            k 66
+            sleep 4
+            c 17_home
+            t "nano%s~/.zshrc"
+            k 66
+            sleep 5
+            t "PS1='%F{green}%~%f%s%F{cyan}%n%f%s%F{red}>%f%s'"
+            k 66
+            sleep 3
+            c 18_ps1_typed
+            adb shell input keycombination 113 43
+            sleep 3
+            k 66
+            sleep 3
+            adb shell input keycombination 113 52
+            sleep 4
+            t "source%s~/.zshrc"
+            k 66
+            sleep 4
+            c 19_ps1_new
+            t "nano%s~/.zshrc"
+            k 66
+            sleep 5
+            t "PS1='%F{magenta}%1~%f%s%F{blue}>%f%s'"
+            k 66
+            sleep 3
+            adb shell input keycombination 113 43
+            sleep 3
+            k 66
+            sleep 3
+            adb shell input keycombination 113 52
+            sleep 4
+            t "source%s~/.zshrc"
+            k 66
+            sleep 4
+            c 20_ps1_new2
+            t "nano%s~/.zshrc"
+            k 66
+            sleep 5
+            t "alias%sbrk='echo%shi"
+            k 66
+            sleep 3
+            adb shell input keycombination 113 43
+            sleep 3
+            k 66
+            sleep 3
+            adb shell input keycombination 113 52
+            sleep 4
+            t "source%s~/.zshrc"
+            k 66
+            sleep 5
+            c 21_error
+            t "nano%s~/.zshrc"
+            k 66
+            sleep 5
+            adb shell input keycombination 113 40
+            sleep 3
+            adb shell input keycombination 113 43
+            sleep 3
+            k 66
+            sleep 3
+            adb shell input keycombination 113 52
+            sleep 4
+            t "source%s~/.zshrc"
+            k 66
+            sleep 4
+            c 22_fixed
+            t clear
+            k 66
+            sleep 2
+            t 'sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'
+            k 66
+            sleep 60
+            c 23_omz_prompt
+            k 66
+            sleep 45
+            c 24_omz_done
+            t clear
+            k 66
+            sleep 3
+            t "ls%s-a"
+            k 66
+            sleep 3
+            c 25_lsa2
+            t "head%s-30%s~/.zshrc"
+            k 66
+            sleep 3
+            c 26_zshrc_omz
+            t "nano%s~/.zshrc"
+            k 66
+            sleep 6
+            adb shell input keycombination 113 40
+            sleep 1
+            t 'ZSH_THEME="cloud"'
+            k 66
+            sleep 3
+            adb shell input keycombination 113 43
+            sleep 3
+            k 66
+            sleep 3
+            adb shell input keycombination 113 52
+            sleep 4
+            t "source%s~/.zshrc"
+            k 66
+            sleep 5
+            c 27_theme
+            t "nano%s~/.zshrc"
+            k 66
+            sleep 6
+            adb shell input keycombination 113 40
+            sleep 1
+            t "plugins=(git%sz)"
+            k 66
+            sleep 3
+            adb shell input keycombination 113 43
+            sleep 3
+            k 66
+            sleep 3
+            adb shell input keycombination 113 52
+            sleep 4
+            t "source%s~/.zshrc"
+            k 66
+            sleep 5
+            c 28_plugins
+            t "mkdir%s-p%s~/projects/app"
+            k 66
+            sleep 3
+            t "cd%s~/projects/app"
+            k 66
+            sleep 3
+            t "git%sinit"
+            k 66
+            sleep 4
+            t gst
+            k 66
+            sleep 4
+            c 29_gst
+            t "cd%s~"
+            k 66
+            sleep 3
+            t "z%sapp"
+            k 66
+            sleep 4
+            c 30_z_plugin
+            echo "done" > diag.txt
+            ls caps | wc -l >> diag.txt
+
+      - name: Upload capture
+        uses: actions/upload-artifact@v4
+        with:
+          name: l26-caps
+          path: |
+            caps
+            diag.txt
+          if-no-files-found: warn
+
+      - name: Publish captures into the repo
+        run: |
+          mkdir -p rec
+          tar czf rec/l26-caps.tgz caps diag.txt
+          ls -l rec
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/
+          git commit -m "l26 capture $(date -u +%Y%m%d-%H%M%S)" || true
+          git push || true
