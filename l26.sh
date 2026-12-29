@@ -31,13 +31,13 @@ t clear; k 66; sleep 3
 c 00_start
 t "ls%s-a"; sleep 2; c 01_ls_typed; k 66; sleep 3; c 02_ls
 t clear; k 66; sleep 3
+tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'; k 66; sleep 3
 t "pkg%supdate%s-y"; k 66; sleep 100; c 03_update
+tq "pkg install -y -o Dpkg::Options::=--force-confnew git openssl"; k 66; sleep 140
 t clear; k 66; sleep 3
-tq "pkg install -y -o Dpkg::Options::=--force-confnew openssl"; k 66; sleep 100
+t "pkg%sinstall%szsh%snano%s-y"; k 66; sleep 120; c 04_install
 t clear; k 66; sleep 3
-t "pkg%sinstall%szsh%snano%sgit%s-y"; k 66; sleep 150; c 04_install
-t clear; k 66; sleep 3
-t zsh; k 66; sleep 6; c 05_zsh
+t zsh; k 66; sleep 7; c 05_zsh
 t "zsh%s--version"; k 66; sleep 3; c 06_zshver
 t "git%s--version"; k 66; sleep 4; c 07_gitver
 t clear; k 66; sleep 2
