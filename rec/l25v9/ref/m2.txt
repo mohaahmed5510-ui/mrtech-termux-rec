@@ -1,0 +1,13 @@
+Default
+Argonaut
+Base16 3024 Dark
+Base16 3024 Light
+Base16 Apathy Dark
+Base16 Apathy Light
+Base16 Ashes Dark
+Base16 Ashes Light
+Base16 Atelierdune Dark
+Base16 Atelierdune Light
+Base16 Atelierforest Dark
+Base16 Atelierforest Light
+Base16 Atelierheath Dark

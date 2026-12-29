@@ -1,0 +1,76 @@
+boot=1
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+== Chrome first-run ==
+Starting: Intent { act=android.intent.action.VIEW dat=https://f-droid.org/... }
+-- ui[c0]: Welcome to Chrome By using Chrome, you agree to the Google Terms of Service, and the Google Chrome and Chrome OS Additional Terms of Service. Help make Chrome better by sending usage statistics and crash reports to Google. Accept & continue 
+tapf=accept -> 539 1705 Accept_&_continue
+-- ui[c1]: Turn on sync? Sync your passwords, history & more on all devices Google may use your history to personalize Search, ads, and other Google services You can always choose what to sync in settings. No thanks Add account 
+tapf=no thanks|not now|skip|next -> 161 1689 No_thanks
+-- ui[c2]: Web View Home Connection is secure. Site information f-droid.org/packages/com.termux.styling/ 1 open tab, tap to switch tabs Update available. More options 
+== clip FDPAGE ==
+Starting: Intent { act=android.intent.action.VIEW dat=https://f-droid.org/... }
+-- ui[f1]: Termux:Styling | F-Droid - Free and Open Source Android App Repository F-Droid F-Droid APPS APPS NEWS NEWS DOCS DOCS ISSUES ISSUES CONTRIBUTE CONTRIBUTE ABOUT ABOUT package icon Termux:Styling Customize your Termux terminal This plugin for com.termux com.termux provides beautiful color schemes and   powerline-ready fonts to customize the appearance
+-- ui[f2]: Termux:Styling | F-Droid - Free and Open Source Android App Repository F-Droid F-Droid APPS APPS NEWS NEWS DOCS DOCS ISSUES ISSUES CONTRIBUTE CONTRIBUTE ABOUT ABOUT package icon Termux:Styling Customize your Termux terminal This plugin for com.termux com.termux provides beautiful color schemes and   powerline-ready fonts to customize the appearance
+/sdcard/l25v9-fdroid-page.mp4: 1 file pulled, 0 skipped. 362.3 MB/s (1166671 bytes in 0.003s)
+== clip ADDON app screen ==
+  bash arg: -p
+  bash arg: com.termux.styling
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux.styling, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux.styling"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux.styling"
+data="android.intent.category.LAUNCHER"
+** No activities found to run, monkey aborted.
+-- ui[a1]: Termux:Styling | F-Droid - Free and Open Source Android App Repository F-Droid F-Droid APPS APPS NEWS NEWS DOCS DOCS ISSUES ISSUES CONTRIBUTE CONTRIBUTE ABOUT ABOUT package icon Termux:Styling Customize your Termux terminal This plugin for com.termux com.termux provides beautiful color schemes and   powerline-ready fonts to customize the appearance
+/sdcard/l25v9-addon.mp4: 1 file pulled, 0 skipped. 58.5 MB/s (152768 bytes in 0.002s)
+== Termux menu ==
+Starting: Intent { cmp=com.termux/.app.TermuxActivity }
+Input method com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME: now disabled for user #0
+Input method com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService: now disabled for user #0
+== clip BEFORE ==
+/sdcard/l25v9-before.mp4: 1 file pulled, 0 skipped. 4.6 MB/s (200047 bytes in 0.042s)
+== clip MENU-COLOR ==
+-- ui[m0]: Select URL Share transcript Autofill username Autofill password Reset Kill process (6597) Style Keep screen on Help Settings Report Issue 
+tapf=style -> 540 1053 Style
+-- ui[m1]: CHOOSE COLOR CHOOSE FONT 
+tapf=choose color -> 310 928 CHOOSE_COLOR
+-- ui[m2]: Default Argonaut Base16 3024 Dark Base16 3024 Light Base16 Apathy Dark Base16 Apathy Light Base16 Ashes Dark Base16 Ashes Light Base16 Atelierdune Dark Base16 Atelierdune Light Base16 Atelierforest Dark Base16 Atelierforest Light Base16 Atelierheath Dark 
+colorpick=540 567 Base16_3024_Light
+tapped color
+-- ui[m3]: CHOOSE COLOR CHOOSE FONT 
+/sdcard/l25v9-menu-color.mp4: 1 file pulled, 0 skipped. 478.8 MB/s (1316301 bytes in 0.003s)
+== clip MENU-FONT ==
+-- ui[n0]: CHOOSE COLOR CHOOSE FONT 
+tapf_miss=style
+-- ui[n1]: CHOOSE COLOR CHOOSE FONT 
+tapf=choose font -> 781 928 CHOOSE_FONT
+-- ui[n2]: Default Anonymous Pro Bedstead Condensed CascadiaCode Courier Prime D2 Coding DejaVu Sans Mono Fantasque Sans Mono Fira Code Fira Mono GNU FreeFont Go Mono Hack 
+fontpick=540 1197 Fira_Code
+tapped font
+-- ui[n3]: CHOOSE COLOR CHOOSE FONT 
+/sdcard/l25v9-menu-font.mp4: 1 file pulled, 0 skipped. 371.9 MB/s (785441 bytes in 0.002s)
+== clip MENU-RESTORE ==
+-- ui[r0]: 
+tapf_miss=style
+-- ui[r1]: 
+tapf_miss=choose color
+-- ui[r2]: 
+defcolor=
+-- ui[r3]: CHOOSE COLOR CHOOSE FONT 
+tapf_miss=style
+-- ui[r4]: CHOOSE COLOR CHOOSE FONT 
+tapf=choose font -> 781 928 CHOOSE_FONT
+-- ui[r5]: Default Anonymous Pro Bedstead Condensed CascadiaCode Courier Prime D2 Coding DejaVu Sans Mono Fantasque Sans Mono Fira Code Fira Mono GNU FreeFont Go Mono Hack 
+deffont=540 189 Default
+-- ui[r6]: CHOOSE COLOR CHOOSE FONT 
+/sdcard/l25v9-menu-restore.mp4: 1 file pulled, 0 skipped. 363.6 MB/s (711732 bytes in 0.002s)
+== done ==
