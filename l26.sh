@@ -31,9 +31,11 @@ t "ls%s-a"; sleep 2; c 01_ls_typed; k 66; sleep 3; c 02_ls
 t clear; k 66; sleep 3
 t "pkg%supdate%s-y"; k 66; sleep 100; c 03_update
 t clear; k 66; sleep 3
+t "pkg%supgrade%s-y"; k 66; sleep 160; c 03b_upgrade
+t clear; k 66; sleep 3
 t "pkg%sinstall%szsh%snano%s-y"; k 66; sleep 110; c 04_install
 t clear; k 66; sleep 3
-t "pkg%sinstall%sgit%s-y"; k 66; sleep 90; c 04b_git
+t "pkg%sinstall%sgit%sopenssl%s-y"; k 66; sleep 100; c 04b_git
 t clear; k 66; sleep 3
 t zsh; k 66; sleep 5; c 05_zsh
 t "which%szsh"; k 66; sleep 3; c 06_which
