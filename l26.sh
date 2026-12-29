@@ -87,14 +87,14 @@ t clear; k 66; sleep 3
 t "ls%s-a"; k 66; sleep 3; c 25_lsa2
 t "head%s-20%s~/.zshrc"; k 66; sleep 3; c 26_zshrc_omz
 t "nano%s~/.zshrc"; k 66; sleep 7
-ctrlw; tq "ZSH_THEME"; k 66; sleep 2; c 26b_search_theme
+ctrlw; tq 'ZSH_THEME="robbyrussell"'; k 66; sleep 2; c 26b_search_theme
 ctrlk; sleep 1
 tq 'ZSH_THEME="cloud"'; k 66; sleep 2
 ctrlo; k 66; sleep 3; ctrlx
 t "grep%sZSH_THEME%s~/.zshrc"; k 66; sleep 3; c 27a_theme_set
 t "source%s~/.zshrc"; k 66; sleep 5; c 27_theme
 t "nano%s~/.zshrc"; k 66; sleep 7
-ctrlw; tq "plugins="; k 66; sleep 2; c 28b_search_plugins
+ctrlw; tq "plugins=(git)"; k 66; sleep 2; c 28b_search_plugins
 ctrlk; sleep 1
 tq "plugins=(git%sz)"; k 66; sleep 2
 ctrlo; k 66; sleep 3; ctrlx
