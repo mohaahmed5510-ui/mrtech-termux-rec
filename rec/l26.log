@@ -2,7 +2,7 @@
 Performing Streamed Install
 Success
 + adb push setup-termux.sh /data/local/tmp/s.sh
-setup-termux.sh: 1 file pushed, 0 skipped. 3.0 MB/s (205 bytes in 0.000s)
+setup-termux.sh: 1 file pushed, 0 skipped. 2.9 MB/s (205 bytes in 0.000s)
 + adb shell sh /data/local/tmp/s.sh
 run-as: package not debuggable: com.termux
 + adb shell wm size 720x1280
@@ -25,7 +25,7 @@ args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
 data="com.termux"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=21ms (0ms mobile, 0ms wifi, 21ms not connected)
+## Network stats: elapsed time=256ms (0ms mobile, 0ms wifi, 256ms not connected)
 + sleep 25
 + k 66
 + adb shell input keyevent 66
@@ -38,24 +38,24 @@ Events injected: 1
 + c 00_start
 + adb exec-out screencap -p
 ++ stat -c%s caps/00_start.png
-+ log 'cap 00_start 24480'
-+ echo 'cap 00_start 24480'
++ log 'cap 00_start 24875'
++ echo 'cap 00_start 24875'
 + t ls%s-a
 + adb shell input text ls%s-a
 + sleep 2
 + c 01_ls_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/01_ls_typed.png
-+ log 'cap 01_ls_typed 25553'
-+ echo 'cap 01_ls_typed 25553'
++ log 'cap 01_ls_typed 25993'
++ echo 'cap 01_ls_typed 25993'
 + k 66
 + adb shell input keyevent 66
 + sleep 3
 + c 02_ls
 + adb exec-out screencap -p
 ++ stat -c%s caps/02_ls.png
-+ log 'cap 02_ls 28790'
-+ echo 'cap 02_ls 28790'
++ log 'cap 02_ls 29228'
++ echo 'cap 02_ls 29228'
 + t clear
 + adb shell input text clear
 + k 66
@@ -69,53 +69,35 @@ Events injected: 1
 + c 03_update
 + adb exec-out screencap -p
 ++ stat -c%s caps/03_update.png
-+ log 'cap 03_update 150799'
-+ echo 'cap 03_update 150799'
++ log 'cap 03_update 146571'
++ echo 'cap 03_update 146571'
 + t clear
 + adb shell input text clear
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ t pkg%supgrade%s-y
-+ adb shell input text pkg%supgrade%s-y
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 160
-+ c 03b_upgrade
-+ adb exec-out screencap -p
-++ stat -c%s caps/03b_upgrade.png
-+ log 'cap 03b_upgrade 131215'
-+ echo 'cap 03b_upgrade 131215'
-+ t clear
-+ adb shell input text clear
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 3
-+ t pkg%sinstall%szsh%snano%s-y
-+ adb shell input text pkg%sinstall%szsh%snano%s-y
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 110
-+ c 04_install
-+ adb exec-out screencap -p
-++ stat -c%s caps/04_install.png
-+ log 'cap 04_install 126230'
-+ echo 'cap 04_install 126230'
-+ t clear
-+ adb shell input text clear
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 3
-+ t pkg%sinstall%sgit%sopenssl%s-y
-+ adb shell input text pkg%sinstall%sgit%sopenssl%s-y
++ tq 'pkg install -y -o Dpkg::Options::=--force-confnew openssl'
++ local 's=pkg install -y -o Dpkg::Options::=--force-confnew openssl'
++ local 'e=pkg install -y -o Dpkg::Options::=--force-confnew openssl'
++ adb shell 'input text '\''pkg install -y -o Dpkg::Options::=--force-confnew openssl'\'''
 + k 66
 + adb shell input keyevent 66
 + sleep 100
-+ c 04b_git
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t pkg%sinstall%szsh%snano%sgit%s-y
++ adb shell input text pkg%sinstall%szsh%snano%sgit%s-y
++ k 66
++ adb shell input keyevent 66
++ sleep 150
++ c 04_install
 + adb exec-out screencap -p
-++ stat -c%s caps/04b_git.png
-+ log 'cap 04b_git 126342'
-+ echo 'cap 04b_git 126342'
+++ stat -c%s caps/04_install.png
++ log 'cap 04_install 91067'
++ echo 'cap 04_install 91067'
 + t clear
 + adb shell input text clear
 + k 66
@@ -125,32 +107,32 @@ Events injected: 1
 + adb shell input text zsh
 + k 66
 + adb shell input keyevent 66
-+ sleep 5
++ sleep 6
 + c 05_zsh
 + adb exec-out screencap -p
 ++ stat -c%s caps/05_zsh.png
-+ log 'cap 05_zsh 123486'
-+ echo 'cap 05_zsh 123486'
-+ t which%szsh
-+ adb shell input text which%szsh
++ log 'cap 05_zsh 26513'
++ echo 'cap 05_zsh 26513'
++ t zsh%s--version
++ adb shell input text zsh%s--version
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ c 06_which
++ c 06_zshver
 + adb exec-out screencap -p
-++ stat -c%s caps/06_which.png
-+ log 'cap 06_which 124758'
-+ echo 'cap 06_which 124758'
+++ stat -c%s caps/06_zshver.png
++ log 'cap 06_zshver 36294'
++ echo 'cap 06_zshver 36294'
 + t git%s--version
 + adb shell input text git%s--version
 + k 66
 + adb shell input keyevent 66
-+ sleep 3
++ sleep 4
 + c 07_gitver
 + adb exec-out screencap -p
 ++ stat -c%s caps/07_gitver.png
-+ log 'cap 07_gitver 123647'
-+ echo 'cap 07_gitver 123647'
++ log 'cap 07_gitver 43747'
++ echo 'cap 07_gitver 43747'
 + t clear
 + adb shell input text clear
 + k 66
@@ -164,8 +146,8 @@ Events injected: 1
 + c 08_lsa
 + adb exec-out screencap -p
 ++ stat -c%s caps/08_lsa.png
-+ log 'cap 08_lsa 33371'
-+ echo 'cap 08_lsa 33371'
++ log 'cap 08_lsa 29867'
++ echo 'cap 08_lsa 29867'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
@@ -174,8 +156,8 @@ Events injected: 1
 + c 09_nano_empty
 + adb exec-out screencap -p
 ++ stat -c%s caps/09_nano_empty.png
-+ log 'cap 09_nano_empty 42890'
-+ echo 'cap 09_nano_empty 42890'
++ log 'cap 09_nano_empty 42731'
++ echo 'cap 09_nano_empty 42731'
 + tq 'alias%sll='\''ls%s-lh'\'''
 + local 's=alias%sll='\''ls%s-lh'\'''
 + local 'e=alias%sll='\''\'\'''\''ls%s-lh'\''\'\'''\'''
@@ -214,8 +196,8 @@ Events injected: 1
 + c 10_nano_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/10_nano_typed.png
-+ log 'cap 10_nano_typed 54731'
-+ echo 'cap 10_nano_typed 54731'
++ log 'cap 10_nano_typed 54480'
++ echo 'cap 10_nano_typed 54480'
 + ctrlo
 + adb shell input tap 155 1136
 + sleep 1
@@ -224,16 +206,16 @@ Events injected: 1
 + c 11_nano_save
 + adb exec-out screencap -p
 ++ stat -c%s caps/11_nano_save.png
-+ log 'cap 11_nano_save 62734'
-+ echo 'cap 11_nano_save 62734'
++ log 'cap 11_nano_save 61627'
++ echo 'cap 11_nano_save 61627'
 + k 66
 + adb shell input keyevent 66
 + sleep 3
 + c 11b_nano_confirm
 + adb exec-out screencap -p
 ++ stat -c%s caps/11b_nano_confirm.png
-+ log 'cap 11b_nano_confirm 57386'
-+ echo 'cap 11b_nano_confirm 57386'
++ log 'cap 11b_nano_confirm 57123'
++ echo 'cap 11b_nano_confirm 57123'
 + ctrlx
 + adb shell input tap 155 1136
 + sleep 1
@@ -242,8 +224,8 @@ Events injected: 1
 + c 12_nano_exit
 + adb exec-out screencap -p
 ++ stat -c%s caps/12_nano_exit.png
-+ log 'cap 12_nano_exit 36149'
-+ echo 'cap 12_nano_exit 36149'
++ log 'cap 12_nano_exit 32830'
++ echo 'cap 12_nano_exit 32830'
 + t echo%sNANO_OK
 + adb shell input text echo%sNANO_OK
 + k 66
@@ -252,8 +234,8 @@ Events injected: 1
 + c 12b_check
 + adb exec-out screencap -p
 ++ stat -c%s caps/12b_check.png
-+ log 'cap 12b_check 41329'
-+ echo 'cap 12b_check 41329'
++ log 'cap 12b_check 37385'
++ echo 'cap 12b_check 37385'
 + t clear
 + adb shell input text clear
 + k 66
@@ -267,8 +249,8 @@ Events injected: 1
 + c 13_cat
 + adb exec-out screencap -p
 ++ stat -c%s caps/13_cat.png
-+ log 'cap 13_cat 38709'
-+ echo 'cap 13_cat 38709'
++ log 'cap 13_cat 38546'
++ echo 'cap 13_cat 38546'
 + t cp%s~/.zshrc%s~/.zshrc.bak
 + adb shell input text cp%s~/.zshrc%s~/.zshrc.bak
 + k 66
@@ -277,8 +259,8 @@ Events injected: 1
 + c 14_backup
 + adb exec-out screencap -p
 ++ stat -c%s caps/14_backup.png
-+ log 'cap 14_backup 42505'
-+ echo 'cap 14_backup 42505'
++ log 'cap 14_backup 42175'
++ echo 'cap 14_backup 42175'
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
 + k 66
@@ -292,8 +274,8 @@ Events injected: 1
 + c 15_ll
 + adb exec-out screencap -p
 ++ stat -c%s caps/15_ll.png
-+ log 'cap 15_ll 52534'
-+ echo 'cap 15_ll 52534'
++ log 'cap 15_ll 48644'
++ echo 'cap 15_ll 48644'
 + t mkdir%sdemo
 + adb shell input text mkdir%sdemo
 + k 66
@@ -312,8 +294,8 @@ Events injected: 1
 + c 16_dotdot
 + adb exec-out screencap -p
 ++ stat -c%s caps/16_dotdot.png
-+ log 'cap 16_dotdot 70504'
-+ echo 'cap 16_dotdot 70504'
++ log 'cap 16_dotdot 53722'
++ echo 'cap 16_dotdot 53722'
 + t home
 + adb shell input text home
 + k 66
@@ -322,8 +304,8 @@ Events injected: 1
 + c 17_home
 + adb exec-out screencap -p
 ++ stat -c%s caps/17_home.png
-+ log 'cap 17_home 71940'
-+ echo 'cap 17_home 71940'
++ log 'cap 17_home 55673'
++ echo 'cap 17_home 55673'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
@@ -339,8 +321,8 @@ Events injected: 1
 + c 18_ps1_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/18_ps1_typed.png
-+ log 'cap 18_ps1_typed 60026'
-+ echo 'cap 18_ps1_typed 60026'
++ log 'cap 18_ps1_typed 60639'
++ echo 'cap 18_ps1_typed 60639'
 + ctrlo
 + adb shell input tap 155 1136
 + sleep 1
@@ -362,8 +344,8 @@ Events injected: 1
 + c 19_ps1_new
 + adb exec-out screencap -p
 ++ stat -c%s caps/19_ps1_new.png
-+ log 'cap 19_ps1_new 82498'
-+ echo 'cap 19_ps1_new 82498'
++ log 'cap 19_ps1_new 63153'
++ echo 'cap 19_ps1_new 63153'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
@@ -397,8 +379,8 @@ Events injected: 1
 + c 20_ps1_new2
 + adb exec-out screencap -p
 ++ stat -c%s caps/20_ps1_new2.png
-+ log 'cap 20_ps1_new2 96498'
-+ echo 'cap 20_ps1_new2 96498'
++ log 'cap 20_ps1_new2 71531'
++ echo 'cap 20_ps1_new2 71531'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
@@ -432,8 +414,8 @@ Events injected: 1
 + c 21_error
 + adb exec-out screencap -p
 ++ stat -c%s caps/21_error.png
-+ log 'cap 21_error 115242'
-+ echo 'cap 21_error 115242'
++ log 'cap 21_error 88020'
++ echo 'cap 21_error 88020'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
@@ -465,8 +447,8 @@ Events injected: 1
 + c 22_fixed
 + adb exec-out screencap -p
 ++ stat -c%s caps/22_fixed.png
-+ log 'cap 22_fixed 125375'
-+ echo 'cap 22_fixed 125375'
++ log 'cap 22_fixed 104256'
++ echo 'cap 22_fixed 104256'
 + t clear
 + adb shell input text clear
 + k 66
@@ -482,16 +464,16 @@ Events injected: 1
 + c 23_omz_prompt
 + adb exec-out screencap -p
 ++ stat -c%s caps/23_omz_prompt.png
-+ log 'cap 23_omz_prompt 53501'
-+ echo 'cap 23_omz_prompt 53501'
++ log 'cap 23_omz_prompt 131010'
++ echo 'cap 23_omz_prompt 131010'
 + k 66
 + adb shell input keyevent 66
 + sleep 50
 + c 24_omz_done
 + adb exec-out screencap -p
 ++ stat -c%s caps/24_omz_done.png
-+ log 'cap 24_omz_done 57404'
-+ echo 'cap 24_omz_done 57404'
++ log 'cap 24_omz_done 115582'
++ echo 'cap 24_omz_done 115582'
 + t clear
 + adb shell input text clear
 + k 66
@@ -505,8 +487,8 @@ Events injected: 1
 + c 25_lsa2
 + adb exec-out screencap -p
 ++ stat -c%s caps/25_lsa2.png
-+ log 'cap 25_lsa2 38969'
-+ echo 'cap 25_lsa2 38969'
++ log 'cap 25_lsa2 113883'
++ echo 'cap 25_lsa2 113883'
 + t head%s-30%s~/.zshrc
 + adb shell input text head%s-30%s~/.zshrc
 + k 66
@@ -515,8 +497,8 @@ Events injected: 1
 + c 26_zshrc_omz
 + adb exec-out screencap -p
 ++ stat -c%s caps/26_zshrc_omz.png
-+ log 'cap 26_zshrc_omz 72478'
-+ echo 'cap 26_zshrc_omz 72478'
++ log 'cap 26_zshrc_omz 133805'
++ echo 'cap 26_zshrc_omz 133805'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
@@ -556,8 +538,8 @@ Events injected: 1
 + c 27_theme
 + adb exec-out screencap -p
 ++ stat -c%s caps/27_theme.png
-+ log 'cap 27_theme 99607'
-+ echo 'cap 27_theme 99607'
++ log 'cap 27_theme 131007'
++ echo 'cap 27_theme 131007'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
@@ -597,8 +579,8 @@ Events injected: 1
 + c 28_plugins
 + adb exec-out screencap -p
 ++ stat -c%s caps/28_plugins.png
-+ log 'cap 28_plugins 126944'
-+ echo 'cap 28_plugins 126944'
++ log 'cap 28_plugins 128185'
++ echo 'cap 28_plugins 128185'
 + t mkdir%s-p%s~/projects/app
 + adb shell input text mkdir%s-p%s~/projects/app
 + k 66
@@ -622,8 +604,8 @@ Events injected: 1
 + c 29_gst
 + adb exec-out screencap -p
 ++ stat -c%s caps/29_gst.png
-+ log 'cap 29_gst 133208'
-+ echo 'cap 29_gst 133208'
++ log 'cap 29_gst 119016'
++ echo 'cap 29_gst 119016'
 + t cd%s~
 + adb shell input text cd%s~
 + k 66
@@ -637,11 +619,11 @@ Events injected: 1
 + c 30_z_plugin
 + adb exec-out screencap -p
 ++ stat -c%s caps/30_z_plugin.png
-+ log 'cap 30_z_plugin 146196'
-+ echo 'cap 30_z_plugin 146196'
++ log 'cap 30_z_plugin 140325'
++ echo 'cap 30_z_plugin 140325'
 ++ ls caps
 ++ wc -l
-+ log 'done 35 caps'
-+ echo 'done 35 caps'
++ log 'done 33 caps'
++ echo 'done 33 caps'
 + echo DONE
 DONE
