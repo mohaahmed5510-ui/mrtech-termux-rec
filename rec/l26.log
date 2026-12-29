@@ -1,17 +1,8 @@
-+ command -v adb
-/usr/local/lib/android/sdk/platform-tools/adb
-+ adb version
-Android Debug Bridge version 1.0.41
-Version 37.0.3-16887417
-Installed as /usr/local/lib/android/sdk/platform-tools/adb
-Running on Linux 7.0.0-1024-azure (x86_64)
-+ ls -l termux.apk
--rw-r--r-- 1 runner runner 113880067 Dec 29 01:05 termux.apk
 + adb install -r termux.apk
 Performing Streamed Install
 Success
 + adb push setup-termux.sh /data/local/tmp/s.sh
-setup-termux.sh: 1 file pushed, 0 skipped. 3.9 MB/s (205 bytes in 0.000s)
+setup-termux.sh: 1 file pushed, 0 skipped. 2.3 MB/s (205 bytes in 0.000s)
 + adb shell sh /data/local/tmp/s.sh
 run-as: package not debuggable: com.termux
 + adb shell wm size 720x1280
@@ -34,7 +25,7 @@ args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
 data="com.termux"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=95ms (0ms mobile, 0ms wifi, 95ms not connected)
+## Network stats: elapsed time=73ms (0ms mobile, 0ms wifi, 73ms not connected)
 + sleep 25
 + k 66
 + adb shell input keyevent 66
@@ -47,24 +38,24 @@ Events injected: 1
 + c 00_start
 + adb exec-out screencap -p
 ++ stat -c%s caps/00_start.png
-+ log 'cap 00_start 24554'
-+ echo 'cap 00_start 24554'
++ log 'cap 00_start 24469'
++ echo 'cap 00_start 24469'
 + t ls%s-a
 + adb shell input text ls%s-a
 + sleep 2
 + c 01_ls_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/01_ls_typed.png
-+ log 'cap 01_ls_typed 25628'
-+ echo 'cap 01_ls_typed 25628'
++ log 'cap 01_ls_typed 25542'
++ echo 'cap 01_ls_typed 25542'
 + k 66
 + adb shell input keyevent 66
 + sleep 3
 + c 02_ls
 + adb exec-out screencap -p
 ++ stat -c%s caps/02_ls.png
-+ log 'cap 02_ls 28865'
-+ echo 'cap 02_ls 28865'
++ log 'cap 02_ls 28781'
++ echo 'cap 02_ls 28781'
 + t clear
 + adb shell input text clear
 + k 66
@@ -78,23 +69,38 @@ Events injected: 1
 + c 03_update
 + adb exec-out screencap -p
 ++ stat -c%s caps/03_update.png
-+ log 'cap 03_update 150401'
-+ echo 'cap 03_update 150401'
++ log 'cap 03_update 145391'
++ echo 'cap 03_update 145391'
 + t clear
 + adb shell input text clear
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ t pkg%sinstall%szsh%sgit%snano%s-y
-+ adb shell input text pkg%sinstall%szsh%sgit%snano%s-y
++ t pkg%sinstall%szsh%snano%s-y
++ adb shell input text pkg%sinstall%szsh%snano%s-y
 + k 66
 + adb shell input keyevent 66
-+ sleep 150
++ sleep 110
 + c 04_install
 + adb exec-out screencap -p
 ++ stat -c%s caps/04_install.png
-+ log 'cap 04_install 130980'
-+ echo 'cap 04_install 130980'
++ log 'cap 04_install 155740'
++ echo 'cap 04_install 155740'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t pkg%sinstall%sgit%s-y
++ adb shell input text pkg%sinstall%sgit%s-y
++ k 66
++ adb shell input keyevent 66
++ sleep 90
++ c 04b_git
++ adb exec-out screencap -p
+++ stat -c%s caps/04b_git.png
++ log 'cap 04b_git 102414'
++ echo 'cap 04b_git 102414'
 + t clear
 + adb shell input text clear
 + k 66
@@ -108,13 +114,8 @@ Events injected: 1
 + c 05_zsh
 + adb exec-out screencap -p
 ++ stat -c%s caps/05_zsh.png
-+ log 'cap 05_zsh 25847'
-+ echo 'cap 05_zsh 25847'
-+ t clear
-+ adb shell input text clear
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 2
++ log 'cap 05_zsh 26615'
++ echo 'cap 05_zsh 26615'
 + t which%szsh
 + adb shell input text which%szsh
 + k 66
@@ -123,8 +124,8 @@ Events injected: 1
 + c 06_which
 + adb exec-out screencap -p
 ++ stat -c%s caps/06_which.png
-+ log 'cap 06_which 33022'
-+ echo 'cap 06_which 33022'
++ log 'cap 06_which 34804'
++ echo 'cap 06_which 34804'
 + t git%s--version
 + adb shell input text git%s--version
 + k 66
@@ -133,8 +134,8 @@ Events injected: 1
 + c 07_gitver
 + adb exec-out screencap -p
 ++ stat -c%s caps/07_gitver.png
-+ log 'cap 07_gitver 49031'
-+ echo 'cap 07_gitver 49031'
++ log 'cap 07_gitver 41889'
++ echo 'cap 07_gitver 41889'
 + t clear
 + adb shell input text clear
 + k 66
@@ -148,18 +149,18 @@ Events injected: 1
 + c 08_lsa
 + adb exec-out screencap -p
 ++ stat -c%s caps/08_lsa.png
-+ log 'cap 08_lsa 29223'
-+ echo 'cap 08_lsa 29223'
++ log 'cap 08_lsa 29375'
++ echo 'cap 08_lsa 29375'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
 + adb shell input keyevent 66
-+ sleep 5
++ sleep 6
 + c 09_nano_empty
 + adb exec-out screencap -p
 ++ stat -c%s caps/09_nano_empty.png
-+ log 'cap 09_nano_empty 42231'
-+ echo 'cap 09_nano_empty 42231'
++ log 'cap 09_nano_empty 42412'
++ echo 'cap 09_nano_empty 42412'
 + t 'alias%sll='\''ls%s-lh'\'''
 + adb shell input text 'alias%sll='\''ls%s-lh'\'''
 + k 66
@@ -188,81 +189,51 @@ Events injected: 1
 + c 10_nano_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/10_nano_typed.png
-+ log 'cap 10_nano_typed 52080'
-+ echo 'cap 10_nano_typed 52080'
-+ ck 113 43
-+ adb shell input keycombination 113 43
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ log 'cap 10_nano_typed 52184'
++ echo 'cap 10_nano_typed 52184'
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
 + sleep 3
 + c 11_nano_save
 + adb exec-out screencap -p
 ++ stat -c%s caps/11_nano_save.png
-+ log 'cap 11_nano_save 52080'
-+ echo 'cap 11_nano_save 52080'
++ log 'cap 11_nano_save 59596'
++ echo 'cap 11_nano_save 59596'
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 52
-+ adb shell input keycombination 113 52
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ c 11b_nano_confirm
++ adb exec-out screencap -p
+++ stat -c%s caps/11b_nano_confirm.png
++ log 'cap 11b_nano_confirm 54869'
++ echo 'cap 11b_nano_confirm 54869'
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
 + sleep 4
 + c 12_nano_exit
 + adb exec-out screencap -p
 ++ stat -c%s caps/12_nano_exit.png
-+ log 'cap 12_nano_exit 52171'
-+ echo 'cap 12_nano_exit 52171'
++ log 'cap 12_nano_exit 32609'
++ echo 'cap 12_nano_exit 32609'
++ t echo%sNANO_OK
++ adb shell input text echo%sNANO_OK
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 12b_check
++ adb exec-out screencap -p
+++ stat -c%s caps/12b_check.png
++ log 'cap 12b_check 37135'
++ echo 'cap 12b_check 37135'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
 + t cat%s~/.zshrc
 + adb shell input text cat%s~/.zshrc
 + k 66
@@ -271,8 +242,8 @@ Error: Error: Unknown command: keycombination
 + c 13_cat
 + adb exec-out screencap -p
 ++ stat -c%s caps/13_cat.png
-+ log 'cap 13_cat 54956'
-+ echo 'cap 13_cat 54956'
++ log 'cap 13_cat 37766'
++ echo 'cap 13_cat 37766'
 + t cp%s~/.zshrc%s~/.zshrc.bak
 + adb shell input text cp%s~/.zshrc%s~/.zshrc.bak
 + k 66
@@ -281,8 +252,8 @@ Error: Error: Unknown command: keycombination
 + c 14_backup
 + adb exec-out screencap -p
 ++ stat -c%s caps/14_backup.png
-+ log 'cap 14_backup 58700'
-+ echo 'cap 14_backup 58700'
++ log 'cap 14_backup 41433'
++ echo 'cap 14_backup 41433'
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
 + k 66
@@ -296,8 +267,8 @@ Error: Error: Unknown command: keycombination
 + c 15_ll
 + adb exec-out screencap -p
 ++ stat -c%s caps/15_ll.png
-+ log 'cap 15_ll 62034'
-+ echo 'cap 15_ll 62034'
++ log 'cap 15_ll 46551'
++ echo 'cap 15_ll 46551'
 + t mkdir%sdemo
 + adb shell input text mkdir%sdemo
 + k 66
@@ -316,8 +287,8 @@ Error: Error: Unknown command: keycombination
 + c 16_dotdot
 + adb exec-out screencap -p
 ++ stat -c%s caps/16_dotdot.png
-+ log 'cap 16_dotdot 67238'
-+ echo 'cap 16_dotdot 67238'
++ log 'cap 16_dotdot 52022'
++ echo 'cap 16_dotdot 52022'
 + t home
 + adb shell input text home
 + k 66
@@ -326,13 +297,13 @@ Error: Error: Unknown command: keycombination
 + c 17_home
 + adb exec-out screencap -p
 ++ stat -c%s caps/17_home.png
-+ log 'cap 17_home 68453'
-+ echo 'cap 17_home 68453'
++ log 'cap 17_home 53719'
++ echo 'cap 17_home 53719'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
 + adb shell input keyevent 66
-+ sleep 5
++ sleep 6
 + t 'PS1='\''%F{green}%~%f%s%F{cyan}%n%f%s%F{red}>%f%s'\'''
 + adb shell input text 'PS1='\''%F{green}%~%f%s%F{cyan}%n%f%s%F{red}>%f%s'\'''
 + k 66
@@ -341,70 +312,20 @@ Error: Error: Unknown command: keycombination
 + c 18_ps1_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/18_ps1_typed.png
-+ log 'cap 18_ps1_typed 76535'
-+ echo 'cap 18_ps1_typed 76535'
-+ ck 113 43
-+ adb shell input keycombination 113 43
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ log 'cap 18_ps1_typed 58434'
++ echo 'cap 18_ps1_typed 58434'
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
 + sleep 3
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 52
-+ adb shell input keycombination 113 52
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
 + sleep 4
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
@@ -414,80 +335,30 @@ Error: Error: Unknown command: keycombination
 + c 19_ps1_new
 + adb exec-out screencap -p
 ++ stat -c%s caps/19_ps1_new.png
-+ log 'cap 19_ps1_new 79014'
-+ echo 'cap 19_ps1_new 79014'
++ log 'cap 19_ps1_new 70667'
++ echo 'cap 19_ps1_new 70667'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
 + adb shell input keyevent 66
-+ sleep 5
++ sleep 6
 + t 'PS1='\''%F{magenta}%1~%f%s%F{blue}>%f%s'\'''
 + adb shell input text 'PS1='\''%F{magenta}%1~%f%s%F{blue}>%f%s'\'''
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 43
-+ adb shell input keycombination 113 43
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
 + sleep 3
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 52
-+ adb shell input keycombination 113 52
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
 + sleep 4
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
@@ -497,81 +368,31 @@ Error: Error: Unknown command: keycombination
 + c 20_ps1_new2
 + adb exec-out screencap -p
 ++ stat -c%s caps/20_ps1_new2.png
-+ log 'cap 20_ps1_new2 89618'
-+ echo 'cap 20_ps1_new2 89618'
++ log 'cap 20_ps1_new2 96581'
++ echo 'cap 20_ps1_new2 96581'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
 + adb shell input keyevent 66
-+ sleep 5
++ sleep 6
 + t 'alias%sbrk='\''echo%shi'
 + adb shell input text 'alias%sbrk='\''echo%shi'
 /system/bin/sh: no closing quote
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 43
-+ adb shell input keycombination 113 43
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
 + sleep 3
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 52
-+ adb shell input keycombination 113 52
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
 + sleep 4
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
@@ -581,105 +402,30 @@ Error: Error: Unknown command: keycombination
 + c 21_error
 + adb exec-out screencap -p
 ++ stat -c%s caps/21_error.png
-+ log 'cap 21_error 93051'
-+ echo 'cap 21_error 93051'
++ log 'cap 21_error 111428'
++ echo 'cap 21_error 111428'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
 + adb shell input keyevent 66
-+ sleep 5
-+ ck 113 40
-+ adb shell input keycombination 113 40
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ sleep 6
++ ctrlc
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 40
 + sleep 3
-+ ck 113 43
-+ adb shell input keycombination 113 43
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
 + sleep 3
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 52
-+ adb shell input keycombination 113 52
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
 + sleep 4
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
@@ -689,8 +435,8 @@ Error: Error: Unknown command: keycombination
 + c 22_fixed
 + adb exec-out screencap -p
 ++ stat -c%s caps/22_fixed.png
-+ log 'cap 22_fixed 90947'
-+ echo 'cap 22_fixed 90947'
++ log 'cap 22_fixed 125167'
++ echo 'cap 22_fixed 125167'
 + t clear
 + adb shell input text clear
 + k 66
@@ -705,16 +451,16 @@ Error: Error: Unknown command: keycombination
 + c 23_omz_prompt
 + adb exec-out screencap -p
 ++ stat -c%s caps/23_omz_prompt.png
-+ log 'cap 23_omz_prompt 91536'
-+ echo 'cap 23_omz_prompt 91536'
++ log 'cap 23_omz_prompt 31742'
++ echo 'cap 23_omz_prompt 31742'
 + k 66
 + adb shell input keyevent 66
-+ sleep 45
++ sleep 50
 + c 24_omz_done
 + adb exec-out screencap -p
 ++ stat -c%s caps/24_omz_done.png
-+ log 'cap 24_omz_done 88388'
-+ echo 'cap 24_omz_done 88388'
++ log 'cap 24_omz_done 32699'
++ echo 'cap 24_omz_done 32699'
 + t clear
 + adb shell input text clear
 + k 66
@@ -728,8 +474,8 @@ Error: Error: Unknown command: keycombination
 + c 25_lsa2
 + adb exec-out screencap -p
 ++ stat -c%s caps/25_lsa2.png
-+ log 'cap 25_lsa2 84306'
-+ echo 'cap 25_lsa2 84306'
++ log 'cap 25_lsa2 36031'
++ echo 'cap 25_lsa2 36031'
 + t head%s-30%s~/.zshrc
 + adb shell input text head%s-30%s~/.zshrc
 + k 66
@@ -738,110 +484,36 @@ Error: Error: Unknown command: keycombination
 + c 26_zshrc_omz
 + adb exec-out screencap -p
 ++ stat -c%s caps/26_zshrc_omz.png
-+ log 'cap 26_zshrc_omz 88541'
-+ echo 'cap 26_zshrc_omz 88541'
++ log 'cap 26_zshrc_omz 61706'
++ echo 'cap 26_zshrc_omz 61706'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
 + adb shell input keyevent 66
-+ sleep 6
-+ ck 113 40
-+ adb shell input keycombination 113 40
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ sleep 7
++ ctrlc
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 40
++ sleep 3
 + sleep 1
 + t 'ZSH_THEME="cloud"'
 + adb shell input text 'ZSH_THEME="cloud"'
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 43
-+ adb shell input keycombination 113 43
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
 + sleep 3
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 52
-+ adb shell input keycombination 113 52
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
 + sleep 4
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
@@ -851,42 +523,18 @@ Error: Error: Unknown command: keycombination
 + c 27_theme
 + adb exec-out screencap -p
 ++ stat -c%s caps/27_theme.png
-+ log 'cap 27_theme 90160'
-+ echo 'cap 27_theme 90160'
++ log 'cap 27_theme 88045'
++ echo 'cap 27_theme 88045'
 + t nano%s~/.zshrc
 + adb shell input text nano%s~/.zshrc
 + k 66
 + adb shell input keyevent 66
-+ sleep 6
-+ ck 113 40
-+ adb shell input keycombination 113 40
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ sleep 7
++ ctrlc
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 40
++ sleep 3
 + sleep 1
 + t 'plugins=(git%sz)'
 + adb shell input text 'plugins=(git%sz)'
@@ -894,68 +542,18 @@ Error: Error: Unknown command: keycombination
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 43
-+ adb shell input keycombination 113 43
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
 + sleep 3
 + k 66
 + adb shell input keyevent 66
 + sleep 3
-+ ck 113 52
-+ adb shell input keycombination 113 52
-Usage: input [<source>] [-d DISPLAY_ID] <command> [<arg>...]
-
-The sources are: 
-      dpad
-      keyboard
-      mouse
-      touchpad
-      gamepad
-      touchnavigation
-      joystick
-      touchscreen
-      stylus
-      trackball
-
--d: specify the display ID.
-      (Default: -1 for key event, 0 for motion event if not specified.)
-The commands and default sources are:
-      text <string> (Default: touchscreen)
-      keyevent [--longpress] <key code number or name> ... (Default: keyboard)
-      tap <x> <y> (Default: touchscreen)
-      swipe <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      draganddrop <x1> <y1> <x2> <y2> [duration(ms)] (Default: touchscreen)
-      press (Default: trackball)
-      roll <dx> <dy> (Default: trackball)
-      motionevent <DOWN|UP|MOVE> <x> <y> (Default: touchscreen)
-
-Error: Error: Unknown command: keycombination
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
 + sleep 4
 + t source%s~/.zshrc
 + adb shell input text source%s~/.zshrc
@@ -965,8 +563,8 @@ Error: Error: Unknown command: keycombination
 + c 28_plugins
 + adb exec-out screencap -p
 ++ stat -c%s caps/28_plugins.png
-+ log 'cap 28_plugins 84680'
-+ echo 'cap 28_plugins 84680'
++ log 'cap 28_plugins 113390'
++ echo 'cap 28_plugins 113390'
 + t mkdir%s-p%s~/projects/app
 + adb shell input text mkdir%s-p%s~/projects/app
 + k 66
@@ -990,8 +588,8 @@ Error: Error: Unknown command: keycombination
 + c 29_gst
 + adb exec-out screencap -p
 ++ stat -c%s caps/29_gst.png
-+ log 'cap 29_gst 85689'
-+ echo 'cap 29_gst 85689'
++ log 'cap 29_gst 116355'
++ echo 'cap 29_gst 116355'
 + t cd%s~
 + adb shell input text cd%s~
 + k 66
@@ -1005,11 +603,11 @@ Error: Error: Unknown command: keycombination
 + c 30_z_plugin
 + adb exec-out screencap -p
 ++ stat -c%s caps/30_z_plugin.png
-+ log 'cap 30_z_plugin 85144'
-+ echo 'cap 30_z_plugin 85144'
++ log 'cap 30_z_plugin 135213'
++ echo 'cap 30_z_plugin 135213'
 ++ ls caps
 ++ wc -l
-+ log 'done 31 caps'
-+ echo 'done 31 caps'
++ log 'done 34 caps'
++ echo 'done 34 caps'
 + echo DONE
 DONE
