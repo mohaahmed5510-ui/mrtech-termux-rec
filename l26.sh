@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# L26 — .zshrc + Oh My Zsh, real Termux on emulator. Captures PNG screenshots.
+set -u
+exec > >(tee -a l26.log) 2>&1
+mkdir -p caps
+: > diag.txt
+log(){ echo "$*" >> diag.txt; }
+ADB=adb
+t(){ $ADB shell input text "$1"; }
+k(){ $ADB shell input keyevent "$1"; }
+c(){ $ADB exec-out screencap -p > "caps/$1.png" 2>/dev/null || true; log "cap $1 $(stat -c%s caps/$1.png 2>/dev/null)"; }
+ck(){ $ADB shell input keycombination "$@"; }
+
+set -x
+command -v adb || echo NO_ADB
+adb version || true
+ls -l termux.apk || true
+adb install -r termux.apk || adb install termux.apk
+adb push setup-termux.sh /data/local/tmp/s.sh && adb shell sh /data/local/tmp/s.sh || true
+adb shell wm size 720x1280
+adb shell wm density 360
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+sleep 25
+k 66
+sleep 4
+t clear; k 66; sleep 3
+c 00_start
+t "ls%s-a"; sleep 2; c 01_ls_typed; k 66; sleep 3; c 02_ls
+t clear; k 66; sleep 3
+t "pkg%supdate%s-y"; k 66; sleep 100; c 03_update
+t clear; k 66; sleep 3
+t "pkg%sinstall%szsh%sgit%snano%s-y"; k 66; sleep 150; c 04_install
+t clear; k 66; sleep 3
+t zsh; k 66; sleep 5; c 05_zsh
+t clear; k 66; sleep 2
+t "which%szsh"; k 66; sleep 3; c 06_which
+t "git%s--version"; k 66; sleep 3; c 07_gitver
+t clear; k 66; sleep 2
+t "ls%s-a"; k 66; sleep 3; c 08_lsa
+t "nano%s~/.zshrc"; k 66; sleep 5; c 09_nano_empty
+t "alias%sll='ls%s-lh'"; k 66; sleep 2
+t "alias%s..='cd%s..'"; k 66; sleep 2
+t "alias%sgs='git%sstatus'"; k 66; sleep 2
+t "alias%shome='cd%s~'"; k 66; sleep 2
+t "alias%scls='clear'"; k 66; sleep 3
+c 10_nano_typed
+ck 113 43; sleep 3; c 11_nano_save
+k 66; sleep 3
+ck 113 52; sleep 4; c 12_nano_exit
+t "cat%s~/.zshrc"; k 66; sleep 3; c 13_cat
+t "cp%s~/.zshrc%s~/.zshrc.bak"; k 66; sleep 3; c 14_backup
+t "source%s~/.zshrc"; k 66; sleep 3
+t ll; k 66; sleep 4; c 15_ll
+t "mkdir%sdemo"; k 66; sleep 2
+t "cd%sdemo"; k 66; sleep 3
+t ..; k 66; sleep 3; c 16_dotdot
+t home; k 66; sleep 4; c 17_home
+t "nano%s~/.zshrc"; k 66; sleep 5
+t "PS1='%F{green}%~%f%s%F{cyan}%n%f%s%F{red}>%f%s'"; k 66; sleep 3; c 18_ps1_typed
+ck 113 43; sleep 3; k 66; sleep 3; ck 113 52; sleep 4
+t "source%s~/.zshrc"; k 66; sleep 4; c 19_ps1_new
+t "nano%s~/.zshrc"; k 66; sleep 5
+t "PS1='%F{magenta}%1~%f%s%F{blue}>%f%s'"; k 66; sleep 3
+ck 113 43; sleep 3; k 66; sleep 3; ck 113 52; sleep 4
+t "source%s~/.zshrc"; k 66; sleep 4; c 20_ps1_new2
+t "nano%s~/.zshrc"; k 66; sleep 5
+t "alias%sbrk='echo%shi"; k 66; sleep 3
+ck 113 43; sleep 3; k 66; sleep 3; ck 113 52; sleep 4
+t "source%s~/.zshrc"; k 66; sleep 5; c 21_error
+t "nano%s~/.zshrc"; k 66; sleep 5
+ck 113 40; sleep 3
+ck 113 43; sleep 3; k 66; sleep 3; ck 113 52; sleep 4
+t "source%s~/.zshrc"; k 66; sleep 4; c 22_fixed
+t clear; k 66; sleep 2
+t 'sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'; k 66
+sleep 60; c 23_omz_prompt
+k 66; sleep 45; c 24_omz_done
+t clear; k 66; sleep 3
+t "ls%s-a"; k 66; sleep 3; c 25_lsa2
+t "head%s-30%s~/.zshrc"; k 66; sleep 3; c 26_zshrc_omz
+t "nano%s~/.zshrc"; k 66; sleep 6
+ck 113 40; sleep 1
+t 'ZSH_THEME="cloud"'; k 66; sleep 3
+ck 113 43; sleep 3; k 66; sleep 3; ck 113 52; sleep 4
+t "source%s~/.zshrc"; k 66; sleep 5; c 27_theme
+t "nano%s~/.zshrc"; k 66; sleep 6
+ck 113 40; sleep 1
+t "plugins=(git%sz)"; k 66; sleep 3
+ck 113 43; sleep 3; k 66; sleep 3; ck 113 52; sleep 4
+t "source%s~/.zshrc"; k 66; sleep 5; c 28_plugins
+t "mkdir%s-p%s~/projects/app"; k 66; sleep 3
+t "cd%s~/projects/app"; k 66; sleep 3
+t "git%sinit"; k 66; sleep 4
+t gst; k 66; sleep 4; c 29_gst
+t "cd%s~"; k 66; sleep 3
+t "z%sapp"; k 66; sleep 4; c 30_z_plugin
+log "done $(ls caps | wc -l) caps"
+echo DONE
