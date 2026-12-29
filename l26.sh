@@ -13,6 +13,8 @@ ctrlo(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 43; s
 ctrlx(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 52; sleep 4; }
 tq(){ local s="$1"; local e="${s//\'/\'\\\'\'}"; $ADB shell "input text '$e'"; }
 ctrlc(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 40; sleep 3; }
+ctrlw(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 51; sleep 2; }
+ctrlk(){ $ADB shell input tap 155 1136; sleep 1; $ADB shell input keyevent 39; sleep 2; }
 
 set -x
 adb install -r termux.apk
@@ -78,26 +80,31 @@ ctrlo; k 66; sleep 3; ctrlx
 t "source%s~/.zshrc"; k 66; sleep 4; c 22_fixed
 t clear; k 66; sleep 2
 tq 'sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'; k 66
-sleep 60; c 23_omz_prompt
-k 66; sleep 50; c 24_omz_done
+sleep 55; c 23_omz_prompt
+k 66; sleep 45; c 24_omz_done
+k 66; sleep 6; c 24b_shell
 t clear; k 66; sleep 3
 t "ls%s-a"; k 66; sleep 3; c 25_lsa2
-t "head%s-30%s~/.zshrc"; k 66; sleep 3; c 26_zshrc_omz
+t "head%s-20%s~/.zshrc"; k 66; sleep 3; c 26_zshrc_omz
 t "nano%s~/.zshrc"; k 66; sleep 7
-ctrlc; sleep 1
-tq 'ZSH_THEME="cloud"'; k 66; sleep 3
+ctrlw; tq "ZSH_THEME"; k 66; sleep 2; c 26b_search_theme
+ctrlk; sleep 1
+tq 'ZSH_THEME="cloud"'; k 66; sleep 2
 ctrlo; k 66; sleep 3; ctrlx
+t "grep%sZSH_THEME%s~/.zshrc"; k 66; sleep 3; c 27a_theme_set
 t "source%s~/.zshrc"; k 66; sleep 5; c 27_theme
 t "nano%s~/.zshrc"; k 66; sleep 7
-ctrlc; sleep 1
-tq "plugins=(git%sz)"; k 66; sleep 3
+ctrlw; tq "plugins="; k 66; sleep 2; c 28b_search_plugins
+ctrlk; sleep 1
+tq "plugins=(git%sz)"; k 66; sleep 2
 ctrlo; k 66; sleep 3; ctrlx
+t "grep%splugins=%s~/.zshrc"; k 66; sleep 3; c 28a_plugins_set
 t "source%s~/.zshrc"; k 66; sleep 5; c 28_plugins
 t "mkdir%s-p%s~/projects/app"; k 66; sleep 3
 t "cd%s~/projects/app"; k 66; sleep 3
 t "git%sinit"; k 66; sleep 4
 t gst; k 66; sleep 4; c 29_gst
 t "cd%s~"; k 66; sleep 3
-t "z%sapp"; k 66; sleep 4; c 30_z_plugin
+t "z%sapp"; k 66; sleep 5; c 30_z_plugin
 log "done $(ls caps | wc -l) caps"
 echo DONE
