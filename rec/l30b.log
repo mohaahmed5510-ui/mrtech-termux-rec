@@ -1,0 +1,781 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb push setup-termux.sh /data/local/tmp/s.sh
+setup-termux.sh: 1 file pushed, 0 skipped. 0.5 MB/s (205 bytes in 0.000s)
++ adb shell sh /data/local/tmp/s.sh
+run-as: package not debuggable: com.termux
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=784ms (0ms mobile, 0ms wifi, 784ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ tq 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 110
++ s 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ tq 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 's=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 'e=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ adb shell 'input text '\''pkg upgrade -y -o Dpkg::Options::=--force-confnew'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 150
++ s 'echo fontsize=24 > ~/.termux/termux.properties'
++ tq 'echo fontsize=24 > ~/.termux/termux.properties'
++ local 's=echo fontsize=24 > ~/.termux/termux.properties'
++ local 'e=echo fontsize=24 > ~/.termux/termux.properties'
++ adb shell 'input text '\''echo fontsize=24 > ~/.termux/termux.properties'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'echo "extra-keys = []" >> ~/.termux/termux.properties'
++ tq 'echo "extra-keys = []" >> ~/.termux/termux.properties'
++ local 's=echo "extra-keys = []" >> ~/.termux/termux.properties'
++ local 'e=echo "extra-keys = []" >> ~/.termux/termux.properties'
++ adb shell 'input text '\''echo "extra-keys = []" >> ~/.termux/termux.properties'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s termux-reload-settings
++ tq termux-reload-settings
++ local s=termux-reload-settings
++ local e=termux-reload-settings
++ adb shell 'input text '\''termux-reload-settings'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'wget --version | head -n 1'
++ tq 'wget --version | head -n 1'
++ local 's=wget --version | head -n 1'
++ local 'e=wget --version | head -n 1'
++ adb shell 'input text '\''wget --version | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 01_wget_check
++ adb exec-out screencap -p
+++ stat -c%s caps/01_wget_check.png
++ log 'cap 01_wget_check 83325'
++ echo 'cap 01_wget_check 83325'
++ t pkg%sinstall%s-y%swget
++ adb shell input text pkg%sinstall%s-y%swget
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 02_wget_install
++ adb exec-out screencap -p
+++ stat -c%s caps/02_wget_install.png
++ log 'cap 02_wget_install 112170'
++ echo 'cap 02_wget_install 112170'
++ sleep 40
++ c 03_wget_install_done
++ adb exec-out screencap -p
+++ stat -c%s caps/03_wget_install_done.png
++ log 'cap 03_wget_install_done 112170'
++ echo 'cap 03_wget_install_done 112170'
++ s 'wget --version | head -n 1'
++ tq 'wget --version | head -n 1'
++ local 's=wget --version | head -n 1'
++ local 'e=wget --version | head -n 1'
++ adb shell 'input text '\''wget --version | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 04_wget_version
++ adb exec-out screencap -p
+++ stat -c%s caps/04_wget_version.png
++ log 'cap 04_wget_version 123060'
++ echo 'cap 04_wget_version 123060'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'wget https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ tq 'wget https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 's=wget https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 'e=wget https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ adb shell 'input text '\''wget https://packages.termux.dev/apt/termux-main/dists/stable/Release'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 05_wget_download
++ adb exec-out screencap -p
+++ stat -c%s caps/05_wget_download.png
++ log 'cap 05_wget_download 96098'
++ echo 'cap 05_wget_download 96098'
++ s 'ls -lh Release'
++ tq 'ls -lh Release'
++ local 's=ls -lh Release'
++ local 'e=ls -lh Release'
++ adb shell 'input text '\''ls -lh Release'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 06_wget_file
++ adb exec-out screencap -p
+++ stat -c%s caps/06_wget_file.png
++ log 'cap 06_wget_file 98079'
++ echo 'cap 06_wget_file 98079'
++ s 'wget -O termux-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ tq 'wget -O termux-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 's=wget -O termux-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 'e=wget -O termux-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ adb shell 'input text '\''wget -O termux-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 07_wget_O
++ adb exec-out screencap -p
+++ stat -c%s caps/07_wget_O.png
++ log 'cap 07_wget_O 99666'
++ echo 'cap 07_wget_O 99666'
++ s 'ls -lh termux-release.txt'
++ tq 'ls -lh termux-release.txt'
++ local 's=ls -lh termux-release.txt'
++ local 'e=ls -lh termux-release.txt'
++ adb shell 'input text '\''ls -lh termux-release.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 08_wget_O_file
++ adb exec-out screencap -p
+++ stat -c%s caps/08_wget_O_file.png
++ log 'cap 08_wget_O_file 103953'
++ echo 'cap 08_wget_O_file 103953'
++ s 'timeout 4 wget --limit-rate=200k https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ tq 'timeout 4 wget --limit-rate=200k https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ local 's=timeout 4 wget --limit-rate=200k https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ local 'e=timeout 4 wget --limit-rate=200k https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ adb shell 'input text '\''timeout 4 wget --limit-rate=200k https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 14
++ c 09_wget_partial
++ adb exec-out screencap -p
+++ stat -c%s caps/09_wget_partial.png
++ log 'cap 09_wget_partial 132693'
++ echo 'cap 09_wget_partial 132693'
++ s 'ls -lh nmap_7.993-1_x86_64.deb'
++ tq 'ls -lh nmap_7.993-1_x86_64.deb'
++ local 's=ls -lh nmap_7.993-1_x86_64.deb'
++ local 'e=ls -lh nmap_7.993-1_x86_64.deb'
++ adb shell 'input text '\''ls -lh nmap_7.993-1_x86_64.deb'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 10_wget_partial_size
++ adb exec-out screencap -p
+++ stat -c%s caps/10_wget_partial_size.png
++ log 'cap 10_wget_partial_size 132806'
++ echo 'cap 10_wget_partial_size 132806'
++ s 'wget -c https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ tq 'wget -c https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ local 's=wget -c https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ local 'e=wget -c https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'
++ adb shell 'input text '\''wget -c https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 35
++ c 11_wget_resume
++ adb exec-out screencap -p
+++ stat -c%s caps/11_wget_resume.png
++ log 'cap 11_wget_resume 113158'
++ echo 'cap 11_wget_resume 113158'
++ s 'ls -lh nmap_7.993-1_x86_64.deb'
++ tq 'ls -lh nmap_7.993-1_x86_64.deb'
++ local 's=ls -lh nmap_7.993-1_x86_64.deb'
++ local 'e=ls -lh nmap_7.993-1_x86_64.deb'
++ adb shell 'input text '\''ls -lh nmap_7.993-1_x86_64.deb'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 12_wget_resume_size
++ adb exec-out screencap -p
+++ stat -c%s caps/12_wget_resume_size.png
++ log 'cap 12_wget_resume_size 117679'
++ echo 'cap 12_wget_resume_size 117679'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'curl --version | head -n 1'
++ tq 'curl --version | head -n 1'
++ local 's=curl --version | head -n 1'
++ local 'e=curl --version | head -n 1'
++ adb shell 'input text '\''curl --version | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 13_curl_check
++ adb exec-out screencap -p
+++ stat -c%s caps/13_curl_check.png
++ log 'cap 13_curl_check 90981'
++ echo 'cap 13_curl_check 90981'
++ t pkg%sinstall%s-y%scurl
++ adb shell input text pkg%sinstall%s-y%scurl
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 14_curl_install
++ adb exec-out screencap -p
+++ stat -c%s caps/14_curl_install.png
++ log 'cap 14_curl_install 118558'
++ echo 'cap 14_curl_install 118558'
++ sleep 25
++ c 15_curl_install_done
++ adb exec-out screencap -p
+++ stat -c%s caps/15_curl_install_done.png
++ log 'cap 15_curl_install_done 118918'
++ echo 'cap 15_curl_install_done 118918'
++ s 'curl --version | head -n 1'
++ tq 'curl --version | head -n 1'
++ local 's=curl --version | head -n 1'
++ local 'e=curl --version | head -n 1'
++ adb shell 'input text '\''curl --version | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 16_curl_version
++ adb exec-out screencap -p
+++ stat -c%s caps/16_curl_version.png
++ log 'cap 16_curl_version 120843'
++ echo 'cap 16_curl_version 120843'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'curl https://example.com'
++ tq 'curl https://example.com'
++ local 's=curl https://example.com'
++ local 'e=curl https://example.com'
++ adb shell 'input text '\''curl https://example.com'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 17_curl_body
++ adb exec-out screencap -p
+++ stat -c%s caps/17_curl_body.png
++ log 'cap 17_curl_body 128363'
++ echo 'cap 17_curl_body 128363'
++ s 'curl -I https://example.com'
++ tq 'curl -I https://example.com'
++ local 's=curl -I https://example.com'
++ local 'e=curl -I https://example.com'
++ adb shell 'input text '\''curl -I https://example.com'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 18_curl_headers
++ adb exec-out screencap -p
+++ stat -c%s caps/18_curl_headers.png
++ log 'cap 18_curl_headers 115336'
++ echo 'cap 18_curl_headers 115336'
++ s 'curl -O https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ tq 'curl -O https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 's=curl -O https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 'e=curl -O https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ adb shell 'input text '\''curl -O https://packages.termux.dev/apt/termux-main/dists/stable/Release'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 19_curl_O
++ adb exec-out screencap -p
+++ stat -c%s caps/19_curl_O.png
++ log 'cap 19_curl_O 101311'
++ echo 'cap 19_curl_O 101311'
++ s 'curl -o my-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ tq 'curl -o my-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 's=curl -o my-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 'e=curl -o my-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ adb shell 'input text '\''curl -o my-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 20_curl_o
++ adb exec-out screencap -p
+++ stat -c%s caps/20_curl_o.png
++ log 'cap 20_curl_o 102367'
++ echo 'cap 20_curl_o 102367'
++ s 'ls -lh Release my-release.txt'
++ tq 'ls -lh Release my-release.txt'
++ local 's=ls -lh Release my-release.txt'
++ local 'e=ls -lh Release my-release.txt'
++ adb shell 'input text '\''ls -lh Release my-release.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 21_curl_files
++ adb exec-out screencap -p
+++ stat -c%s caps/21_curl_files.png
++ log 'cap 21_curl_files 101114'
++ echo 'cap 21_curl_files 101114'
++ s 'curl -I http://github.com'
++ tq 'curl -I http://github.com'
++ local 's=curl -I http://github.com'
++ local 'e=curl -I http://github.com'
++ adb shell 'input text '\''curl -I http://github.com'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 22_curl_redirect
++ adb exec-out screencap -p
+++ stat -c%s caps/22_curl_redirect.png
++ log 'cap 22_curl_redirect 107811'
++ echo 'cap 22_curl_redirect 107811'
++ s 'curl -IL http://github.com'
++ tq 'curl -IL http://github.com'
++ local 's=curl -IL http://github.com'
++ local 'e=curl -IL http://github.com'
++ adb shell 'input text '\''curl -IL http://github.com'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 23_curl_follow
++ adb exec-out screencap -p
+++ stat -c%s caps/23_curl_follow.png
++ log 'cap 23_curl_follow 131779'
++ echo 'cap 23_curl_follow 131779'
++ tq 'curl -sS https://httpbingo.org/post -d "name=termux"'
++ local 's=curl -sS https://httpbingo.org/post -d "name=termux"'
++ local 'e=curl -sS https://httpbingo.org/post -d "name=termux"'
++ adb shell 'input text '\''curl -sS https://httpbingo.org/post -d "name=termux"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 24_curl_post
++ adb exec-out screencap -p
+++ stat -c%s caps/24_curl_post.png
++ log 'cap 24_curl_post 90665'
++ echo 'cap 24_curl_post 90665'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'pkg search netcat'
++ tq 'pkg search netcat'
++ local 's=pkg search netcat'
++ local 'e=pkg search netcat'
++ adb shell 'input text '\''pkg search netcat'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 25_nc_search
++ adb exec-out screencap -p
+++ stat -c%s caps/25_nc_search.png
++ log 'cap 25_nc_search 116344'
++ echo 'cap 25_nc_search 116344'
++ t pkg%sinstall%s-y%snetcat-openbsd
++ adb shell input text pkg%sinstall%s-y%snetcat-openbsd
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 26_nc_install
++ adb exec-out screencap -p
+++ stat -c%s caps/26_nc_install.png
++ log 'cap 26_nc_install 118820'
++ echo 'cap 26_nc_install 118820'
++ sleep 30
++ c 27_nc_install_done
++ adb exec-out screencap -p
+++ stat -c%s caps/27_nc_install_done.png
++ log 'cap 27_nc_install_done 118555'
++ echo 'cap 27_nc_install_done 118555'
++ s 'nc -h 2>&1 | head -n 12'
++ tq 'nc -h 2>&1 | head -n 12'
++ local 's=nc -h 2>&1 | head -n 12'
++ local 'e=nc -h 2>&1 | head -n 12'
++ adb shell 'input text '\''nc -h 2>&1 | head -n 12'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 28_nc_help
++ adb exec-out screencap -p
+++ stat -c%s caps/28_nc_help.png
++ log 'cap 28_nc_help 96501'
++ echo 'cap 28_nc_help 96501'
++ s 'command -v nc'
++ tq 'command -v nc'
++ local 's=command -v nc'
++ local 'e=command -v nc'
++ adb shell 'input text '\''command -v nc'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 29_nc_which
++ adb exec-out screencap -p
+++ stat -c%s caps/29_nc_which.png
++ log 'cap 29_nc_which 98045'
++ echo 'cap 29_nc_which 98045'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ t pkg%sinstall%s-y%stmux
++ adb shell input text pkg%sinstall%s-y%stmux
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ sleep 40
++ c 30_tmux_install
++ adb exec-out screencap -p
+++ stat -c%s caps/30_tmux_install.png
++ log 'cap 30_tmux_install 112805'
++ echo 'cap 30_tmux_install 112805'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'tmux new -s l30'
++ tq 'tmux new -s l30'
++ local 's=tmux new -s l30'
++ local 'e=tmux new -s l30'
++ adb shell 'input text '\''tmux new -s l30'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 31_tmux_one
++ adb exec-out screencap -p
+++ stat -c%s caps/31_tmux_one.png
++ log 'cap 31_tmux_one 74072'
++ echo 'cap 31_tmux_one 74072'
++ s 'tmux set -g status off'
++ tq 'tmux set -g status off'
++ local 's=tmux set -g status off'
++ local 'e=tmux set -g status off'
++ adb shell 'input text '\''tmux set -g status off'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'tmux split-window -v'
++ tq 'tmux split-window -v'
++ local 's=tmux split-window -v'
++ local 'e=tmux split-window -v'
++ adb shell 'input text '\''tmux split-window -v'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'tmux set -g pane-border-status top'
++ tq 'tmux set -g pane-border-status top'
++ local 's=tmux set -g pane-border-status top'
++ local 'e=tmux set -g pane-border-status top'
++ adb shell 'input text '\''tmux set -g pane-border-status top'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'tmux select-pane -t l30:0.0 -T SESSION-1'
++ tq 'tmux select-pane -t l30:0.0 -T SESSION-1'
++ local 's=tmux select-pane -t l30:0.0 -T SESSION-1'
++ local 'e=tmux select-pane -t l30:0.0 -T SESSION-1'
++ adb shell 'input text '\''tmux select-pane -t l30:0.0 -T SESSION-1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'tmux select-pane -t l30:0.1 -T SESSION-2'
++ tq 'tmux select-pane -t l30:0.1 -T SESSION-2'
++ local 's=tmux select-pane -t l30:0.1 -T SESSION-2'
++ local 'e=tmux select-pane -t l30:0.1 -T SESSION-2'
++ adb shell 'input text '\''tmux select-pane -t l30:0.1 -T SESSION-2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 32_tmux_split
++ adb exec-out screencap -p
+++ stat -c%s caps/32_tmux_split.png
++ log 'cap 32_tmux_split 83728'
++ echo 'cap 32_tmux_split 83728'
++ s 'tmux send-keys -t l30:0.0 '\''nc -l 127.0.0.1 8080'\'' Enter'
++ tq 'tmux send-keys -t l30:0.0 '\''nc -l 127.0.0.1 8080'\'' Enter'
++ local 's=tmux send-keys -t l30:0.0 '\''nc -l 127.0.0.1 8080'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.0 '\''\'\'''\''nc -l 127.0.0.1 8080'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.0 '\''\'\'''\''nc -l 127.0.0.1 8080'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 33_nc_listen
++ adb exec-out screencap -p
+++ stat -c%s caps/33_nc_listen.png
++ log 'cap 33_nc_listen 94563'
++ echo 'cap 33_nc_listen 94563'
++ s 'tmux send-keys -t l30:0.1 '\''nc -v 127.0.0.1 8080'\'' Enter'
++ tq 'tmux send-keys -t l30:0.1 '\''nc -v 127.0.0.1 8080'\'' Enter'
++ local 's=tmux send-keys -t l30:0.1 '\''nc -v 127.0.0.1 8080'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.1 '\''\'\'''\''nc -v 127.0.0.1 8080'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.1 '\''\'\'''\''nc -v 127.0.0.1 8080'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 34_nc_connect
++ adb exec-out screencap -p
+++ stat -c%s caps/34_nc_connect.png
++ log 'cap 34_nc_connect 101618'
++ echo 'cap 34_nc_connect 101618'
++ s 'tmux send-keys -t l30:0.1 '\''hello from session 2'\'' Enter'
++ tq 'tmux send-keys -t l30:0.1 '\''hello from session 2'\'' Enter'
++ local 's=tmux send-keys -t l30:0.1 '\''hello from session 2'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.1 '\''\'\'''\''hello from session 2'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.1 '\''\'\'''\''hello from session 2'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 35_nc_send
++ adb exec-out screencap -p
+++ stat -c%s caps/35_nc_send.png
++ log 'cap 35_nc_send 106548'
++ echo 'cap 35_nc_send 106548'
++ s 'tmux send-keys -t l30:0.0 '\''hello back from session 1'\'' Enter'
++ tq 'tmux send-keys -t l30:0.0 '\''hello back from session 1'\'' Enter'
++ local 's=tmux send-keys -t l30:0.0 '\''hello back from session 1'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.0 '\''\'\'''\''hello back from session 1'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.0 '\''\'\'''\''hello back from session 1'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 36_nc_reply
++ adb exec-out screencap -p
+++ stat -c%s caps/36_nc_reply.png
++ log 'cap 36_nc_reply 107181'
++ echo 'cap 36_nc_reply 107181'
++ s 'tmux send-keys -t l30:0.0 C-c'
++ tq 'tmux send-keys -t l30:0.0 C-c'
++ local 's=tmux send-keys -t l30:0.0 C-c'
++ local 'e=tmux send-keys -t l30:0.0 C-c'
++ adb shell 'input text '\''tmux send-keys -t l30:0.0 C-c'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 37_nc_end
++ adb exec-out screencap -p
+++ stat -c%s caps/37_nc_end.png
++ log 'cap 37_nc_end 109074'
++ echo 'cap 37_nc_end 109074'
++ s 'tmux send-keys -t l30:0.1 '\''echo termux-netcat-file-ok > msg.txt'\'' Enter'
++ tq 'tmux send-keys -t l30:0.1 '\''echo termux-netcat-file-ok > msg.txt'\'' Enter'
++ local 's=tmux send-keys -t l30:0.1 '\''echo termux-netcat-file-ok > msg.txt'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.1 '\''\'\'''\''echo termux-netcat-file-ok > msg.txt'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.1 '\''\'\'''\''echo termux-netcat-file-ok > msg.txt'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'tmux send-keys -t l30:0.1 '\''cat msg.txt'\'' Enter'
++ tq 'tmux send-keys -t l30:0.1 '\''cat msg.txt'\'' Enter'
++ local 's=tmux send-keys -t l30:0.1 '\''cat msg.txt'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.1 '\''\'\'''\''cat msg.txt'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.1 '\''\'\'''\''cat msg.txt'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 38_nc_file_created
++ adb exec-out screencap -p
+++ stat -c%s caps/38_nc_file_created.png
++ log 'cap 38_nc_file_created 111955'
++ echo 'cap 38_nc_file_created 111955'
++ s 'tmux send-keys -t l30:0.0 '\''nc -N -l 127.0.0.1 8081 > received.txt'\'' Enter'
++ tq 'tmux send-keys -t l30:0.0 '\''nc -N -l 127.0.0.1 8081 > received.txt'\'' Enter'
++ local 's=tmux send-keys -t l30:0.0 '\''nc -N -l 127.0.0.1 8081 > received.txt'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.0 '\''\'\'''\''nc -N -l 127.0.0.1 8081 > received.txt'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.0 '\''\'\'''\''nc -N -l 127.0.0.1 8081 > received.txt'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 39_nc_file_listen
++ adb exec-out screencap -p
+++ stat -c%s caps/39_nc_file_listen.png
++ log 'cap 39_nc_file_listen 111095'
++ echo 'cap 39_nc_file_listen 111095'
++ s 'tmux send-keys -t l30:0.1 '\''nc -N 127.0.0.1 8081 < msg.txt'\'' Enter'
++ tq 'tmux send-keys -t l30:0.1 '\''nc -N 127.0.0.1 8081 < msg.txt'\'' Enter'
++ local 's=tmux send-keys -t l30:0.1 '\''nc -N 127.0.0.1 8081 < msg.txt'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.1 '\''\'\'''\''nc -N 127.0.0.1 8081 < msg.txt'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.1 '\''\'\'''\''nc -N 127.0.0.1 8081 < msg.txt'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 40_nc_file_sent
++ adb exec-out screencap -p
+++ stat -c%s caps/40_nc_file_sent.png
++ log 'cap 40_nc_file_sent 114979'
++ echo 'cap 40_nc_file_sent 114979'
++ s 'tmux send-keys -t l30:0.0 '\''cat received.txt'\'' Enter'
++ tq 'tmux send-keys -t l30:0.0 '\''cat received.txt'\'' Enter'
++ local 's=tmux send-keys -t l30:0.0 '\''cat received.txt'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.0 '\''\'\'''\''cat received.txt'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.0 '\''\'\'''\''cat received.txt'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'tmux send-keys -t l30:0.0 '\''cmp msg.txt received.txt && echo FILES-IDENTICAL'\'' Enter'
++ tq 'tmux send-keys -t l30:0.0 '\''cmp msg.txt received.txt && echo FILES-IDENTICAL'\'' Enter'
++ local 's=tmux send-keys -t l30:0.0 '\''cmp msg.txt received.txt && echo FILES-IDENTICAL'\'' Enter'
++ local 'e=tmux send-keys -t l30:0.0 '\''\'\'''\''cmp msg.txt received.txt && echo FILES-IDENTICAL'\''\'\'''\'' Enter'
++ adb shell 'input text '\''tmux send-keys -t l30:0.0 '\''\'\'''\''cmp msg.txt received.txt && echo FILES-IDENTICAL'\''\'\'''\'' Enter'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 41_nc_file_verified
++ adb exec-out screencap -p
+++ stat -c%s caps/41_nc_file_verified.png
++ log 'cap 41_nc_file_verified 115156'
++ echo 'cap 41_nc_file_verified 115156'
++ s 'tmux kill-session -t l30'
++ tq 'tmux kill-session -t l30'
++ local 's=tmux kill-session -t l30'
++ local 'e=tmux kill-session -t l30'
++ adb shell 'input text '\''tmux kill-session -t l30'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 42_tmux_exit
++ adb exec-out screencap -p
+++ stat -c%s caps/42_tmux_exit.png
++ log 'cap 42_tmux_exit 113320'
++ echo 'cap 42_tmux_exit 113320'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'nc -l -p 8080'
++ tq 'nc -l -p 8080'
++ local 's=nc -l -p 8080'
++ local 'e=nc -l -p 8080'
++ adb shell 'input text '\''nc -l -p 8080'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 43_err_nc_p
++ adb exec-out screencap -p
+++ stat -c%s caps/43_err_nc_p.png
++ log 'cap 43_err_nc_p 106137'
++ echo 'cap 43_err_nc_p 106137'
++ s 'wget https://no-such-host.example.invalid/file.txt'
++ tq 'wget https://no-such-host.example.invalid/file.txt'
++ local 's=wget https://no-such-host.example.invalid/file.txt'
++ local 'e=wget https://no-such-host.example.invalid/file.txt'
++ adb shell 'input text '\''wget https://no-such-host.example.invalid/file.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 14
++ c 44_err_url
++ adb exec-out screencap -p
+++ stat -c%s caps/44_err_url.png
++ log 'cap 44_err_url 100140'
++ echo 'cap 44_err_url 100140'
++ s 'curl http://127.0.0.1:9999'
++ tq 'curl http://127.0.0.1:9999'
++ local 's=curl http://127.0.0.1:9999'
++ local 'e=curl http://127.0.0.1:9999'
++ adb shell 'input text '\''curl http://127.0.0.1:9999'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 45_err_port
++ adb exec-out screencap -p
+++ stat -c%s caps/45_err_port.png
++ log 'cap 45_err_port 102349'
++ echo 'cap 45_err_port 102349'
++ s 'nc 127.0.0.1 9999'
++ tq 'nc 127.0.0.1 9999'
++ local 's=nc 127.0.0.1 9999'
++ local 'e=nc 127.0.0.1 9999'
++ adb shell 'input text '\''nc 127.0.0.1 9999'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 46_err_nc_refused
++ adb exec-out screencap -p
+++ stat -c%s caps/46_err_nc_refused.png
++ log 'cap 46_err_nc_refused 103620'
++ echo 'cap 46_err_nc_refused 103620'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ adb shell input swipe 2 700 600 700 300
++ sleep 3
++ c 47_drawer
++ adb exec-out screencap -p
+++ stat -c%s caps/47_drawer.png
++ log 'cap 47_drawer 97527'
++ echo 'cap 47_drawer 97527'
++ adb shell input tap 200 1180
++ sleep 4
++ c 48_after_tap
++ adb exec-out screencap -p
+++ stat -c%s caps/48_after_tap.png
++ log 'cap 48_after_tap 97527'
++ echo 'cap 48_after_tap 97527'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 49_session2
++ adb exec-out screencap -p
+++ stat -c%s caps/49_session2.png
++ log 'cap 49_session2 92703'
++ echo 'cap 49_session2 92703'
+++ ls caps
+++ wc -l
++ log 'done 49 caps'
++ echo 'done 49 caps'
++ echo DONE
+DONE
