@@ -1,0 +1,240 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb push setup-termux.sh /data/local/tmp/s.sh
+setup-termux.sh: 1 file pushed, 0 skipped. 2.5 MB/s (205 bytes in 0.000s)
++ adb shell sh /data/local/tmp/s.sh
+run-as: package not debuggable: com.termux
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put secure show_ime_with_hard_keyboard 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=65ms (0ms mobile, 0ms wifi, 65ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ tq 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 110
++ s 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ tq 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 's=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 'e=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ adb shell 'input text '\''pkg upgrade -y -o Dpkg::Options::=--force-confnew'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 150
++ s 'mkdir -p ~/.termux'
++ tq 'mkdir -p ~/.termux'
++ local 's=mkdir -p ~/.termux'
++ local 'e=mkdir -p ~/.termux'
++ adb shell 'input text '\''mkdir -p ~/.termux'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'echo fontsize=24 > ~/.termux/termux.properties'
++ tq 'echo fontsize=24 > ~/.termux/termux.properties'
++ local 's=echo fontsize=24 > ~/.termux/termux.properties'
++ local 'e=echo fontsize=24 > ~/.termux/termux.properties'
++ adb shell 'input text '\''echo fontsize=24 > ~/.termux/termux.properties'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'echo "extra-keys = []" >> ~/.termux/termux.properties'
++ tq 'echo "extra-keys = []" >> ~/.termux/termux.properties'
++ local 's=echo "extra-keys = []" >> ~/.termux/termux.properties'
++ local 'e=echo "extra-keys = []" >> ~/.termux/termux.properties'
++ adb shell 'input text '\''echo "extra-keys = []" >> ~/.termux/termux.properties'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s termux-reload-settings
++ tq termux-reload-settings
++ local s=termux-reload-settings
++ local e=termux-reload-settings
++ adb shell 'input text '\''termux-reload-settings'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ adb shell am force-stop com.termux
++ sleep 3
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=51ms (0ms mobile, 0ms wifi, 51ms not connected)
++ sleep 14
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 00_settings
++ adb exec-out screencap -p
+++ stat -c%s caps/00_settings.png
++ log 'cap 00_settings 13306'
++ echo 'cap 00_settings 13306'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'pkg install -y -o Dpkg::Options::=--force-confnew wget curl netcat-openbsd'
++ tq 'pkg install -y -o Dpkg::Options::=--force-confnew wget curl netcat-openbsd'
++ local 's=pkg install -y -o Dpkg::Options::=--force-confnew wget curl netcat-openbsd'
++ local 'e=pkg install -y -o Dpkg::Options::=--force-confnew wget curl netcat-openbsd'
++ adb shell 'input text '\''pkg install -y -o Dpkg::Options::=--force-confnew wget curl netcat-openbsd'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 110
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'wget https://no-such-host.example.invalid/file.txt'
++ tq 'wget https://no-such-host.example.invalid/file.txt'
++ local 's=wget https://no-such-host.example.invalid/file.txt'
++ local 'e=wget https://no-such-host.example.invalid/file.txt'
++ adb shell 'input text '\''wget https://no-such-host.example.invalid/file.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 16
++ c 01_err_dns
++ adb exec-out screencap -p
+++ stat -c%s caps/01_err_dns.png
++ log 'cap 01_err_dns 55579'
++ echo 'cap 01_err_dns 55579'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'curl http://127.0.0.1:9999'
++ tq 'curl http://127.0.0.1:9999'
++ local 's=curl http://127.0.0.1:9999'
++ local 'e=curl http://127.0.0.1:9999'
++ adb shell 'input text '\''curl http://127.0.0.1:9999'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 02_err_refused
++ adb exec-out screencap -p
+++ stat -c%s caps/02_err_refused.png
++ log 'cap 02_err_refused 27454'
++ echo 'cap 02_err_refused 27454'
++ s 'nc 127.0.0.1 9999'
++ tq 'nc 127.0.0.1 9999'
++ local 's=nc 127.0.0.1 9999'
++ local 'e=nc 127.0.0.1 9999'
++ adb shell 'input text '\''nc 127.0.0.1 9999'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 03_err_nc_refused
++ adb exec-out screencap -p
+++ stat -c%s caps/03_err_nc_refused.png
++ log 'cap 03_err_nc_refused 30689'
++ echo 'cap 03_err_nc_refused 30689'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'pkg install -y nmap-ncat'
++ tq 'pkg install -y nmap-ncat'
++ local 's=pkg install -y nmap-ncat'
++ local 'e=pkg install -y nmap-ncat'
++ adb shell 'input text '\''pkg install -y nmap-ncat'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 14
++ c 04_err_pkgname
++ adb exec-out screencap -p
+++ stat -c%s caps/04_err_pkgname.png
++ log 'cap 04_err_pkgname 125290'
++ echo 'cap 04_err_pkgname 125290'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ s 'curl -I https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ tq 'curl -I https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 's=curl -I https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ local 'e=curl -I https://packages.termux.dev/apt/termux-main/dists/stable/Release'
++ adb shell 'input text '\''curl -I https://packages.termux.dev/apt/termux-main/dists/stable/Release'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 05_curl_head_file
++ adb exec-out screencap -p
+++ stat -c%s caps/05_curl_head_file.png
++ log 'cap 05_curl_head_file 79783'
++ echo 'cap 05_curl_head_file 79783'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
+++ wc -l
+++ ls caps
++ log 'done 6 caps'
++ echo 'done 6 caps'
++ echo DONE
+DONE

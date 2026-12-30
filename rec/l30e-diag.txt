@@ -1,0 +1,7 @@
+cap 00_settings 13306
+cap 01_err_dns 55579
+cap 02_err_refused 27454
+cap 03_err_nc_refused 30689
+cap 04_err_pkgname 125290
+cap 05_curl_head_file 79783
+done 6 caps
