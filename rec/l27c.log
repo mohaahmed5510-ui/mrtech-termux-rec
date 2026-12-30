@@ -1,0 +1,922 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb push setup-termux.sh /data/local/tmp/s.sh
+setup-termux.sh: 1 file pushed, 0 skipped. 1.1 MB/s (205 bytes in 0.000s)
++ adb shell sh /data/local/tmp/s.sh
+run-as: package not debuggable: com.termux
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=122ms (0ms mobile, 0ms wifi, 122ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t pkg%supdate%s-y
++ adb shell input text pkg%supdate%s-y
++ k 66
++ adb shell input keyevent 66
++ sleep 90
++ c 00_update
++ adb exec-out screencap -p
+++ stat -c%s caps/00_update.png
++ log 'cap 00_update 149102'
++ echo 'cap 00_update 149102'
++ tq 'for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 60
++ t pkg%sinstall%s-y%s-o%sDpkg::Options::=--force-confnew%sgit%sopenssl
++ adb shell input text pkg%sinstall%s-y%s-o%sDpkg::Options::=--force-confnew%sgit%sopenssl
++ k 66
++ adb shell input keyevent 66
++ sleep 130
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t pkg%sinstall%szsh%snano%szip%sunzip%s-y
++ adb shell input text pkg%sinstall%szsh%snano%szip%sunzip%s-y
++ k 66
++ adb shell input keyevent 66
++ sleep 150
++ c 01_install
++ adb exec-out screencap -p
+++ stat -c%s caps/01_install.png
++ log 'cap 01_install 159076'
++ echo 'cap 01_install 159076'
++ t command%s-v%szsh
++ adb shell input text command%s-v%szsh
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 01b_zsh_path
++ adb exec-out screencap -p
+++ stat -c%s caps/01b_zsh_path.png
++ log 'cap 01b_zsh_path 167150'
++ echo 'cap 01b_zsh_path 167150'
++ tq 'if ! command -v zsh >/dev/null; then pkg install -y zsh nano zip unzip; fi'
++ local 's=if ! command -v zsh >/dev/null; then pkg install -y zsh nano zip unzip; fi'
++ local 'e=if ! command -v zsh >/dev/null; then pkg install -y zsh nano zip unzip; fi'
++ adb shell 'input text '\''if ! command -v zsh >/dev/null; then pkg install -y zsh nano zip unzip; fi'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 120
++ tq 'if ! command -v zsh >/dev/null; then echo ZSH_MISSING_ABORT; exit 1; fi; echo ZSH_OK'
++ local 's=if ! command -v zsh >/dev/null; then echo ZSH_MISSING_ABORT; exit 1; fi; echo ZSH_OK'
++ local 'e=if ! command -v zsh >/dev/null; then echo ZSH_MISSING_ABORT; exit 1; fi; echo ZSH_OK'
++ adb shell 'input text '\''if ! command -v zsh >/dev/null; then echo ZSH_MISSING_ABORT; exit 1; fi; echo ZSH_OK'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 01c_zsh_ok
++ adb exec-out screencap -p
+++ stat -c%s caps/01c_zsh_ok.png
++ log 'cap 01c_zsh_ok 161456'
++ echo 'cap 01c_zsh_ok 161456'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t zsh
++ adb shell input text zsh
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 02_zsh
++ adb exec-out screencap -p
+++ stat -c%s caps/02_zsh.png
++ log 'cap 02_zsh 26710'
++ echo 'cap 02_zsh 26710'
++ t zsh%s--version
++ adb shell input text zsh%s--version
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 03_zshver
++ adb exec-out screencap -p
+++ stat -c%s caps/03_zshver.png
++ log 'cap 03_zshver 36424'
++ echo 'cap 03_zshver 36424'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ tq 'sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'
++ local 's=sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'
++ local 'e=sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'
++ adb shell 'input text '\''sh%s-c%s"$(curl%s-fsSL%shttps://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 55
++ c 04_omz_prompt
++ adb exec-out screencap -p
+++ stat -c%s caps/04_omz_prompt.png
++ log 'cap 04_omz_prompt 142281'
++ echo 'cap 04_omz_prompt 142281'
++ k 66
++ adb shell input keyevent 66
++ sleep 40
++ c 05_omz_done
++ adb exec-out screencap -p
+++ stat -c%s caps/05_omz_done.png
++ log 'cap 05_omz_done 102112'
++ echo 'cap 05_omz_done 102112'
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t nano%s~/.zshrc
++ adb shell input text nano%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ ctrlw
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 51
++ sleep 2
++ tq 'ZSH_THEME="robbyrussell"'
++ local 's=ZSH_THEME="robbyrussell"'
++ local 'e=ZSH_THEME="robbyrussell"'
++ adb shell 'input text '\''ZSH_THEME="robbyrussell"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlk
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 39
++ sleep 2
++ sleep 1
++ tq 'ZSH_THEME="cloud"'
++ local 's=ZSH_THEME="cloud"'
++ local 'e=ZSH_THEME="cloud"'
++ adb shell 'input text '\''ZSH_THEME="cloud"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlw
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 51
++ sleep 2
++ tq 'plugins=(git)'
++ local 's=plugins=(git)'
++ local 'e=plugins=(git)'
++ adb shell 'input text '\''plugins=(git)'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlk
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 39
++ sleep 2
++ sleep 1
++ tq 'plugins=(git%sz)'
++ local 's=plugins=(git%sz)'
++ local 'e=plugins=(git%sz)'
++ adb shell 'input text '\''plugins=(git%sz)'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
++ sleep 3
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
++ sleep 4
++ t source%s~/.zshrc
++ adb shell input text source%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 06_baseline
++ adb exec-out screencap -p
+++ stat -c%s caps/06_baseline.png
++ log 'cap 06_baseline 31030'
++ echo 'cap 06_baseline 31030'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ t grep%sZSH_THEME%s~/.zshrc
++ adb shell input text grep%sZSH_THEME%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 10_theme_now
++ adb exec-out screencap -p
+++ stat -c%s caps/10_theme_now.png
++ log 'cap 10_theme_now 54378'
++ echo 'cap 10_theme_now 54378'
++ t nano%s~/.zshrc
++ adb shell input text nano%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ ctrlw
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 51
++ sleep 2
++ tq 'ZSH_THEME="cloud"'
++ local 's=ZSH_THEME="cloud"'
++ local 'e=ZSH_THEME="cloud"'
++ adb shell 'input text '\''ZSH_THEME="cloud"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 11_search_theme
++ adb exec-out screencap -p
+++ stat -c%s caps/11_search_theme.png
++ log 'cap 11_search_theme 133671'
++ echo 'cap 11_search_theme 133671'
++ ctrlk
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 39
++ sleep 2
++ sleep 1
++ tq 'ZSH_THEME="agnoster"'
++ local 's=ZSH_THEME="agnoster"'
++ local 'e=ZSH_THEME="agnoster"'
++ adb shell 'input text '\''ZSH_THEME="agnoster"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 12_theme_agnoster_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/12_theme_agnoster_typed.png
++ log 'cap 12_theme_agnoster_typed 135098'
++ echo 'cap 12_theme_agnoster_typed 135098'
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
++ sleep 3
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
++ sleep 4
++ t source%s~/.zshrc
++ adb shell input text source%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 13_agnoster_broken
++ adb exec-out screencap -p
+++ stat -c%s caps/13_agnoster_broken.png
++ log 'cap 13_agnoster_broken 65510'
++ echo 'cap 13_agnoster_broken 65510'
++ t grep%sZSH_THEME%s~/.zshrc
++ adb shell input text grep%sZSH_THEME%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 14_agnoster_line
++ adb exec-out screencap -p
+++ stat -c%s caps/14_agnoster_line.png
++ log 'cap 14_agnoster_line 99952'
++ echo 'cap 14_agnoster_line 99952'
++ t nano%s~/.zshrc
++ adb shell input text nano%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ ctrlw
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 51
++ sleep 2
++ tq 'ZSH_THEME="agnoster"'
++ local 's=ZSH_THEME="agnoster"'
++ local 'e=ZSH_THEME="agnoster"'
++ adb shell 'input text '\''ZSH_THEME="agnoster"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlk
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 39
++ sleep 2
++ sleep 1
++ tq 'ZSH_THEME="af-magic"'
++ local 's=ZSH_THEME="af-magic"'
++ local 'e=ZSH_THEME="af-magic"'
++ adb shell 'input text '\''ZSH_THEME="af-magic"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
++ sleep 3
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
++ sleep 4
++ t source%s~/.zshrc
++ adb shell input text source%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 15_afmagic
++ adb exec-out screencap -p
+++ stat -c%s caps/15_afmagic.png
++ log 'cap 15_afmagic 112067'
++ echo 'cap 15_afmagic 112067'
++ t cd%s~/projects/app
++ adb shell input text cd%s~/projects/app
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 16_afmagic_git
++ adb exec-out screencap -p
+++ stat -c%s caps/16_afmagic_git.png
++ log 'cap 16_afmagic_git 129189'
++ echo 'cap 16_afmagic_git 129189'
++ t cd%s~
++ adb shell input text cd%s~
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t nano%s~/.zshrc
++ adb shell input text nano%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ ctrlw
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 51
++ sleep 2
++ tq 'ZSH_THEME="af-magic"'
++ local 's=ZSH_THEME="af-magic"'
++ local 'e=ZSH_THEME="af-magic"'
++ adb shell 'input text '\''ZSH_THEME="af-magic"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlk
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 39
++ sleep 2
++ sleep 1
++ tq 'ZSH_THEME="cloud"'
++ local 's=ZSH_THEME="cloud"'
++ local 'e=ZSH_THEME="cloud"'
++ adb shell 'input text '\''ZSH_THEME="cloud"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
++ sleep 3
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
++ sleep 4
++ t source%s~/.zshrc
++ adb shell input text source%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 17_theme_reverted
++ adb exec-out screencap -p
+++ stat -c%s caps/17_theme_reverted.png
++ log 'cap 17_theme_reverted 148698'
++ echo 'cap 17_theme_reverted 148698'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ tq 'echo $plugins'
++ local 's=echo $plugins'
++ local 'e=echo $plugins'
++ adb shell 'input text '\''echo $plugins'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 20_plugins_before
++ adb exec-out screencap -p
+++ stat -c%s caps/20_plugins_before.png
++ log 'cap 20_plugins_before 38543'
++ echo 'cap 20_plugins_before 38543'
++ tq l
++ local s=l
++ local e=l
++ adb shell 'input text '\''l'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 21_l_missing
++ adb exec-out screencap -p
+++ stat -c%s caps/21_l_missing.png
++ log 'cap 21_l_missing 110707'
++ echo 'cap 21_l_missing 110707'
++ tq 'type l'
++ local 's=type l'
++ local 'e=type l'
++ adb shell 'input text '\''type l'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 21b_l_type_missing
++ adb exec-out screencap -p
+++ stat -c%s caps/21b_l_type_missing.png
++ log 'cap 21b_l_type_missing 119569'
++ echo 'cap 21b_l_type_missing 119569'
++ t nano%s~/.zshrc
++ adb shell input text nano%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ ctrlw
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 51
++ sleep 2
++ tq 'plugins=(git z)'
++ local 's=plugins=(git z)'
++ local 'e=plugins=(git z)'
++ adb shell 'input text '\''plugins=(git z)'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 22_search_plugins
++ adb exec-out screencap -p
+++ stat -c%s caps/22_search_plugins.png
++ log 'cap 22_search_plugins 128640'
++ echo 'cap 22_search_plugins 128640'
++ ctrlk
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 39
++ sleep 2
++ sleep 1
++ tq 'plugins=(git%sz%sextract)'
++ local 's=plugins=(git%sz%sextract)'
++ local 'e=plugins=(git%sz%sextract)'
++ adb shell 'input text '\''plugins=(git%sz%sextract)'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 23_plugins_extract_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/23_plugins_extract_typed.png
++ log 'cap 23_plugins_extract_typed 130485'
++ echo 'cap 23_plugins_extract_typed 130485'
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
++ sleep 3
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
++ sleep 4
++ t source%s~/.zshrc
++ adb shell input text source%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ tq 'echo $plugins'
++ local 's=echo $plugins'
++ local 'e=echo $plugins'
++ adb shell 'input text '\''echo $plugins'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 24_plugins_after
++ adb exec-out screencap -p
+++ stat -c%s caps/24_plugins_after.png
++ log 'cap 24_plugins_after 144641'
++ echo 'cap 24_plugins_after 144641'
++ t mkdir%s-p%s~/zipsrc
++ adb shell input text mkdir%s-p%s~/zipsrc
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'echo "hello from mr tech" > ~/zipsrc/note.txt'
++ local 's=echo "hello from mr tech" > ~/zipsrc/note.txt'
++ local 'e=echo "hello from mr tech" > ~/zipsrc/note.txt'
++ adb shell 'input text '\''echo "hello from mr tech" > ~/zipsrc/note.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t zip%s-r%sdemo.zip%szipsrc
++ adb shell input text zip%s-r%sdemo.zip%szipsrc
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 25_zip_created
++ adb exec-out screencap -p
+++ stat -c%s caps/25_zip_created.png
++ log 'cap 25_zip_created 160952'
++ echo 'cap 25_zip_created 160952'
++ t ls
++ adb shell input text ls
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t x%sdemo.zip
++ adb shell input text x%sdemo.zip
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 26_extract
++ adb exec-out screencap -p
+++ stat -c%s caps/26_extract.png
++ log 'cap 26_extract 165936'
++ echo 'cap 26_extract 165936'
++ t ls%sdemo
++ adb shell input text ls%sdemo
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 27_extract_ls
++ adb exec-out screencap -p
+++ stat -c%s caps/27_extract_ls.png
++ log 'cap 27_extract_ls 164985'
++ echo 'cap 27_extract_ls 164985'
++ t cat%sdemo/zipsrc/note.txt
++ adb shell input text cat%sdemo/zipsrc/note.txt
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 28_extract_content
++ adb exec-out screencap -p
+++ stat -c%s caps/28_extract_content.png
++ log 'cap 28_extract_content 164421'
++ echo 'cap 28_extract_content 164421'
++ t nano%s~/.zshrc
++ adb shell input text nano%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ ctrlw
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 51
++ sleep 2
++ tq 'plugins=(git z extract)'
++ local 's=plugins=(git z extract)'
++ local 'e=plugins=(git z extract)'
++ adb shell 'input text '\''plugins=(git z extract)'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlk
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 39
++ sleep 2
++ sleep 1
++ tq 'plugins=(git%sz%sextract%scommon-aliases)'
++ local 's=plugins=(git%sz%sextract%scommon-aliases)'
++ local 'e=plugins=(git%sz%sextract%scommon-aliases)'
++ adb shell 'input text '\''plugins=(git%sz%sextract%scommon-aliases)'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ ctrlo
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 43
++ sleep 3
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ ctrlx
++ adb shell input tap 155 1136
++ sleep 1
++ adb shell input keyevent 52
++ sleep 4
++ t source%s~/.zshrc
++ adb shell input text source%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ tq l
++ local s=l
++ local e=l
++ adb shell 'input text '\''l'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 29_l_works
++ adb exec-out screencap -p
+++ stat -c%s caps/29_l_works.png
++ log 'cap 29_l_works 159872'
++ echo 'cap 29_l_works 159872'
++ tq 'type l'
++ local 's=type l'
++ local 'e=type l'
++ adb shell 'input text '\''type l'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 29b_l_type_works
++ adb exec-out screencap -p
+++ stat -c%s caps/29b_l_type_works.png
++ log 'cap 29b_l_type_works 158419'
++ echo 'cap 29b_l_type_works 158419'
++ t alias%sgrep
++ adb shell input text alias%sgrep
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 30_grep_alias
++ adb exec-out screencap -p
+++ stat -c%s caps/30_grep_alias.png
++ log 'cap 30_grep_alias 160870'
++ echo 'cap 30_grep_alias 160870'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ tq 'alias%sreload='\''source%s~/.zshrc'\'''
++ local 's=alias%sreload='\''source%s~/.zshrc'\'''
++ local 'e=alias%sreload='\''\'\'''\''source%s~/.zshrc'\''\'\'''\'''
++ adb shell 'input text '\''alias%sreload='\''\'\'''\''source%s~/.zshrc'\''\'\'''\'''\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 31_alias_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/31_alias_typed.png
++ log 'cap 31_alias_typed 34536'
++ echo 'cap 31_alias_typed 34536'
++ t mkdir%s-p%s~/projects
++ adb shell input text mkdir%s-p%s~/projects
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'alias%sprojects='\''cd%s~/projects'\'''
++ local 's=alias%sprojects='\''cd%s~/projects'\'''
++ local 'e=alias%sprojects='\''\'\'''\''cd%s~/projects'\''\'\'''\'''
++ adb shell 'input text '\''alias%sprojects='\''\'\'''\''cd%s~/projects'\''\'\'''\'''\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 32_alias2_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/32_alias2_typed.png
++ log 'cap 32_alias2_typed 43562'
++ echo 'cap 32_alias2_typed 43562'
++ t projects
++ adb shell input text projects
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 33_alias_run
++ adb exec-out screencap -p
+++ stat -c%s caps/33_alias_run.png
++ log 'cap 33_alias_run 53068'
++ echo 'cap 33_alias_run 53068'
++ t pwd
++ adb shell input text pwd
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 34_alias_pwd
++ adb exec-out screencap -p
+++ stat -c%s caps/34_alias_pwd.png
++ log 'cap 34_alias_pwd 65705'
++ echo 'cap 34_alias_pwd 65705'
++ t cd%s~
++ adb shell input text cd%s~
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'echo "alias projects='\''cd ~/projects'\''" >> ~/.zshrc'
++ local 's=echo "alias projects='\''cd ~/projects'\''" >> ~/.zshrc'
++ local 'e=echo "alias projects='\''\'\'''\''cd ~/projects'\''\'\'''\''" >> ~/.zshrc'
++ adb shell 'input text '\''echo "alias projects='\''\'\'''\''cd ~/projects'\''\'\'''\''" >> ~/.zshrc'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'echo "alias reload='\''source ~/.zshrc'\''" >> ~/.zshrc'
++ local 's=echo "alias reload='\''source ~/.zshrc'\''" >> ~/.zshrc'
++ local 'e=echo "alias reload='\''\'\'''\''source ~/.zshrc'\''\'\'''\''" >> ~/.zshrc'
++ adb shell 'input text '\''echo "alias reload='\''\'\'''\''source ~/.zshrc'\''\'\'''\''" >> ~/.zshrc'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t tail%s-n%s4%s~/.zshrc
++ adb shell input text tail%s-n%s4%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 35_alias_saved
++ adb exec-out screencap -p
+++ stat -c%s caps/35_alias_saved.png
++ log 'cap 35_alias_saved 109703'
++ echo 'cap 35_alias_saved 109703'
++ t source%s~/.zshrc
++ adb shell input text source%s~/.zshrc
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ tq 'alias | head -12'
++ local 's=alias | head -12'
++ local 'e=alias | head -12'
++ adb shell 'input text '\''alias | head -12'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 36_alias_list
++ adb exec-out screencap -p
+++ stat -c%s caps/36_alias_list.png
++ log 'cap 36_alias_list 131514'
++ echo 'cap 36_alias_list 131514'
++ tq '\projects'
++ local 's=\projects'
++ local 'e=\projects'
++ adb shell 'input text '\''\projects'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 37_alias_bypass
++ adb exec-out screencap -p
+++ stat -c%s caps/37_alias_bypass.png
++ log 'cap 37_alias_bypass 135799'
++ echo 'cap 37_alias_bypass 135799'
++ t unalias%sprojects
++ adb shell input text unalias%sprojects
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t projects
++ adb shell input text projects
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 38_alias_removed
++ adb exec-out screencap -p
+++ stat -c%s caps/38_alias_removed.png
++ log 'cap 38_alias_removed 136407'
++ echo 'cap 38_alias_removed 136407'
++ tq 'alias | grep cd | head -5'
++ local 's=alias | grep cd | head -5'
++ local 'e=alias | grep cd | head -5'
++ adb shell 'input text '\''alias | grep cd | head -5'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 39_alias_after_unalias
++ adb exec-out screencap -p
+++ stat -c%s caps/39_alias_after_unalias.png
++ log 'cap 39_alias_after_unalias 118283'
++ echo 'cap 39_alias_after_unalias 118283'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ t exit
++ adb shell input text exit
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ t zsh
++ adb shell input text zsh
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 40_new_session
++ adb exec-out screencap -p
+++ stat -c%s caps/40_new_session.png
++ log 'cap 40_new_session 40489'
++ echo 'cap 40_new_session 40489'
++ tq 'echo $ZSH_THEME'
++ local 's=echo $ZSH_THEME'
++ local 'e=echo $ZSH_THEME'
++ adb shell 'input text '\''echo $ZSH_THEME'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 41_new_theme
++ adb exec-out screencap -p
+++ stat -c%s caps/41_new_theme.png
++ log 'cap 41_new_theme 46603'
++ echo 'cap 41_new_theme 46603'
++ tq 'echo $plugins'
++ local 's=echo $plugins'
++ local 'e=echo $plugins'
++ adb shell 'input text '\''echo $plugins'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 42_new_plugins
++ adb exec-out screencap -p
+++ stat -c%s caps/42_new_plugins.png
++ log 'cap 42_new_plugins 54965'
++ echo 'cap 42_new_plugins 54965'
++ t reload
++ adb shell input text reload
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 43_new_alias
++ adb exec-out screencap -p
+++ stat -c%s caps/43_new_alias.png
++ log 'cap 43_new_alias 58372'
++ echo 'cap 43_new_alias 58372'
++ t cd%s~
++ adb shell input text cd%s~
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t ls%sdemo
++ adb shell input text ls%sdemo
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 44_final
++ adb exec-out screencap -p
+++ stat -c%s caps/44_final.png
++ log 'cap 44_final 65540'
++ echo 'cap 44_final 65540'
+++ ls caps
+++ wc -l
++ log 'done 44 caps'
++ echo 'done 44 caps'
++ echo DONE
+DONE
