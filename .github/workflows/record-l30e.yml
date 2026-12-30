@@ -1,0 +1,152 @@
+name: record-l30e
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3 (F-Droid signed)
+        timeout-minutes: 10
+        run: |
+          set -x
+          for u in \
+            'https://f-droid.org/repo/com.termux_1002.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/com.termux_1002.apk' ; do
+            curl -fL --retry 2 --retry-delay 3 --max-time 240 --connect-timeout 20 -o termux.apk "$u" && break || true
+            echo "retry next mirror"
+          done
+          ls -l termux.apk && sha256sum termux.apk | tee apk.sha256
+
+      - name: Write l30e.sh
+        run: |
+          cat > l30e.sh <<'L30eEOF'
+          #!/usr/bin/env bash
+          # L30 — wget, curl, netcat-openbsd: install checks, real downloads, resume, headers, redirect, POST, local nc sessions, file transfer
+          set -u
+          exec > >(tee -a l30e.log) 2>&1
+          mkdir -p caps
+          : > diag.txt
+          log(){ echo "$*" >> diag.txt; }
+          ADB=adb
+          t(){ $ADB shell input text "$1"; }
+          k(){ $ADB shell input keyevent "$1"; }
+          c(){ $ADB exec-out screencap -p > "caps/$1.png" 2>/dev/null || true; log "cap $1 $(stat -c%s caps/$1.png 2>/dev/null)"; }
+          tq(){ local s="$1"; local e="${s//\'/\'\\\'\'}"; $ADB shell "input text '$e'"; }
+          s(){ tq "$1"; k 66; }
+
+          set -x
+          adb install -r termux.apk
+          adb push setup-termux.sh /data/local/tmp/s.sh && adb shell sh /data/local/tmp/s.sh || true
+          adb shell wm size 720x1280
+          adb shell wm density 360
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell settings put secure show_ime_with_hard_keyboard 0
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+          sleep 25
+          k 66; sleep 4
+          t clear; k 66; sleep 3
+
+          # ---- off-camera: clean package index + termux settings (run-as is not debuggable, so set it from inside) ----
+          s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'; sleep 3
+          s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'; sleep 110
+          s 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'; sleep 150
+          s 'mkdir -p ~/.termux'; sleep 2
+          s 'echo fontsize=24 > ~/.termux/termux.properties'; sleep 2
+          s 'echo "extra-keys = []" >> ~/.termux/termux.properties'; sleep 2
+          s 'termux-reload-settings'; sleep 6
+          adb shell am force-stop com.termux; sleep 3
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1; sleep 14
+          k 66; sleep 4
+          s 'clear'; k 66; sleep 3; c 00_settings
+          t clear; k 66; sleep 3
+
+          # ---- off-camera: install the three tools ----
+          s 'pkg install -y -o Dpkg::Options::=--force-confnew wget curl netcat-openbsd'; sleep 110
+          t clear; k 66; sleep 3
+
+          # ================= ERRORS (real messages) =================
+          s 'wget https://no-such-host.example.invalid/file.txt'; sleep 16; c 01_err_dns
+          t clear; k 66; sleep 2
+          s 'curl http://127.0.0.1:9999'; sleep 8; c 02_err_refused
+          s 'nc 127.0.0.1 9999'; sleep 5; c 03_err_nc_refused
+          t clear; k 66; sleep 2
+          s 'pkg install -y nmap-ncat'; sleep 14; c 04_err_pkgname
+          t clear; k 66; sleep 2
+          s 'curl -I https://packages.termux.dev/apt/termux-main/dists/stable/Release'; sleep 6; c 05_curl_head_file
+          t clear; k 66; sleep 2
+
+          log "done $(ls caps | wc -l) caps"
+          echo DONE
+          L30eEOF
+          wc -l l30e.sh && bash -n l30e.sh && echo SYNTAX_OK
+
+      - name: Termux settings script
+        run: |
+          cat > setup-termux.sh <<'SH'
+          run-as com.termux sh -c 'mkdir -p files/home/.termux && printf "fontsize=24\nextra-keys = []\n" > files/home/.termux/termux.properties && cat files/home/.termux/termux.properties'
+          am force-stop com.termux
+          SH
+          cat setup-termux.sh
+
+      - name: Boot and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: bash $GITHUB_WORKSPACE/l30e.sh
+
+      - name: Diagnostics
+        if: always()
+        run: |
+          tail -120 l30e.log || true
+          cat diag.txt || true
+          ls -l caps 2>/dev/null | head -60 || true
+
+      - name: Upload capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: l30e-caps
+          path: |
+            caps
+            diag.txt
+            l30e.log
+          if-no-files-found: warn
+
+      - name: Publish captures and log into the repo
+        if: always()
+        run: |
+          mkdir -p rec
+          cp l30e.log rec/l30e.log 2>/dev/null || true
+          cp diag.txt rec/l30e-diag.txt 2>/dev/null || true
+          tar czf rec/l30e-caps.tgz caps 2>/dev/null || true
+          ls -l rec | head -20
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/
+          git commit -m "l30 capture $(date -u +%Y%m%d-%H%M%S)" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSH_OK; break; fi
+            echo "push retry $i"; sleep 5
+          done
