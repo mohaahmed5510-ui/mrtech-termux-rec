@@ -1,0 +1,17 @@
+cap 60_nano_ui 83289
+cap 61_nano_typed 89817
+cap 62_nano_edited 90456
+cap 63_nano_search_prompt 94551
+cap 64_nano_found 90599
+cap 65_nano_save_prompt 96618
+cap 66_nano_saved 92659
+cap 67_nano_exit 70168
+cap 68_cat_notes 80237
+cap 69_nano_reopen 92161
+cap 70_nano_typed_extra 93705
+cap 71_nano_alt_u 91466
+cap 72_nano_alt_e 93512
+cap 73_nano_exit_prompt 88366
+cap 74_nano_exit_nosave 83285
+cap 75_cat_after_undo 93400
+done 16 caps

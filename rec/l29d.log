@@ -1,0 +1,248 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb push setup-termux.sh /data/local/tmp/s.sh
+setup-termux.sh: 1 file pushed, 0 skipped. 2.3 MB/s (205 bytes in 0.000s)
++ adb shell sh /data/local/tmp/s.sh
+run-as: package not debuggable: com.termux
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=47ms (0ms mobile, 0ms wifi, 47ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 90
++ tq 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 's=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 'e=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ adb shell 'input text '\''pkg upgrade -y -o Dpkg::Options::=--force-confnew'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 150
++ tq 'rm -f notes.txt'
++ local 's=rm -f notes.txt'
++ local 'e=rm -f notes.txt'
++ adb shell 'input text '\''rm -f notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t nano%snotes.txt
++ adb shell input text nano%snotes.txt
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 60_nano_ui
++ adb exec-out screencap -p
+++ stat -c%s caps/60_nano_ui.png
++ log 'cap 60_nano_ui 83289'
++ echo 'cap 60_nano_ui 83289'
++ t hello%stermux
++ adb shell input text hello%stermux
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ t my%sfirst%sfile
++ adb shell input text my%sfirst%sfile
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ t learning%snano
++ adb shell input text learning%snano
++ sleep 3
++ c 61_nano_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/61_nano_typed.png
++ log 'cap 61_nano_typed 89817'
++ echo 'cap 61_nano_typed 89817'
++ k 19
++ adb shell input keyevent 19
++ sleep 2
++ k 67
++ adb shell input keyevent 67
++ sleep 1
++ k 67
++ adb shell input keyevent 67
++ sleep 1
++ k 67
++ adb shell input keyevent 67
++ sleep 1
++ k 67
++ adb shell input keyevent 67
++ sleep 2
++ t draft
++ adb shell input text draft
++ sleep 3
++ c 62_nano_edited
++ adb exec-out screencap -p
+++ stat -c%s caps/62_nano_edited.png
++ log 'cap 62_nano_edited 90456'
++ echo 'cap 62_nano_edited 90456'
++ ck 51
++ adb shell input keycombination 113 51
++ sleep 3
++ c 63_nano_search_prompt
++ adb exec-out screencap -p
+++ stat -c%s caps/63_nano_search_prompt.png
++ log 'cap 63_nano_search_prompt 94551'
++ echo 'cap 63_nano_search_prompt 94551'
++ t nano
++ adb shell input text nano
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 64_nano_found
++ adb exec-out screencap -p
+++ stat -c%s caps/64_nano_found.png
++ log 'cap 64_nano_found 90599'
++ echo 'cap 64_nano_found 90599'
++ ck 43
++ adb shell input keycombination 113 43
++ sleep 3
++ c 65_nano_save_prompt
++ adb exec-out screencap -p
+++ stat -c%s caps/65_nano_save_prompt.png
++ log 'cap 65_nano_save_prompt 96618'
++ echo 'cap 65_nano_save_prompt 96618'
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 66_nano_saved
++ adb exec-out screencap -p
+++ stat -c%s caps/66_nano_saved.png
++ log 'cap 66_nano_saved 92659'
++ echo 'cap 66_nano_saved 92659'
++ ck 52
++ adb shell input keycombination 113 52
++ sleep 4
++ c 67_nano_exit
++ adb exec-out screencap -p
+++ stat -c%s caps/67_nano_exit.png
++ log 'cap 67_nano_exit 70168'
++ echo 'cap 67_nano_exit 70168'
++ tq 'cat notes.txt'
++ local 's=cat notes.txt'
++ local 'e=cat notes.txt'
++ adb shell 'input text '\''cat notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 68_cat_notes
++ adb exec-out screencap -p
+++ stat -c%s caps/68_cat_notes.png
++ log 'cap 68_cat_notes 80237'
++ echo 'cap 68_cat_notes 80237'
++ t nano%snotes.txt
++ adb shell input text nano%snotes.txt
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 69_nano_reopen
++ adb exec-out screencap -p
+++ stat -c%s caps/69_nano_reopen.png
++ log 'cap 69_nano_reopen 92161'
++ echo 'cap 69_nano_reopen 92161'
++ t X
++ adb shell input text X
++ sleep 2
++ c 70_nano_typed_extra
++ adb exec-out screencap -p
+++ stat -c%s caps/70_nano_typed_extra.png
++ log 'cap 70_nano_typed_extra 93705'
++ echo 'cap 70_nano_typed_extra 93705'
++ ak 49
++ adb shell input keycombination 57 49
++ sleep 3
++ c 71_nano_alt_u
++ adb exec-out screencap -p
+++ stat -c%s caps/71_nano_alt_u.png
++ log 'cap 71_nano_alt_u 91466'
++ echo 'cap 71_nano_alt_u 91466'
++ ak 33
++ adb shell input keycombination 57 33
++ sleep 3
++ c 72_nano_alt_e
++ adb exec-out screencap -p
+++ stat -c%s caps/72_nano_alt_e.png
++ log 'cap 72_nano_alt_e 93512'
++ echo 'cap 72_nano_alt_e 93512'
++ ck 52
++ adb shell input keycombination 113 52
++ sleep 3
++ c 73_nano_exit_prompt
++ adb exec-out screencap -p
+++ stat -c%s caps/73_nano_exit_prompt.png
++ log 'cap 73_nano_exit_prompt 88366'
++ echo 'cap 73_nano_exit_prompt 88366'
++ t n
++ adb shell input text n
++ sleep 3
++ c 74_nano_exit_nosave
++ adb exec-out screencap -p
+++ stat -c%s caps/74_nano_exit_nosave.png
++ log 'cap 74_nano_exit_nosave 83285'
++ echo 'cap 74_nano_exit_nosave 83285'
++ tq 'cat notes.txt'
++ local 's=cat notes.txt'
++ local 'e=cat notes.txt'
++ adb shell 'input text '\''cat notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 75_cat_after_undo
++ adb exec-out screencap -p
+++ stat -c%s caps/75_cat_after_undo.png
++ log 'cap 75_cat_after_undo 93400'
++ echo 'cap 75_cat_after_undo 93400'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
+++ ls caps
+++ wc -l
++ log 'done 16 caps'
++ echo 'done 16 caps'
++ echo DONE
+DONE
