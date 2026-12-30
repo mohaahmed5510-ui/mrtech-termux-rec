@@ -2,7 +2,7 @@
 Performing Streamed Install
 Success
 + adb push setup-termux.sh /data/local/tmp/s.sh
-setup-termux.sh: 1 file pushed, 0 skipped. 1.6 MB/s (205 bytes in 0.000s)
+setup-termux.sh: 1 file pushed, 0 skipped. 2.4 MB/s (205 bytes in 0.000s)
 + adb shell sh /data/local/tmp/s.sh
 run-as: package not debuggable: com.termux
 + adb shell wm size 720x1280
@@ -25,7 +25,7 @@ args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
 data="com.termux"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=95ms (0ms mobile, 0ms wifi, 95ms not connected)
+## Network stats: elapsed time=141ms (0ms mobile, 0ms wifi, 141ms not connected)
 + sleep 25
 + k 66
 + adb shell input keyevent 66
@@ -78,8 +78,8 @@ Events injected: 1
 + c 01_git_missing
 + adb exec-out screencap -p
 ++ stat -c%s caps/01_git_missing.png
-+ log 'cap 01_git_missing 38877'
-+ echo 'cap 01_git_missing 38877'
++ log 'cap 01_git_missing 38939'
++ echo 'cap 01_git_missing 38939'
 + t pkg%sinstall%sgit
 + adb shell input text pkg%sinstall%sgit
 + k 66
@@ -88,28 +88,28 @@ Events injected: 1
 + c 02_install_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/02_install_typed.png
-+ log 'cap 02_install_typed 162138'
-+ echo 'cap 02_install_typed 162138'
++ log 'cap 02_install_typed 152895'
++ echo 'cap 02_install_typed 152895'
 + k 66
 + adb shell input keyevent 66
 + sleep 45
 + c 03_install_running
 + adb exec-out screencap -p
 ++ stat -c%s caps/03_install_running.png
-+ log 'cap 03_install_running 156595'
-+ echo 'cap 03_install_running 156595'
++ log 'cap 03_install_running 91003'
++ echo 'cap 03_install_running 91003'
 + sleep 55
 + c 04_install_more
 + adb exec-out screencap -p
 ++ stat -c%s caps/04_install_more.png
-+ log 'cap 04_install_more 156559'
-+ echo 'cap 04_install_more 156559'
++ log 'cap 04_install_more 91584'
++ echo 'cap 04_install_more 91584'
 + sleep 60
 + c 05_install_done
 + adb exec-out screencap -p
 ++ stat -c%s caps/05_install_done.png
-+ log 'cap 05_install_done 156031'
-+ echo 'cap 05_install_done 156031'
++ log 'cap 05_install_done 91436'
++ echo 'cap 05_install_done 91436'
 + tq 'git --version'
 + local 's=git --version'
 + local 'e=git --version'
@@ -120,8 +120,8 @@ Events injected: 1
 + c 06_git_version
 + adb exec-out screencap -p
 ++ stat -c%s caps/06_git_version.png
-+ log 'cap 06_git_version 152130'
-+ echo 'cap 06_git_version 152130'
++ log 'cap 06_git_version 99075'
++ echo 'cap 06_git_version 99075'
 + tq 'git --version >/dev/null 2>&1 && echo GIT_OK || echo GIT_BROKEN'
 + local 's=git --version >/dev/null 2>&1 && echo GIT_OK || echo GIT_BROKEN'
 + local 'e=git --version >/dev/null 2>&1 && echo GIT_OK || echo GIT_BROKEN'
@@ -132,8 +132,8 @@ Events injected: 1
 + c 07_git_gate
 + adb exec-out screencap -p
 ++ stat -c%s caps/07_git_gate.png
-+ log 'cap 07_git_gate 152382'
-+ echo 'cap 07_git_gate 152382'
++ log 'cap 07_git_gate 103043'
++ echo 'cap 07_git_gate 103043'
 + tq 'if ! git --version >/dev/null 2>&1; then pkg install -y openssl git && pkg upgrade -y; fi'
 + local 's=if ! git --version >/dev/null 2>&1; then pkg install -y openssl git && pkg upgrade -y; fi'
 + local 'e=if ! git --version >/dev/null 2>&1; then pkg install -y openssl git && pkg upgrade -y; fi'
@@ -151,8 +151,8 @@ Events injected: 1
 + c 08_git_fixed
 + adb exec-out screencap -p
 ++ stat -c%s caps/08_git_fixed.png
-+ log 'cap 08_git_fixed 157098'
-+ echo 'cap 08_git_fixed 157098'
++ log 'cap 08_git_fixed 117787'
++ echo 'cap 08_git_fixed 117787'
 + t clear
 + adb shell input text clear
 + k 66
@@ -166,8 +166,8 @@ Events injected: 1
 + c 09_pwd
 + adb exec-out screencap -p
 ++ stat -c%s caps/09_pwd.png
-+ log 'cap 09_pwd 31595'
-+ echo 'cap 09_pwd 31595'
++ log 'cap 09_pwd 31912'
++ echo 'cap 09_pwd 31912'
 + tq 'git clone https://github.com/nvm-sh/nvm.git'
 + local 's=git clone https://github.com/nvm-sh/nvm.git'
 + local 'e=git clone https://github.com/nvm-sh/nvm.git'
@@ -178,20 +178,20 @@ Events injected: 1
 + c 10_clone_typed
 + adb exec-out screencap -p
 ++ stat -c%s caps/10_clone_typed.png
-+ log 'cap 10_clone_typed 48184'
-+ echo 'cap 10_clone_typed 48184'
++ log 'cap 10_clone_typed 241016'
++ echo 'cap 10_clone_typed 241016'
 + sleep 15
 + c 11_clone_running
 + adb exec-out screencap -p
 ++ stat -c%s caps/11_clone_running.png
-+ log 'cap 11_clone_running 48184'
-+ echo 'cap 11_clone_running 48184'
++ log 'cap 11_clone_running 241186'
++ echo 'cap 11_clone_running 241186'
 + sleep 30
 + c 12_clone_done
 + adb exec-out screencap -p
 ++ stat -c%s caps/12_clone_done.png
-+ log 'cap 12_clone_done 48184'
-+ echo 'cap 12_clone_done 48184'
++ log 'cap 12_clone_done 241186'
++ echo 'cap 12_clone_done 241186'
 + t ls
 + adb shell input text ls
 + k 66
@@ -200,8 +200,8 @@ Events injected: 1
 + c 13_ls_home
 + adb exec-out screencap -p
 ++ stat -c%s caps/13_ls_home.png
-+ log 'cap 13_ls_home 49821'
-+ echo 'cap 13_ls_home 49821'
++ log 'cap 13_ls_home 227951'
++ echo 'cap 13_ls_home 227951'
 + t cd%snvm
 + adb shell input text cd%snvm
 + k 66
@@ -215,8 +215,8 @@ Events injected: 1
 + c 14_ls_repo
 + adb exec-out screencap -p
 ++ stat -c%s caps/14_ls_repo.png
-+ log 'cap 14_ls_repo 57373'
-+ echo 'cap 14_ls_repo 57373'
++ log 'cap 14_ls_repo 184553'
++ echo 'cap 14_ls_repo 184553'
 + t clear
 + adb shell input text clear
 + k 66
@@ -230,8 +230,8 @@ Events injected: 1
 + c 15_head_readme
 + adb exec-out screencap -p
 ++ stat -c%s caps/15_head_readme.png
-+ log 'cap 15_head_readme 38785'
-+ echo 'cap 15_head_readme 38785'
++ log 'cap 15_head_readme 145380'
++ echo 'cap 15_head_readme 145380'
 + tq 'grep -n "Git Install" README.md'
 + local 's=grep -n "Git Install" README.md'
 + local 'e=grep -n "Git Install" README.md'
@@ -242,8 +242,8 @@ Events injected: 1
 + c 16_grep_gitinstall
 + adb exec-out screencap -p
 ++ stat -c%s caps/16_grep_gitinstall.png
-+ log 'cap 16_grep_gitinstall 52576'
-+ echo 'cap 16_grep_gitinstall 52576'
++ log 'cap 16_grep_gitinstall 147784'
++ echo 'cap 16_grep_gitinstall 147784'
 + tq 'grep -n -A 8 "Git Install" README.md'
 + local 's=grep -n -A 8 "Git Install" README.md'
 + local 'e=grep -n -A 8 "Git Install" README.md'
@@ -254,8 +254,8 @@ Events injected: 1
 + c 17_gitinstall_section
 + adb exec-out screencap -p
 ++ stat -c%s caps/17_gitinstall_section.png
-+ log 'cap 17_gitinstall_section 64644'
-+ echo 'cap 17_gitinstall_section 64644'
++ log 'cap 17_gitinstall_section 142536'
++ echo 'cap 17_gitinstall_section 142536'
 + t clear
 + adb shell input text clear
 + k 66
@@ -271,8 +271,8 @@ Events injected: 1
 + c 18_source_nvm
 + adb exec-out screencap -p
 ++ stat -c%s caps/18_source_nvm.png
-+ log 'cap 18_source_nvm 33234'
-+ echo 'cap 18_source_nvm 33234'
++ log 'cap 18_source_nvm 29422'
++ echo 'cap 18_source_nvm 29422'
 + tq 'nvm --version'
 + local 's=nvm --version'
 + local 'e=nvm --version'
@@ -283,8 +283,8 @@ Events injected: 1
 + c 19_nvm_version
 + adb exec-out screencap -p
 ++ stat -c%s caps/19_nvm_version.png
-+ log 'cap 19_nvm_version 81847'
-+ echo 'cap 19_nvm_version 81847'
++ log 'cap 19_nvm_version 34381'
++ echo 'cap 19_nvm_version 34381'
 + tq 'nvm ls'
 + local 's=nvm ls'
 + local 'e=nvm ls'
@@ -295,8 +295,8 @@ Events injected: 1
 + c 20_nvm_ls
 + adb exec-out screencap -p
 ++ stat -c%s caps/20_nvm_ls.png
-+ log 'cap 20_nvm_ls 129222'
-+ echo 'cap 20_nvm_ls 129222'
++ log 'cap 20_nvm_ls 52545'
++ echo 'cap 20_nvm_ls 52545'
 + tq 'nvm ls-remote --lts | head -n 5'
 + local 's=nvm ls-remote --lts | head -n 5'
 + local 'e=nvm ls-remote --lts | head -n 5'
@@ -307,8 +307,8 @@ Events injected: 1
 + c 22_nvm_remote
 + adb exec-out screencap -p
 ++ stat -c%s caps/22_nvm_remote.png
-+ log 'cap 22_nvm_remote 154395'
-+ echo 'cap 22_nvm_remote 154395'
++ log 'cap 22_nvm_remote 77508'
++ echo 'cap 22_nvm_remote 77508'
 + tq 'command -v nvm'
 + local 's=command -v nvm'
 + local 'e=command -v nvm'
@@ -319,8 +319,8 @@ Events injected: 1
 + c 21_which_nvm
 + adb exec-out screencap -p
 ++ stat -c%s caps/21_which_nvm.png
-+ log 'cap 21_which_nvm 152322'
-+ echo 'cap 21_which_nvm 152322'
++ log 'cap 21_which_nvm 82306'
++ echo 'cap 21_which_nvm 82306'
 ++ ls caps
 ++ wc -l
 + log 'done 22 caps'
