@@ -1,0 +1,12 @@
+cap 100_vim_empty 33533
+cap 101_vim_normal 36744
+cap 102_vim_o_insert 38284
+cap 103_vim_o_typed 39968
+cap 104_vim_o_done 39042
+cap 105_vim_u_after_o 41675
+cap 106_vim_search_line 41705
+cap 107_vim_search_n1 38110
+cap 108_vim_search_n2 38021
+cap 109_vim_wq 26076
+cap 110_cat_vimtest 34646
+done 11 caps

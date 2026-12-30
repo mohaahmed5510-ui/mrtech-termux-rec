@@ -1,0 +1,212 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb push setup-termux.sh /data/local/tmp/s.sh
+setup-termux.sh: 1 file pushed, 0 skipped. 0.8 MB/s (205 bytes in 0.000s)
++ adb shell sh /data/local/tmp/s.sh
+run-as: package not debuggable: com.termux
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=237ms (0ms mobile, 0ms wifi, 237ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 100
++ tq 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 's=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 'e=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ adb shell 'input text '\''pkg upgrade -y -o Dpkg::Options::=--force-confnew'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 170
++ tq 'pkg install -y vim'
++ local 's=pkg install -y vim'
++ local 'e=pkg install -y vim'
++ adb shell 'input text '\''pkg install -y vim'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ sleep 75
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t vim%svimtest.txt
++ adb shell input text vim%svimtest.txt
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 100_vim_empty
++ adb exec-out screencap -p
+++ stat -c%s caps/100_vim_empty.png
++ log 'cap 100_vim_empty 33533'
++ echo 'cap 100_vim_empty 33533'
++ t i
++ adb shell input text i
++ sleep 4
++ k 29
++ adb shell input keyevent 29
++ sleep 1
++ t lpha%sline
++ adb shell input text lpha%sline
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t beta%sline
++ adb shell input text beta%sline
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t gamma%sline
++ adb shell input text gamma%sline
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ k 111
++ adb shell input keyevent 111
++ sleep 4
++ c 101_vim_normal
++ adb exec-out screencap -p
+++ stat -c%s caps/101_vim_normal.png
++ log 'cap 101_vim_normal 36744'
++ echo 'cap 101_vim_normal 36744'
++ t o
++ adb shell input text o
++ sleep 4
++ c 102_vim_o_insert
++ adb exec-out screencap -p
+++ stat -c%s caps/102_vim_o_insert.png
++ log 'cap 102_vim_o_insert 38284'
++ echo 'cap 102_vim_o_insert 38284'
++ k 30
++ adb shell input keyevent 30
++ sleep 1
++ t elta%sline
++ adb shell input text elta%sline
++ sleep 3
++ c 103_vim_o_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/103_vim_o_typed.png
++ log 'cap 103_vim_o_typed 39968'
++ echo 'cap 103_vim_o_typed 39968'
++ k 111
++ adb shell input keyevent 111
++ sleep 4
++ c 104_vim_o_done
++ adb exec-out screencap -p
+++ stat -c%s caps/104_vim_o_done.png
++ log 'cap 104_vim_o_done 39042'
++ echo 'cap 104_vim_o_done 39042'
++ t u
++ adb shell input text u
++ sleep 4
++ c 105_vim_u_after_o
++ adb exec-out screencap -p
+++ stat -c%s caps/105_vim_u_after_o.png
++ log 'cap 105_vim_u_after_o 41675'
++ echo 'cap 105_vim_u_after_o 41675'
++ t j
++ adb shell input text j
++ sleep 2
++ t /
++ adb shell input text /
++ sleep 2
++ t line
++ adb shell input text line
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 106_vim_search_line
++ adb exec-out screencap -p
+++ stat -c%s caps/106_vim_search_line.png
++ log 'cap 106_vim_search_line 41705'
++ echo 'cap 106_vim_search_line 41705'
++ t n
++ adb shell input text n
++ sleep 3
++ c 107_vim_search_n1
++ adb exec-out screencap -p
+++ stat -c%s caps/107_vim_search_n1.png
++ log 'cap 107_vim_search_n1 38110'
++ echo 'cap 107_vim_search_n1 38110'
++ t n
++ adb shell input text n
++ sleep 3
++ c 108_vim_search_n2
++ adb exec-out screencap -p
+++ stat -c%s caps/108_vim_search_n2.png
++ log 'cap 108_vim_search_n2 38021'
++ echo 'cap 108_vim_search_n2 38021'
++ tq :wq
++ local s=:wq
++ local e=:wq
++ adb shell 'input text '\'':wq'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 109_vim_wq
++ adb exec-out screencap -p
+++ stat -c%s caps/109_vim_wq.png
++ log 'cap 109_vim_wq 26076'
++ echo 'cap 109_vim_wq 26076'
++ tq 'cat vimtest.txt'
++ local 's=cat vimtest.txt'
++ local 'e=cat vimtest.txt'
++ adb shell 'input text '\''cat vimtest.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 110_cat_vimtest
++ adb exec-out screencap -p
+++ stat -c%s caps/110_cat_vimtest.png
++ log 'cap 110_cat_vimtest 34646'
++ echo 'cap 110_cat_vimtest 34646'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
+++ ls caps
+++ wc -l
++ log 'done 11 caps'
++ echo 'done 11 caps'
++ echo DONE
+DONE
