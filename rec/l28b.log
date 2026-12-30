@@ -1,0 +1,329 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb push setup-termux.sh /data/local/tmp/s.sh
+setup-termux.sh: 1 file pushed, 0 skipped. 1.6 MB/s (205 bytes in 0.000s)
++ adb shell sh /data/local/tmp/s.sh
+run-as: package not debuggable: com.termux
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=95ms (0ms mobile, 0ms wifi, 95ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 90
++ tq 'pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 's=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ local 'e=pkg upgrade -y -o Dpkg::Options::=--force-confnew'
++ adb shell 'input text '\''pkg upgrade -y -o Dpkg::Options::=--force-confnew'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 180
++ tq 'pkg install -y openssl'
++ local 's=pkg install -y openssl'
++ local 'e=pkg install -y openssl'
++ adb shell 'input text '\''pkg install -y openssl'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 60
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ tq 'git --version'
++ local 's=git --version'
++ local 'e=git --version'
++ adb shell 'input text '\''git --version'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 01_git_missing
++ adb exec-out screencap -p
+++ stat -c%s caps/01_git_missing.png
++ log 'cap 01_git_missing 38877'
++ echo 'cap 01_git_missing 38877'
++ t pkg%sinstall%sgit
++ adb shell input text pkg%sinstall%sgit
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 02_install_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/02_install_typed.png
++ log 'cap 02_install_typed 162138'
++ echo 'cap 02_install_typed 162138'
++ k 66
++ adb shell input keyevent 66
++ sleep 45
++ c 03_install_running
++ adb exec-out screencap -p
+++ stat -c%s caps/03_install_running.png
++ log 'cap 03_install_running 156595'
++ echo 'cap 03_install_running 156595'
++ sleep 55
++ c 04_install_more
++ adb exec-out screencap -p
+++ stat -c%s caps/04_install_more.png
++ log 'cap 04_install_more 156559'
++ echo 'cap 04_install_more 156559'
++ sleep 60
++ c 05_install_done
++ adb exec-out screencap -p
+++ stat -c%s caps/05_install_done.png
++ log 'cap 05_install_done 156031'
++ echo 'cap 05_install_done 156031'
++ tq 'git --version'
++ local 's=git --version'
++ local 'e=git --version'
++ adb shell 'input text '\''git --version'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 06_git_version
++ adb exec-out screencap -p
+++ stat -c%s caps/06_git_version.png
++ log 'cap 06_git_version 152130'
++ echo 'cap 06_git_version 152130'
++ tq 'git --version >/dev/null 2>&1 && echo GIT_OK || echo GIT_BROKEN'
++ local 's=git --version >/dev/null 2>&1 && echo GIT_OK || echo GIT_BROKEN'
++ local 'e=git --version >/dev/null 2>&1 && echo GIT_OK || echo GIT_BROKEN'
++ adb shell 'input text '\''git --version >/dev/null 2>&1 && echo GIT_OK || echo GIT_BROKEN'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 07_git_gate
++ adb exec-out screencap -p
+++ stat -c%s caps/07_git_gate.png
++ log 'cap 07_git_gate 152382'
++ echo 'cap 07_git_gate 152382'
++ tq 'if ! git --version >/dev/null 2>&1; then pkg install -y openssl git && pkg upgrade -y; fi'
++ local 's=if ! git --version >/dev/null 2>&1; then pkg install -y openssl git && pkg upgrade -y; fi'
++ local 'e=if ! git --version >/dev/null 2>&1; then pkg install -y openssl git && pkg upgrade -y; fi'
++ adb shell 'input text '\''if ! git --version >/dev/null 2>&1; then pkg install -y openssl git && pkg upgrade -y; fi'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 150
++ tq 'git --version'
++ local 's=git --version'
++ local 'e=git --version'
++ adb shell 'input text '\''git --version'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 08_git_fixed
++ adb exec-out screencap -p
+++ stat -c%s caps/08_git_fixed.png
++ log 'cap 08_git_fixed 157098'
++ echo 'cap 08_git_fixed 157098'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t pwd
++ adb shell input text pwd
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 09_pwd
++ adb exec-out screencap -p
+++ stat -c%s caps/09_pwd.png
++ log 'cap 09_pwd 31595'
++ echo 'cap 09_pwd 31595'
++ tq 'git clone https://github.com/nvm-sh/nvm.git'
++ local 's=git clone https://github.com/nvm-sh/nvm.git'
++ local 'e=git clone https://github.com/nvm-sh/nvm.git'
++ adb shell 'input text '\''git clone https://github.com/nvm-sh/nvm.git'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 10_clone_typed
++ adb exec-out screencap -p
+++ stat -c%s caps/10_clone_typed.png
++ log 'cap 10_clone_typed 48184'
++ echo 'cap 10_clone_typed 48184'
++ sleep 15
++ c 11_clone_running
++ adb exec-out screencap -p
+++ stat -c%s caps/11_clone_running.png
++ log 'cap 11_clone_running 48184'
++ echo 'cap 11_clone_running 48184'
++ sleep 30
++ c 12_clone_done
++ adb exec-out screencap -p
+++ stat -c%s caps/12_clone_done.png
++ log 'cap 12_clone_done 48184'
++ echo 'cap 12_clone_done 48184'
++ t ls
++ adb shell input text ls
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 13_ls_home
++ adb exec-out screencap -p
+++ stat -c%s caps/13_ls_home.png
++ log 'cap 13_ls_home 49821'
++ echo 'cap 13_ls_home 49821'
++ t cd%snvm
++ adb shell input text cd%snvm
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ t ls
++ adb shell input text ls
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 14_ls_repo
++ adb exec-out screencap -p
+++ stat -c%s caps/14_ls_repo.png
++ log 'cap 14_ls_repo 57373'
++ echo 'cap 14_ls_repo 57373'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ t head%s-n%s40%sREADME.md
++ adb shell input text head%s-n%s40%sREADME.md
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 15_head_readme
++ adb exec-out screencap -p
+++ stat -c%s caps/15_head_readme.png
++ log 'cap 15_head_readme 38785'
++ echo 'cap 15_head_readme 38785'
++ tq 'grep -n "Git Install" README.md'
++ local 's=grep -n "Git Install" README.md'
++ local 'e=grep -n "Git Install" README.md'
++ adb shell 'input text '\''grep -n "Git Install" README.md'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 16_grep_gitinstall
++ adb exec-out screencap -p
+++ stat -c%s caps/16_grep_gitinstall.png
++ log 'cap 16_grep_gitinstall 52576'
++ echo 'cap 16_grep_gitinstall 52576'
++ tq 'grep -n -A 8 "Git Install" README.md'
++ local 's=grep -n -A 8 "Git Install" README.md'
++ local 'e=grep -n -A 8 "Git Install" README.md'
++ adb shell 'input text '\''grep -n -A 8 "Git Install" README.md'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 17_gitinstall_section
++ adb exec-out screencap -p
+++ stat -c%s caps/17_gitinstall_section.png
++ log 'cap 17_gitinstall_section 64644'
++ echo 'cap 17_gitinstall_section 64644'
++ t clear
++ adb shell input text clear
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ tq '. ./nvm.sh'
++ local 's=. ./nvm.sh'
++ local 'e=. ./nvm.sh'
++ adb shell 'input text '\''. ./nvm.sh'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 18_source_nvm
++ adb exec-out screencap -p
+++ stat -c%s caps/18_source_nvm.png
++ log 'cap 18_source_nvm 33234'
++ echo 'cap 18_source_nvm 33234'
++ tq 'nvm --version'
++ local 's=nvm --version'
++ local 'e=nvm --version'
++ adb shell 'input text '\''nvm --version'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 19_nvm_version
++ adb exec-out screencap -p
+++ stat -c%s caps/19_nvm_version.png
++ log 'cap 19_nvm_version 81847'
++ echo 'cap 19_nvm_version 81847'
++ tq 'nvm ls'
++ local 's=nvm ls'
++ local 'e=nvm ls'
++ adb shell 'input text '\''nvm ls'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 20_nvm_ls
++ adb exec-out screencap -p
+++ stat -c%s caps/20_nvm_ls.png
++ log 'cap 20_nvm_ls 129222'
++ echo 'cap 20_nvm_ls 129222'
++ tq 'nvm ls-remote --lts | head -n 5'
++ local 's=nvm ls-remote --lts | head -n 5'
++ local 'e=nvm ls-remote --lts | head -n 5'
++ adb shell 'input text '\''nvm ls-remote --lts | head -n 5'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 25
++ c 22_nvm_remote
++ adb exec-out screencap -p
+++ stat -c%s caps/22_nvm_remote.png
++ log 'cap 22_nvm_remote 154395'
++ echo 'cap 22_nvm_remote 154395'
++ tq 'command -v nvm'
++ local 's=command -v nvm'
++ local 'e=command -v nvm'
++ adb shell 'input text '\''command -v nvm'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 21_which_nvm
++ adb exec-out screencap -p
+++ stat -c%s caps/21_which_nvm.png
++ log 'cap 21_which_nvm 152322'
++ echo 'cap 21_which_nvm 152322'
+++ ls caps
+++ wc -l
++ log 'done 22 caps'
++ echo 'done 22 caps'
++ echo DONE
+DONE
