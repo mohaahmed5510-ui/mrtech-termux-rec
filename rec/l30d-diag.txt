@@ -1,0 +1,15 @@
+cap 00_settings 13668
+cap 01_panes_clean 25758
+cap 02_listen 37005
+cap 03_connect 54970
+cap 04_send 63699
+cap 05_reply 71368
+cap 06_closed 75813
+cap 07_file_created 89542
+cap 08_file_listen 93508
+cap 09_file_sent 94958
+cap 10_file_verified 114263
+cap 11_tmux_exit 17822
+cap 12_curl_post_short 40345
+cap 13_nc_usage 62924
+done 14 caps
