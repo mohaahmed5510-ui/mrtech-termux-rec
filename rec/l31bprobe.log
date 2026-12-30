@@ -1,0 +1,283 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put secure show_ime_with_hard_keyboard 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=562ms (0ms mobile, 0ms wifi, 562ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ tq 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 110
++ s 'pkg install -y -o Dpkg::Options::=--force-confnew net-tools iproute2 traceroute nmap netcat-openbsd dnsutils whois'
++ tq 'pkg install -y -o Dpkg::Options::=--force-confnew net-tools iproute2 traceroute nmap netcat-openbsd dnsutils whois'
++ local 's=pkg install -y -o Dpkg::Options::=--force-confnew net-tools iproute2 traceroute nmap netcat-openbsd dnsutils whois'
++ local 'e=pkg install -y -o Dpkg::Options::=--force-confnew net-tools iproute2 traceroute nmap netcat-openbsd dnsutils whois'
++ adb shell 'input text '\''pkg install -y -o Dpkg::Options::=--force-confnew net-tools iproute2 traceroute nmap netcat-openbsd dnsutils whois'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 90
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s ifconfig
++ tq ifconfig
++ local s=ifconfig
++ local e=ifconfig
++ adb shell 'input text '\''ifconfig'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 01_ifconfig
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ifconfig 2>&1 | head -22'
++ tq 'ifconfig 2>&1 | head -22'
++ local 's=ifconfig 2>&1 | head -22'
++ local 'e=ifconfig 2>&1 | head -22'
++ adb shell 'input text '\''ifconfig 2>&1 | head -22'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 02_ifconfig_head
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'netstat -rn'
++ tq 'netstat -rn'
++ local 's=netstat -rn'
++ local 'e=netstat -rn'
++ adb shell 'input text '\''netstat -rn'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 03_netstat_rn
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'netstat -i'
++ tq 'netstat -i'
++ local 's=netstat -i'
++ local 'e=netstat -i'
++ adb shell 'input text '\''netstat -i'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 04_netstat_i
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ping -c 3 10.0.2.2'
++ tq 'ping -c 3 10.0.2.2'
++ local 's=ping -c 3 10.0.2.2'
++ local 'e=ping -c 3 10.0.2.2'
++ adb shell 'input text '\''ping -c 3 10.0.2.2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 14
++ c 05_ping_gw
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'traceroute -m 3 10.0.2.2'
++ tq 'traceroute -m 3 10.0.2.2'
++ local 's=traceroute -m 3 10.0.2.2'
++ local 'e=traceroute -m 3 10.0.2.2'
++ adb shell 'input text '\''traceroute -m 3 10.0.2.2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 15
++ c 06_trace_gw
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ip -4 addr 2>&1 | head -6'
++ tq 'ip -4 addr 2>&1 | head -6'
++ local 's=ip -4 addr 2>&1 | head -6'
++ local 'e=ip -4 addr 2>&1 | head -6'
++ adb shell 'input text '\''ip -4 addr 2>&1 | head -6'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 07_ip4
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ip neigh 2>&1 | head -6'
++ tq 'ip neigh 2>&1 | head -6'
++ local 's=ip neigh 2>&1 | head -6'
++ local 'e=ip neigh 2>&1 | head -6'
++ adb shell 'input text '\''ip neigh 2>&1 | head -6'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 08_ip_neigh
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'getprop net.dns1'
++ tq 'getprop net.dns1'
++ local 's=getprop net.dns1'
++ local 'e=getprop net.dns1'
++ adb shell 'input text '\''getprop net.dns1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 09_dns1
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'nmap -sT -p 1-100 127.0.0.1'
++ tq 'nmap -sT -p 1-100 127.0.0.1'
++ local 's=nmap -sT -p 1-100 127.0.0.1'
++ local 'e=nmap -sT -p 1-100 127.0.0.1'
++ adb shell 'input text '\''nmap -sT -p 1-100 127.0.0.1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 25
++ c 10_nmap_range
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'nmap -sT -F 127.0.0.1'
++ tq 'nmap -sT -F 127.0.0.1'
++ local 's=nmap -sT -F 127.0.0.1'
++ local 'e=nmap -sT -F 127.0.0.1'
++ adb shell 'input text '\''nmap -sT -F 127.0.0.1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 25
++ c 11_nmap_fast
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'nmap -sT -p 8080 10.0.2.2'
++ tq 'nmap -sT -p 8080 10.0.2.2'
++ local 's=nmap -sT -p 8080 10.0.2.2'
++ local 'e=nmap -sT -p 8080 10.0.2.2'
++ adb shell 'input text '\''nmap -sT -p 8080 10.0.2.2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 25
++ c 12_nmap_gw
++ adb exec-out screencap -p
++ echo PROBE_DONE
+PROBE_DONE
