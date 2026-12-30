@@ -1,0 +1,207 @@
+name: record-l30
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3 (F-Droid signed)
+        timeout-minutes: 10
+        run: |
+          set -x
+          for u in \
+            'https://f-droid.org/repo/com.termux_1002.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/com.termux_1002.apk' ; do
+            curl -fL --retry 2 --retry-delay 3 --max-time 240 --connect-timeout 20 -o termux.apk "$u" && break || true
+            echo "retry next mirror"
+          done
+          ls -l termux.apk && sha256sum termux.apk | tee apk.sha256
+
+      - name: Write l30.sh
+        run: |
+          cat > l30.sh <<'L30EOF'
+          #!/usr/bin/env bash
+          # L30 — wget, curl, netcat-openbsd: install checks, real downloads, resume, headers, redirect, POST, local nc sessions, file transfer
+          set -u
+          exec > >(tee -a l30.log) 2>&1
+          mkdir -p caps
+          : > diag.txt
+          log(){ echo "$*" >> diag.txt; }
+          ADB=adb
+          t(){ $ADB shell input text "$1"; }
+          k(){ $ADB shell input keyevent "$1"; }
+          c(){ $ADB exec-out screencap -p > "caps/$1.png" 2>/dev/null || true; log "cap $1 $(stat -c%s caps/$1.png 2>/dev/null)"; }
+          tq(){ local s="$1"; local e="${s//\'/\'\\\'\'}"; $ADB shell "input text '$e'"; }
+          s(){ tq "$1"; k 66; }
+
+          set -x
+          adb install -r termux.apk
+          adb push setup-termux.sh /data/local/tmp/s.sh && adb shell sh /data/local/tmp/s.sh || true
+          adb shell wm size 720x1280
+          adb shell wm density 360
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+          sleep 25
+          k 66; sleep 4
+          t clear; k 66; sleep 3
+
+          # ---- off-camera: clean package index ----
+          s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'; sleep 3
+          s 'for i in 1 2 3; do pkg update -y && break; sleep 20; done'; sleep 110
+          t clear; k 66; sleep 3
+
+          # ================= 1. WGET =================
+          s 'wget --version | head -n 1'; sleep 5; c 01_wget_check
+          t "pkg%sinstall%swget"; k 66; sleep 6; c 02_wget_install
+          sleep 40; c 03_wget_install_done
+          s 'wget --version | head -n 1'; sleep 5; c 04_wget_version
+          t clear; k 66; sleep 2
+          s 'wget https://packages.termux.dev/apt/termux-main/dists/stable/Release'; sleep 10; c 05_wget_download
+          s 'ls -lh Release'; sleep 5; c 06_wget_file
+          s 'wget -O termux-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'; sleep 10; c 07_wget_O
+          s 'ls -lh termux-release.txt'; sleep 5; c 08_wget_O_file
+          s 'timeout 4 wget --limit-rate=200k https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'; sleep 14; c 09_wget_partial
+          s 'ls -lh nmap_7.993-1_x86_64.deb'; sleep 4; c 10_wget_partial_size
+          s 'wget -c https://packages.termux.dev/apt/termux-main/pool/main/n/nmap/nmap_7.993-1_x86_64.deb'; sleep 35; c 11_wget_resume
+          s 'ls -lh nmap_7.993-1_x86_64.deb'; sleep 4; c 12_wget_resume_size
+          t clear; k 66; sleep 2
+
+          # ================= 2. CURL =================
+          s 'curl --version | head -n 1'; sleep 5; c 13_curl_check
+          t "pkg%sinstall%s-y%scurl"; k 66; sleep 6; c 14_curl_install
+          sleep 25; c 15_curl_install_done
+          s 'curl --version | head -n 1'; sleep 5; c 16_curl_version
+          t clear; k 66; sleep 2
+          s 'curl https://example.com'; sleep 8; c 17_curl_body
+          s 'curl -I https://example.com'; sleep 6; c 18_curl_headers
+          s 'curl -O https://packages.termux.dev/apt/termux-main/dists/stable/Release'; sleep 10; c 19_curl_O
+          s 'curl -o my-release.txt https://packages.termux.dev/apt/termux-main/dists/stable/Release'; sleep 10; c 20_curl_o
+          s 'ls -lh Release my-release.txt'; sleep 4; c 21_curl_files
+          s 'curl -I http://github.com'; sleep 8; c 22_curl_redirect
+          s 'curl -IL http://github.com'; sleep 10; c 23_curl_follow
+          tq 'curl -sS https://httpbingo.org/post -d "name=termux"'; k 66; sleep 10; c 24_curl_post
+          t clear; k 66; sleep 2
+
+          # ================= 3. NETCAT =================
+          s 'pkg search netcat'; sleep 10; c 25_nc_search
+          t "pkg%sinstall%snetcat-openbsd"; k 66; sleep 6; c 26_nc_install
+          sleep 30; c 27_nc_install_done
+          s 'nc -h 2>&1 | head -n 12'; sleep 5; c 28_nc_help
+          s 'command -v nc'; sleep 4; c 29_nc_which
+          t clear; k 66; sleep 2
+
+          # ---- two sessions: tmux ----
+          t "pkg%sinstall%s-y%stmux"; k 66; sleep 6; sleep 40; c 30_tmux_install
+          t clear; k 66; sleep 2
+          s 'tmux new -s l30'; sleep 6; c 31_tmux_one
+          s 'tmux set -g status off'; sleep 2
+          s 'tmux split-window -v'; sleep 3
+          s 'tmux set -g pane-border-status top'; sleep 2
+          s 'tmux select-pane -t l30:0.0 -T SESSION-1'; sleep 2
+          s 'tmux select-pane -t l30:0.1 -T SESSION-2'; sleep 2
+          s 'clear'; sleep 2; c 32_tmux_split
+
+          # listener in pane 0, client in pane 1
+          s "tmux send-keys -t l30:0.0 'nc -l 127.0.0.1 8080' Enter"; sleep 4; c 33_nc_listen
+          s "tmux send-keys -t l30:0.1 'nc -v 127.0.0.1 8080' Enter"; sleep 6; c 34_nc_connect
+          s "tmux send-keys -t l30:0.1 'hello from session 2' Enter"; sleep 4; c 35_nc_send
+          s "tmux send-keys -t l30:0.0 'hello back from session 1' Enter"; sleep 4; c 36_nc_reply
+          s "tmux send-keys -t l30:0.0 C-c"; sleep 3; c 37_nc_end
+
+          # file transfer
+          s "tmux send-keys -t l30:0.1 'echo termux-netcat-file-ok > msg.txt' Enter"; sleep 2
+          s "tmux send-keys -t l30:0.1 'cat msg.txt' Enter"; sleep 2; c 38_nc_file_created
+          s "tmux send-keys -t l30:0.0 'nc -N -l 127.0.0.1 8081 > received.txt' Enter"; sleep 4; c 39_nc_file_listen
+          s "tmux send-keys -t l30:0.1 'nc -N 127.0.0.1 8081 < msg.txt' Enter"; sleep 6; c 40_nc_file_sent
+          s "tmux send-keys -t l30:0.0 'cat received.txt' Enter"; sleep 2
+          s "tmux send-keys -t l30:0.0 'cmp msg.txt received.txt && echo FILES-IDENTICAL' Enter"; sleep 3; c 41_nc_file_verified
+          s 'tmux kill-session -t l30'; sleep 4; c 42_tmux_exit
+          t clear; k 66; sleep 2
+
+          # ================= 4. ERRORS =================
+          s 'nc -l -p 8080'; sleep 4; c 43_err_nc_p
+          s 'wget https://no-such-host.example.invalid/file.txt'; sleep 14; c 44_err_url
+          s 'curl http://127.0.0.1:9999'; sleep 8; c 45_err_port
+          s 'nc 127.0.0.1 9999'; sleep 5; c 46_err_nc_refused
+          t clear; k 66; sleep 2
+
+          # ================= 5. native session probe =================
+          adb shell input swipe 2 700 600 700 300; sleep 3; c 47_drawer
+          adb shell input tap 200 1180; sleep 4; c 48_after_tap
+          t clear; k 66; sleep 3; c 49_session2
+
+          log "done $(ls caps | wc -l) caps"
+          echo DONE
+          L30EOF
+          wc -l l30.sh && bash -n l30.sh && echo SYNTAX_OK
+
+      - name: Termux settings script
+        run: |
+          cat > setup-termux.sh <<'SH'
+          run-as com.termux sh -c 'mkdir -p files/home/.termux && printf "fontsize=24\nextra-keys = []\n" > files/home/.termux/termux.properties && cat files/home/.termux/termux.properties'
+          am force-stop com.termux
+          SH
+          cat setup-termux.sh
+
+      - name: Boot and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: bash $GITHUB_WORKSPACE/l30.sh
+
+      - name: Diagnostics
+        if: always()
+        run: |
+          tail -120 l30.log || true
+          cat diag.txt || true
+          ls -l caps 2>/dev/null | head -60 || true
+
+      - name: Upload capture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: l30-caps
+          path: |
+            caps
+            diag.txt
+            l30.log
+          if-no-files-found: warn
+
+      - name: Publish captures and log into the repo
+        if: always()
+        run: |
+          mkdir -p rec
+          cp l30.log rec/l30.log 2>/dev/null || true
+          cp diag.txt rec/l30-diag.txt 2>/dev/null || true
+          tar czf rec/l30-caps.tgz caps 2>/dev/null || true
+          ls -l rec | head -20
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/
+          git commit -m "l30 capture $(date -u +%Y%m%d-%H%M%S)" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSH_OK; break; fi
+            echo "push retry $i"; sleep 5
+          done
