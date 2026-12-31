@@ -1,0 +1,567 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put secure show_ime_with_hard_keyboard 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=166ms (0ms mobile, 0ms wifi, 166ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ tq 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 110
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'command -v find; command -v grep'
++ tq 'command -v find; command -v grep'
++ local 's=command -v find; command -v grep'
++ local 'e=command -v find; command -v grep'
++ adb shell 'input text '\''command -v find; command -v grep'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 01_which
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find --version | head -n 1'
++ tq 'find --version | head -n 1'
++ local 's=find --version | head -n 1'
++ local 'e=find --version | head -n 1'
++ adb shell 'input text '\''find --version | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 02_find_ver
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep --version | head -n 1'
++ tq 'grep --version | head -n 1'
++ local 's=grep --version | head -n 1'
++ local 'e=grep --version | head -n 1'
++ adb shell 'input text '\''grep --version | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 03_grep_ver
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'mkdir -p searchlab/docs searchlab/projects/termux searchlab/logs'
++ tq 'mkdir -p searchlab/docs searchlab/projects/termux searchlab/logs'
++ local 's=mkdir -p searchlab/docs searchlab/projects/termux searchlab/logs'
++ local 'e=mkdir -p searchlab/docs searchlab/projects/termux searchlab/logs'
++ adb shell 'input text '\''mkdir -p searchlab/docs searchlab/projects/termux searchlab/logs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'echo '\''Termux search demo'\'' > searchlab/notes.txt'
++ tq 'echo '\''Termux search demo'\'' > searchlab/notes.txt'
++ local 's=echo '\''Termux search demo'\'' > searchlab/notes.txt'
++ local 'e=echo '\''\'\'''\''Termux search demo'\''\'\'''\'' > searchlab/notes.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''Termux search demo'\''\'\'''\'' > searchlab/notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''termux is a terminal emulator'\'' >> searchlab/notes.txt'
++ tq 'echo '\''termux is a terminal emulator'\'' >> searchlab/notes.txt'
++ local 's=echo '\''termux is a terminal emulator'\'' >> searchlab/notes.txt'
++ local 'e=echo '\''\'\'''\''termux is a terminal emulator'\''\'\'''\'' >> searchlab/notes.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''termux is a terminal emulator'\''\'\'''\'' >> searchlab/notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''This line has no match'\'' >> searchlab/notes.txt'
++ tq 'echo '\''This line has no match'\'' >> searchlab/notes.txt'
++ local 's=echo '\''This line has no match'\'' >> searchlab/notes.txt'
++ local 'e=echo '\''\'\'''\''This line has no match'\''\'\'''\'' >> searchlab/notes.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''This line has no match'\''\'\'''\'' >> searchlab/notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''Search inside files with grep'\'' >> searchlab/notes.txt'
++ tq 'echo '\''Search inside files with grep'\'' >> searchlab/notes.txt'
++ local 's=echo '\''Search inside files with grep'\'' >> searchlab/notes.txt'
++ local 'e=echo '\''\'\'''\''Search inside files with grep'\''\'\'''\'' >> searchlab/notes.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''Search inside files with grep'\''\'\'''\'' >> searchlab/notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''Guide for Termux users'\'' > searchlab/docs/termux-guide.txt'
++ tq 'echo '\''Guide for Termux users'\'' > searchlab/docs/termux-guide.txt'
++ local 's=echo '\''Guide for Termux users'\'' > searchlab/docs/termux-guide.txt'
++ local 'e=echo '\''\'\'''\''Guide for Termux users'\''\'\'''\'' > searchlab/docs/termux-guide.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''Guide for Termux users'\''\'\'''\'' > searchlab/docs/termux-guide.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''Run pkg update first'\'' >> searchlab/docs/termux-guide.txt'
++ tq 'echo '\''Run pkg update first'\'' >> searchlab/docs/termux-guide.txt'
++ local 's=echo '\''Run pkg update first'\'' >> searchlab/docs/termux-guide.txt'
++ local 'e=echo '\''\'\'''\''Run pkg update first'\''\'\'''\'' >> searchlab/docs/termux-guide.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''Run pkg update first'\''\'\'''\'' >> searchlab/docs/termux-guide.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''nothing relevant here'\'' > searchlab/docs/old-list.txt'
++ tq 'echo '\''nothing relevant here'\'' > searchlab/docs/old-list.txt'
++ local 's=echo '\''nothing relevant here'\'' > searchlab/docs/old-list.txt'
++ local 'e=echo '\''\'\'''\''nothing relevant here'\''\'\'''\'' > searchlab/docs/old-list.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''nothing relevant here'\''\'\'''\'' > searchlab/docs/old-list.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''Setup steps for Termux'\'' > searchlab/projects/termux/setup.md'
++ tq 'echo '\''Setup steps for Termux'\'' > searchlab/projects/termux/setup.md'
++ local 's=echo '\''Setup steps for Termux'\'' > searchlab/projects/termux/setup.md'
++ local 'e=echo '\''\'\'''\''Setup steps for Termux'\''\'\'''\'' > searchlab/projects/termux/setup.md'
++ adb shell 'input text '\''echo '\''\'\'''\''Setup steps for Termux'\''\'\'''\'' > searchlab/projects/termux/setup.md'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''Install from F-Droid'\'' >> searchlab/projects/termux/setup.md'
++ tq 'echo '\''Install from F-Droid'\'' >> searchlab/projects/termux/setup.md'
++ local 's=echo '\''Install from F-Droid'\'' >> searchlab/projects/termux/setup.md'
++ local 'e=echo '\''\'\'''\''Install from F-Droid'\''\'\'''\'' >> searchlab/projects/termux/setup.md'
++ adb shell 'input text '\''echo '\''\'\'''\''Install from F-Droid'\''\'\'''\'' >> searchlab/projects/termux/setup.md'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''start ok'\'' > searchlab/logs/app.log'
++ tq 'echo '\''start ok'\'' > searchlab/logs/app.log'
++ local 's=echo '\''start ok'\'' > searchlab/logs/app.log'
++ local 'e=echo '\''\'\'''\''start ok'\''\'\'''\'' > searchlab/logs/app.log'
++ adb shell 'input text '\''echo '\''\'\'''\''start ok'\''\'\'''\'' > searchlab/logs/app.log'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''error: Termux path missing'\'' >> searchlab/logs/app.log'
++ tq 'echo '\''error: Termux path missing'\'' >> searchlab/logs/app.log'
++ local 's=echo '\''error: Termux path missing'\'' >> searchlab/logs/app.log'
++ local 'e=echo '\''\'\'''\''error: Termux path missing'\''\'\'''\'' >> searchlab/logs/app.log'
++ adb shell 'input text '\''echo '\''\'\'''\''error: Termux path missing'\''\'\'''\'' >> searchlab/logs/app.log'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''retry ok'\'' >> searchlab/logs/app.log'
++ tq 'echo '\''retry ok'\'' >> searchlab/logs/app.log'
++ local 's=echo '\''retry ok'\'' >> searchlab/logs/app.log'
++ local 'e=echo '\''\'\'''\''retry ok'\''\'\'''\'' >> searchlab/logs/app.log'
++ adb shell 'input text '\''echo '\''\'\'''\''retry ok'\''\'\'''\'' >> searchlab/logs/app.log'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'cd searchlab'
++ tq 'cd searchlab'
++ local 's=cd searchlab'
++ local 'e=cd searchlab'
++ adb shell 'input text '\''cd searchlab'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 04_cd_lab
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find . -type f'
++ tq 'find . -type f'
++ local 's=find . -type f'
++ local 'e=find . -type f'
++ adb shell 'input text '\''find . -type f'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 05_tree_files
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find . -name "termux-guide.txt"'
++ tq 'find . -name "termux-guide.txt"'
++ local 's=find . -name "termux-guide.txt"'
++ local 'e=find . -name "termux-guide.txt"'
++ adb shell 'input text '\''find . -name "termux-guide.txt"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 10_find_name
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find . -type f'
++ tq 'find . -type f'
++ local 's=find . -type f'
++ local 'e=find . -type f'
++ adb shell 'input text '\''find . -type f'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 11_find_type_f
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find . -type d'
++ tq 'find . -type d'
++ local 's=find . -type d'
++ local 'e=find . -type d'
++ adb shell 'input text '\''find . -type d'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 12_find_type_d
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find . -iname "TERMUX*"'
++ tq 'find . -iname "TERMUX*"'
++ local 's=find . -iname "TERMUX*"'
++ local 'e=find . -iname "TERMUX*"'
++ adb shell 'input text '\''find . -iname "TERMUX*"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 13_find_iname
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find . -name "notes.tx"'
++ tq 'find . -name "notes.tx"'
++ local 's=find . -name "notes.tx"'
++ local 'e=find . -name "notes.tx"'
++ adb shell 'input text '\''find . -name "notes.tx"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 14_find_none
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find ./nofolder -name "*.txt"'
++ tq 'find ./nofolder -name "*.txt"'
++ local 's=find ./nofolder -name "*.txt"'
++ local 'e=find ./nofolder -name "*.txt"'
++ adb shell 'input text '\''find ./nofolder -name "*.txt"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 15_find_badpath
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find /data -name "*.db"'
++ tq 'find /data -name "*.db"'
++ local 's=find /data -name "*.db"'
++ local 'e=find /data -name "*.db"'
++ adb shell 'input text '\''find /data -name "*.db"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 12
++ c 16_find_perm
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep "Termux" notes.txt'
++ tq 'grep "Termux" notes.txt'
++ local 's=grep "Termux" notes.txt'
++ local 'e=grep "Termux" notes.txt'
++ adb shell 'input text '\''grep "Termux" notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 20_grep_basic
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep -n "Termux" notes.txt'
++ tq 'grep -n "Termux" notes.txt'
++ local 's=grep -n "Termux" notes.txt'
++ local 'e=grep -n "Termux" notes.txt'
++ adb shell 'input text '\''grep -n "Termux" notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 21_grep_n
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep -i "termux" notes.txt'
++ tq 'grep -i "termux" notes.txt'
++ local 's=grep -i "termux" notes.txt'
++ local 'e=grep -i "termux" notes.txt'
++ adb shell 'input text '\''grep -i "termux" notes.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 22_grep_i
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep -r "Termux" .'
++ tq 'grep -r "Termux" .'
++ local 's=grep -r "Termux" .'
++ local 'e=grep -r "Termux" .'
++ adb shell 'input text '\''grep -r "Termux" .'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 23_grep_r
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep -l "Termux" *.txt'
++ tq 'grep -l "Termux" *.txt'
++ local 's=grep -l "Termux" *.txt'
++ local 'e=grep -l "Termux" *.txt'
++ adb shell 'input text '\''grep -l "Termux" *.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 24_grep_l
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep -r "Python" .'
++ tq 'grep -r "Python" .'
++ local 's=grep -r "Python" .'
++ local 'e=grep -r "Python" .'
++ adb shell 'input text '\''grep -r "Python" .'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 25_grep_none
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep "Termux" missing.txt'
++ tq 'grep "Termux" missing.txt'
++ local 's=grep "Termux" missing.txt'
++ local 'e=grep "Termux" missing.txt'
++ adb shell 'input text '\''grep "Termux" missing.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 26_grep_badfile
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep -rn "Termux" .'
++ tq 'grep -rn "Termux" .'
++ local 's=grep -rn "Termux" .'
++ local 'e=grep -rn "Termux" .'
++ adb shell 'input text '\''grep -rn "Termux" .'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 27_grep_rn
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'find . -type f -name "*.txt"'
++ tq 'find . -type f -name "*.txt"'
++ local 's=find . -type f -name "*.txt"'
++ local 'e=find . -type f -name "*.txt"'
++ adb shell 'input text '\''find . -type f -name "*.txt"'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 28_find_two
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'grep -i "termux" -r .'
++ tq 'grep -i "termux" -r .'
++ local 's=grep -i "termux" -r .'
++ local 'e=grep -i "termux" -r .'
++ adb shell 'input text '\''grep -i "termux" -r .'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 29_grep_ir
++ adb exec-out screencap -p
++ echo PROBE_DONE
+PROBE_DONE
