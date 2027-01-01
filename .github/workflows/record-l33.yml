@@ -66,10 +66,9 @@ jobs:
           clr; s 'zip --version | head -n 2'; sleep 5; c 04_zip_missing
           clr; s 'xz --version'; sleep 5; c 05_xz_missing
           clr; s 'bzip2 --version 2>&1 | head -n 1'; sleep 5; c 06_bz_missing
-          clr; s 'pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'; sleep 75; c 07_install
+          clr; s 'timeout 300 pkg install -y zip 2>&1 | tail -n 15'; sleep 320; c 07_install
+          s 'command -v zip'; sleep 3; c 07b_zip_ok
           clr; s 'zip --version | head -n 2'; sleep 6; c 08_zip_ver
-          clr; s 'xz --version'; sleep 5; c 09_xz_ver
-          clr; s 'bzip2 --version 2>&1 | head -n 1'; sleep 5; c 10_bz_ver
 
           s 'mkdir -p arclab/example_folder/sub'
           s "echo 'Mr Tech archive demo' > arclab/example.txt"
