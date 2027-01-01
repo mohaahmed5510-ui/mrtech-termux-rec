@@ -77,8 +77,8 @@ jobs:
           clr; s 'cd arclab'; sleep 2; c 11_cd
           clr; s 'ls -R'; sleep 6; c 12_tree
 
-          clr; s 'pkg install -y zip > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'; sleep 150; c 07_install
-          clr; s 'tail -n 12 /tmp/i.log'; sleep 6; c 07c_log
+          clr; s 'pkg install -y zip > ~/i.log 2>&1 < /dev/null; echo RC=$?'; sleep 150; c 07_install
+          clr; s 'tail -n 12 ~/i.log'; sleep 6; c 07c_log
           clr; s 'command -v zip'; sleep 5; c 07b_zip_ok
           adb shell am force-stop com.termux; sleep 4
           adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1; sleep 12
@@ -144,8 +144,8 @@ jobs:
         if: always()
         run: |
           mkdir -p rec
-          cp l33caps.log rec/l33caps5.log 2>/dev/null || true
-          tar czf rec/l33caps5.tgz caps 2>/dev/null || true
+          cp l33caps.log rec/l33caps6.log 2>/dev/null || true
+          tar czf rec/l33caps6.tgz caps 2>/dev/null || true
           git config user.name "termux-recorder"
           git config user.email "termux-recorder@users.noreply.github.com"
           git add -A rec/
