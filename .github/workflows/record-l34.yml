@@ -1,0 +1,153 @@
+name: record-l34
+
+on:
+  push:
+    paths:
+      - '.github/workflows/record-l34.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3
+        timeout-minutes: 10
+        run: |
+          for u in \
+            'https://f-droid.org/repo/com.termux_1002.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/com.termux_1002.apk' ; do
+            curl -fL --retry 2 --retry-delay 3 --max-time 240 --connect-timeout 20 -o termux.apk "$u" && break || true
+          done
+          ls -l termux.apk
+
+      - name: Write recording script
+        run: |
+          cat > rec34.sh <<'PEOF'
+          #!/usr/bin/env bash
+          set -u
+          exec > >(tee -a l34caps.log) 2>&1
+          mkdir -p caps
+          k(){ adb shell input keyevent "$1"; }
+          c(){ adb exec-out screencap -p > "caps/$1.png" 2>/dev/null || true; }
+          tq(){ local s="$1"; local e="${s//\'/\'\\\'\'}"; adb shell "input text '$e'"; }
+          s(){ tq "$1"; k 66; }
+          kc(){ adb shell input keycombination "$@" 2>/dev/null || true; }
+          clr(){ s 'clear'; sleep 1; }
+          pid(){ adb shell pgrep "$1" 2>/dev/null | tr -d '\r' | head -n 1; }
+          set -x
+
+          adb install -r termux.apk
+          adb shell wm size 720x1280
+          adb shell wm density 360
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell settings put secure show_ime_with_hard_keyboard 0
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+          sleep 25
+          k 66; sleep 4
+
+          s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'; sleep 3
+          s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'; sleep 110
+
+          # --- availability of every tool the lesson names (block b12)
+          clr; s 'command -v ps top pgrep pkill kill sleep termux-wake-lock'; sleep 7; c 01_probe
+          clr; s 'pkg install -y procps > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'; sleep 90; c 02_install
+          clr; s 'command -v ps top pgrep pkill'; sleep 6; c 03_probe2
+
+          # --- ps: foreground only, with PID / TTY / STAT (b14-b19)
+          clr; s 'ps'; sleep 7; c 10_ps
+          clr; s 'ps -o pid,ppid,stat,tty,cmd | head -n 12'; sleep 7; c 11_ps_cols
+          clr; s 'ps -e | head -n 15'; sleep 7; c 12_ps_e
+          clr; s 'ps -e | wc -l'; sleep 5; c 13_ps_e_count
+
+          # --- top (b23-b27): batch snapshot then the live screen + q
+          clr; s 'top -b -n 1 | head -n 18'; sleep 9; c 20_top_batch
+          clr; s 'top'; sleep 6; c 21_top_live; k 45; sleep 3; c 22_top_quit
+
+          # --- pgrep (b28-b31)
+          clr; s 'pgrep sleep'; sleep 5; c 30_pgrep_none
+
+          # --- background job with & (b32-b44)
+          clr; s 'sleep 300 &'; sleep 6; c 40_bg_start
+          clr; s 'jobs'; sleep 6; c 41_jobs_running
+          clr; s 'pgrep sleep'; sleep 5; c 42_pgrep_sleep
+          clr; s 'ps'; sleep 6; c 43_ps_with_job
+          clr; s 'ls'; sleep 5; c 44_ls_while_bg
+
+          # --- fg brings it back to the foreground, Ctrl+Z stops it, bg resumes (b46-b54)
+          clr; s 'fg %1'; sleep 6; c 50_fg
+          kc 113 54; sleep 4; c 51_ctrl_z
+          k 66; sleep 3
+          clr; s 'jobs'; sleep 6; c 52_jobs_stopped
+          clr; s 'bg %1'; sleep 5; c 53_bg
+          clr; s 'jobs'; sleep 6; c 54_jobs_running_again
+
+          # --- kill with a real PID taken from the device (b55-b62)
+          P=$(pid sleep); echo "PID_FOR_KILL=$P"
+          clr; s "kill $P"; sleep 5; c 60_kill
+          clr; s 'jobs'; sleep 5; c 61_jobs_after_kill
+          clr; s 'pgrep sleep'; sleep 5; c 62_pgrep_after_kill
+          clr; s 'sleep 400 &'; sleep 6; c 63_bg2
+          P2=$(pid sleep); echo "PID_FOR_KILL9=$P2"
+          clr; s "kill -9 $P2"; sleep 5; c 64_kill9
+          clr; s 'jobs'; sleep 5; c 65_jobs_after_kill9
+
+          # --- pkill by name (b63-b65)
+          clr; s 'sleep 500 &'; s 'sleep 600 &'; sleep 6; c 70_two_jobs
+          clr; s 'pgrep sleep'; sleep 5; c 71_two_pids
+          clr; s 'pkill sleep'; sleep 5; c 72_pkill
+          clr; s 'jobs'; sleep 5; c 73_jobs_after_pkill
+
+          # --- Ctrl+C in the foreground (b66-b70)
+          clr; s 'sleep 900'; sleep 4; c 80_fg_sleep
+          kc 113 31; sleep 4; c 81_ctrl_c
+          clr; s 'jobs'; sleep 5; c 82_jobs_after_ctrl_c
+
+          # --- android background limits (b71-b80)
+          clr; s 'termux-wake-lock'; sleep 5; c 90_wakelock
+          clr; s 'termux-wake-lock -u'; sleep 5; c 91_wakelock_off
+          clr; s 'command -v termux-wake-lock'; sleep 5; c 92_wakelock_path
+
+          echo PROBE_DONE
+          PEOF
+          wc -l rec34.sh && bash -n rec34.sh && echo SYNTAX_OK
+
+      - name: Boot and record
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: bash $GITHUB_WORKSPACE/rec34.sh
+
+      - name: Publish caps
+        if: always()
+        run: |
+          mkdir -p rec
+          cp l34caps.log rec/l34caps.log 2>/dev/null || true
+          tar czf rec/l34caps.tgz caps 2>/dev/null || true
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/
+          git commit -m "l34 caps $(date -u +%Y%m%d-%H%M%S)" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSH_OK; break; fi
+            echo "push retry $i"; sleep 5
+          done
