@@ -1,0 +1,154 @@
+name: record-l33c
+
+on:
+  push:
+    paths:
+      - '.github/workflows/record-l33c.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3
+        timeout-minutes: 10
+        run: |
+          for u in \
+            'https://f-droid.org/repo/com.termux_1002.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/com.termux_1002.apk' ; do
+            curl -fL --retry 2 --retry-delay 3 --max-time 240 --connect-timeout 20 -o termux.apk "$u" && break || true
+          done
+          ls -l termux.apk
+
+      - name: Write recording script
+        run: |
+          cat > rec33.sh <<'PEOF'
+          #!/usr/bin/env bash
+          set -u
+          exec > >(tee -a l33caps.log) 2>&1
+          mkdir -p caps
+          k(){ adb shell input keyevent "$1"; }
+          c(){ adb exec-out screencap -p > "caps/$1.png" 2>/dev/null || true; }
+          tq(){ local s="$1"; local e="${s//\'/\'\\\'\'}"; adb shell "input text '$e'"; }
+          s(){ tq "$1"; k 66; }
+          clr(){ s 'clear'; sleep 1; }
+          set -x
+
+          adb install -r termux.apk
+          adb shell wm size 720x1280
+          adb shell wm density 360
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell settings put secure show_ime_with_hard_keyboard 0
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+          sleep 25
+          k 66; sleep 4
+
+          s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'; sleep 3
+          s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'; sleep 110
+
+          clr; s 'command -v tar zip unzip xz bzip2 gzip'; sleep 6; c 01_which
+          clr; s 'tar --version | head -n 1'; sleep 5; c 02_tar_ver
+          clr; s 'unzip -v | head -n 2'; sleep 5; c 03_unzip_ver
+          clr; s 'zip --version | head -n 2'; sleep 5; c 04_zip_missing
+          clr; s 'xz --version'; sleep 5; c 05_xz_missing
+          clr; s 'bzip2 --version 2>&1 | head -n 1'; sleep 5; c 06_bz_missing
+          s 'mkdir -p arclab/example_folder/sub'
+          s "echo 'Mr Tech archive demo' > arclab/example.txt"
+          s "echo 'second line in the file' >> arclab/example.txt"
+          s "echo 'alpha content' > arclab/example_folder/a.txt"
+          s "echo 'beta content' > arclab/example_folder/b.txt"
+          s "echo 'gamma content' > arclab/example_folder/sub/c.txt"
+          sleep 4
+          clr; s 'cd arclab'; sleep 2; c 11_cd
+          clr; s 'ls -R'; sleep 6; c 12_tree
+
+          clr; s 'pkg install -y zip > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'; sleep 150; c 07_install
+          clr; s 'tail -n 12 /tmp/i.log'; sleep 6; c 07c_log
+          clr; s 'command -v zip'; sleep 5; c 07b_zip_ok
+          adb shell am force-stop com.termux; sleep 4
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1; sleep 15
+          k 66; sleep 4
+          clr; s 'cd arclab'; sleep 3; c 09_restart
+          clr; s 'zip --version | head -n 2'; sleep 6; c 08_zip_ver
+
+          clr; s 'zip archive.zip example.txt'; sleep 8; c 20_zip_one
+          clr; s 'zip -r folder.zip example_folder'; sleep 10; c 21_zip_r
+          clr; s 'ls -lh'; sleep 6; c 22_ls_sizes
+
+          clr; s 'tar -cvf archive.tar example_folder'; sleep 9; c 30_tar_cvf
+          clr; s 'tar -czvf archive.tar.gz example_folder'; sleep 9; c 31_tar_czvf
+          clr; s 'tar -cJvf archive.tar.xz example_folder'; sleep 12; c 32_tar_cJvf
+          clr; s 'tar -cjvf archive.tar.bz2 example_folder'; sleep 12; c 33_tar_cjvf
+          clr; s 'ls -lh'; sleep 8; c 34_ls_all
+
+          clr; s 'unzip -l archive.zip'; sleep 7; c 40_unzip_l
+          clr; s 'tar -tf archive.tar'; sleep 7; c 41_tar_tf
+          clr; s 'tar -tzf archive.tar.gz'; sleep 7; c 42_tar_tzf
+          clr; s 'tar -tJf archive.tar.xz'; sleep 7; c 43_tar_tJf
+          clr; s 'tar -tjf archive.tar.bz2'; sleep 7; c 44_tar_tjf
+
+          s 'mkdir out_zip'
+          clr; s 'unzip archive.zip -d out_zip'; sleep 7; c 50_unzip_d
+          s 'mkdir out_tar'
+          clr; s 'tar -xvf archive.tar -C out_tar'; sleep 9; c 51_tar_xvf
+          s 'mkdir out_targz'
+          clr; s 'tar -xzvf archive.tar.gz -C out_targz'; sleep 9; c 52_tar_xzvf
+          s 'mkdir out_tarxz'
+          clr; s 'tar -xJvf archive.tar.xz -C out_tarxz'; sleep 9; c 53_tar_xJvf
+          s 'mkdir out_tarbz2'
+          clr; s 'tar -xjvf archive.tar.bz2 -C out_tarbz2'; sleep 9; c 54_tar_xjvf
+          clr; s 'ls -R out_targz'; sleep 7; c 55_verify_tree
+          clr; s 'cat out_targz/example_folder/sub/c.txt'; sleep 6; c 56_verify_content
+
+          clr; s 'unzip archive.tar'; sleep 7; c 60_unzip_tar
+          clr; s 'tar -xzf archive.zip'; sleep 7; c 61_tar_zip
+          clr; s 'unzip missing.zip'; sleep 7; c 62_missing_zip
+          clr; s 'tar -xvf nofolder.tar'; sleep 7; c 63_missing_tar
+          s 'head -c 40 archive.zip > broken.zip'; sleep 2
+          clr; s 'unzip -l broken.zip'; sleep 7; c 64_broken_zip
+          clr; s 'tar -xvf archive.tar -C /data'; sleep 8; c 65_perm
+
+          echo PROBE_DONE
+          PEOF
+          wc -l rec33.sh && bash -n rec33.sh && echo SYNTAX_OK
+
+      - name: Boot and record
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: bash $GITHUB_WORKSPACE/rec33.sh
+
+      - name: Publish caps
+        if: always()
+        run: |
+          mkdir -p rec
+          cp l33caps.log rec/l33caps3.log 2>/dev/null || true
+          tar czf rec/l33caps3.tgz caps 2>/dev/null || true
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/
+          git commit -m "l33 caps $(date -u +%Y%m%d-%H%M%S)" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSH_OK; break; fi
+            echo "push retry $i"; sleep 5
+          done
