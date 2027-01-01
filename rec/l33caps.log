@@ -1,0 +1,855 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put secure show_ime_with_hard_keyboard 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=460ms (0ms mobile, 0ms wifi, 460ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ tq 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 110
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'command -v tar zip unzip xz bzip2 gzip'
++ tq 'command -v tar zip unzip xz bzip2 gzip'
++ local 's=command -v tar zip unzip xz bzip2 gzip'
++ local 'e=command -v tar zip unzip xz bzip2 gzip'
++ adb shell 'input text '\''command -v tar zip unzip xz bzip2 gzip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 01_which
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar --version | head -n 1'
++ tq 'tar --version | head -n 1'
++ local 's=tar --version | head -n 1'
++ local 'e=tar --version | head -n 1'
++ adb shell 'input text '\''tar --version | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 02_tar_ver
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'unzip -v | head -n 2'
++ tq 'unzip -v | head -n 2'
++ local 's=unzip -v | head -n 2'
++ local 'e=unzip -v | head -n 2'
++ adb shell 'input text '\''unzip -v | head -n 2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 03_unzip_ver
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'zip --version | head -n 2'
++ tq 'zip --version | head -n 2'
++ local 's=zip --version | head -n 2'
++ local 'e=zip --version | head -n 2'
++ adb shell 'input text '\''zip --version | head -n 2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 04_zip_missing
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'xz --version'
++ tq 'xz --version'
++ local 's=xz --version'
++ local 'e=xz --version'
++ adb shell 'input text '\''xz --version'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 05_xz_missing
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'bzip2 --version 2>&1 | head -n 1'
++ tq 'bzip2 --version 2>&1 | head -n 1'
++ local 's=bzip2 --version 2>&1 | head -n 1'
++ local 'e=bzip2 --version 2>&1 | head -n 1'
++ adb shell 'input text '\''bzip2 --version 2>&1 | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 06_bz_missing
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
++ tq 'pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
++ local 's=pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
++ local 'e=pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
++ adb shell 'input text '\''pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 75
++ c 07_install
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'zip --version | head -n 2'
++ tq 'zip --version | head -n 2'
++ local 's=zip --version | head -n 2'
++ local 'e=zip --version | head -n 2'
++ adb shell 'input text '\''zip --version | head -n 2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 08_zip_ver
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'xz --version'
++ tq 'xz --version'
++ local 's=xz --version'
++ local 'e=xz --version'
++ adb shell 'input text '\''xz --version'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 09_xz_ver
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'bzip2 --version 2>&1 | head -n 1'
++ tq 'bzip2 --version 2>&1 | head -n 1'
++ local 's=bzip2 --version 2>&1 | head -n 1'
++ local 'e=bzip2 --version 2>&1 | head -n 1'
++ adb shell 'input text '\''bzip2 --version 2>&1 | head -n 1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 10_bz_ver
++ adb exec-out screencap -p
++ s 'mkdir -p arclab/example_folder/sub'
++ tq 'mkdir -p arclab/example_folder/sub'
++ local 's=mkdir -p arclab/example_folder/sub'
++ local 'e=mkdir -p arclab/example_folder/sub'
++ adb shell 'input text '\''mkdir -p arclab/example_folder/sub'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''Mr Tech archive demo'\'' > arclab/example.txt'
++ tq 'echo '\''Mr Tech archive demo'\'' > arclab/example.txt'
++ local 's=echo '\''Mr Tech archive demo'\'' > arclab/example.txt'
++ local 'e=echo '\''\'\'''\''Mr Tech archive demo'\''\'\'''\'' > arclab/example.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''Mr Tech archive demo'\''\'\'''\'' > arclab/example.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''second line in the file'\'' >> arclab/example.txt'
++ tq 'echo '\''second line in the file'\'' >> arclab/example.txt'
++ local 's=echo '\''second line in the file'\'' >> arclab/example.txt'
++ local 'e=echo '\''\'\'''\''second line in the file'\''\'\'''\'' >> arclab/example.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''second line in the file'\''\'\'''\'' >> arclab/example.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''alpha content'\'' > arclab/example_folder/a.txt'
++ tq 'echo '\''alpha content'\'' > arclab/example_folder/a.txt'
++ local 's=echo '\''alpha content'\'' > arclab/example_folder/a.txt'
++ local 'e=echo '\''\'\'''\''alpha content'\''\'\'''\'' > arclab/example_folder/a.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''alpha content'\''\'\'''\'' > arclab/example_folder/a.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''beta content'\'' > arclab/example_folder/b.txt'
++ tq 'echo '\''beta content'\'' > arclab/example_folder/b.txt'
++ local 's=echo '\''beta content'\'' > arclab/example_folder/b.txt'
++ local 'e=echo '\''\'\'''\''beta content'\''\'\'''\'' > arclab/example_folder/b.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''beta content'\''\'\'''\'' > arclab/example_folder/b.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'echo '\''gamma content'\'' > arclab/example_folder/sub/c.txt'
++ tq 'echo '\''gamma content'\'' > arclab/example_folder/sub/c.txt'
++ local 's=echo '\''gamma content'\'' > arclab/example_folder/sub/c.txt'
++ local 'e=echo '\''\'\'''\''gamma content'\''\'\'''\'' > arclab/example_folder/sub/c.txt'
++ adb shell 'input text '\''echo '\''\'\'''\''gamma content'\''\'\'''\'' > arclab/example_folder/sub/c.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'cd arclab'
++ tq 'cd arclab'
++ local 's=cd arclab'
++ local 'e=cd arclab'
++ adb shell 'input text '\''cd arclab'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ c 11_cd
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ls -R'
++ tq 'ls -R'
++ local 's=ls -R'
++ local 'e=ls -R'
++ adb shell 'input text '\''ls -R'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 12_tree
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'zip archive.zip example.txt'
++ tq 'zip archive.zip example.txt'
++ local 's=zip archive.zip example.txt'
++ local 'e=zip archive.zip example.txt'
++ adb shell 'input text '\''zip archive.zip example.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 20_zip_one
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'zip -r folder.zip example_folder'
++ tq 'zip -r folder.zip example_folder'
++ local 's=zip -r folder.zip example_folder'
++ local 'e=zip -r folder.zip example_folder'
++ adb shell 'input text '\''zip -r folder.zip example_folder'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 10
++ c 21_zip_r
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ls -lh'
++ tq 'ls -lh'
++ local 's=ls -lh'
++ local 'e=ls -lh'
++ adb shell 'input text '\''ls -lh'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 22_ls_sizes
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -cvf archive.tar example_folder'
++ tq 'tar -cvf archive.tar example_folder'
++ local 's=tar -cvf archive.tar example_folder'
++ local 'e=tar -cvf archive.tar example_folder'
++ adb shell 'input text '\''tar -cvf archive.tar example_folder'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 9
++ c 30_tar_cvf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -czvf archive.tar.gz example_folder'
++ tq 'tar -czvf archive.tar.gz example_folder'
++ local 's=tar -czvf archive.tar.gz example_folder'
++ local 'e=tar -czvf archive.tar.gz example_folder'
++ adb shell 'input text '\''tar -czvf archive.tar.gz example_folder'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 9
++ c 31_tar_czvf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -cJvf archive.tar.xz example_folder'
++ tq 'tar -cJvf archive.tar.xz example_folder'
++ local 's=tar -cJvf archive.tar.xz example_folder'
++ local 'e=tar -cJvf archive.tar.xz example_folder'
++ adb shell 'input text '\''tar -cJvf archive.tar.xz example_folder'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 12
++ c 32_tar_cJvf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -cjvf archive.tar.bz2 example_folder'
++ tq 'tar -cjvf archive.tar.bz2 example_folder'
++ local 's=tar -cjvf archive.tar.bz2 example_folder'
++ local 'e=tar -cjvf archive.tar.bz2 example_folder'
++ adb shell 'input text '\''tar -cjvf archive.tar.bz2 example_folder'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 12
++ c 33_tar_cjvf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ls -lh'
++ tq 'ls -lh'
++ local 's=ls -lh'
++ local 'e=ls -lh'
++ adb shell 'input text '\''ls -lh'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 34_ls_all
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'unzip -l archive.zip'
++ tq 'unzip -l archive.zip'
++ local 's=unzip -l archive.zip'
++ local 'e=unzip -l archive.zip'
++ adb shell 'input text '\''unzip -l archive.zip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 40_unzip_l
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -tf archive.tar'
++ tq 'tar -tf archive.tar'
++ local 's=tar -tf archive.tar'
++ local 'e=tar -tf archive.tar'
++ adb shell 'input text '\''tar -tf archive.tar'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 41_tar_tf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -tzf archive.tar.gz'
++ tq 'tar -tzf archive.tar.gz'
++ local 's=tar -tzf archive.tar.gz'
++ local 'e=tar -tzf archive.tar.gz'
++ adb shell 'input text '\''tar -tzf archive.tar.gz'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 42_tar_tzf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -tJf archive.tar.xz'
++ tq 'tar -tJf archive.tar.xz'
++ local 's=tar -tJf archive.tar.xz'
++ local 'e=tar -tJf archive.tar.xz'
++ adb shell 'input text '\''tar -tJf archive.tar.xz'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 43_tar_tJf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -tjf archive.tar.bz2'
++ tq 'tar -tjf archive.tar.bz2'
++ local 's=tar -tjf archive.tar.bz2'
++ local 'e=tar -tjf archive.tar.bz2'
++ adb shell 'input text '\''tar -tjf archive.tar.bz2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 44_tar_tjf
++ adb exec-out screencap -p
++ s 'mkdir out_zip'
++ tq 'mkdir out_zip'
++ local 's=mkdir out_zip'
++ local 'e=mkdir out_zip'
++ adb shell 'input text '\''mkdir out_zip'\'''
++ k 66
++ adb shell input keyevent 66
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'unzip archive.zip -d out_zip'
++ tq 'unzip archive.zip -d out_zip'
++ local 's=unzip archive.zip -d out_zip'
++ local 'e=unzip archive.zip -d out_zip'
++ adb shell 'input text '\''unzip archive.zip -d out_zip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 50_unzip_d
++ adb exec-out screencap -p
++ s 'mkdir out_tar'
++ tq 'mkdir out_tar'
++ local 's=mkdir out_tar'
++ local 'e=mkdir out_tar'
++ adb shell 'input text '\''mkdir out_tar'\'''
++ k 66
++ adb shell input keyevent 66
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -xvf archive.tar -C out_tar'
++ tq 'tar -xvf archive.tar -C out_tar'
++ local 's=tar -xvf archive.tar -C out_tar'
++ local 'e=tar -xvf archive.tar -C out_tar'
++ adb shell 'input text '\''tar -xvf archive.tar -C out_tar'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 9
++ c 51_tar_xvf
++ adb exec-out screencap -p
++ s 'mkdir out_targz'
++ tq 'mkdir out_targz'
++ local 's=mkdir out_targz'
++ local 'e=mkdir out_targz'
++ adb shell 'input text '\''mkdir out_targz'\'''
++ k 66
++ adb shell input keyevent 66
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -xzvf archive.tar.gz -C out_targz'
++ tq 'tar -xzvf archive.tar.gz -C out_targz'
++ local 's=tar -xzvf archive.tar.gz -C out_targz'
++ local 'e=tar -xzvf archive.tar.gz -C out_targz'
++ adb shell 'input text '\''tar -xzvf archive.tar.gz -C out_targz'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 9
++ c 52_tar_xzvf
++ adb exec-out screencap -p
++ s 'mkdir out_tarxz'
++ tq 'mkdir out_tarxz'
++ local 's=mkdir out_tarxz'
++ local 'e=mkdir out_tarxz'
++ adb shell 'input text '\''mkdir out_tarxz'\'''
++ k 66
++ adb shell input keyevent 66
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -xJvf archive.tar.xz -C out_tarxz'
++ tq 'tar -xJvf archive.tar.xz -C out_tarxz'
++ local 's=tar -xJvf archive.tar.xz -C out_tarxz'
++ local 'e=tar -xJvf archive.tar.xz -C out_tarxz'
++ adb shell 'input text '\''tar -xJvf archive.tar.xz -C out_tarxz'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 9
++ c 53_tar_xJvf
++ adb exec-out screencap -p
++ s 'mkdir out_tarbz2'
++ tq 'mkdir out_tarbz2'
++ local 's=mkdir out_tarbz2'
++ local 'e=mkdir out_tarbz2'
++ adb shell 'input text '\''mkdir out_tarbz2'\'''
++ k 66
++ adb shell input keyevent 66
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -xjvf archive.tar.bz2 -C out_tarbz2'
++ tq 'tar -xjvf archive.tar.bz2 -C out_tarbz2'
++ local 's=tar -xjvf archive.tar.bz2 -C out_tarbz2'
++ local 'e=tar -xjvf archive.tar.bz2 -C out_tarbz2'
++ adb shell 'input text '\''tar -xjvf archive.tar.bz2 -C out_tarbz2'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 9
++ c 54_tar_xjvf
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ls -R out_targz'
++ tq 'ls -R out_targz'
++ local 's=ls -R out_targz'
++ local 'e=ls -R out_targz'
++ adb shell 'input text '\''ls -R out_targz'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 55_verify_tree
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'cat out_targz/example_folder/sub/c.txt'
++ tq 'cat out_targz/example_folder/sub/c.txt'
++ local 's=cat out_targz/example_folder/sub/c.txt'
++ local 'e=cat out_targz/example_folder/sub/c.txt'
++ adb shell 'input text '\''cat out_targz/example_folder/sub/c.txt'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 56_verify_content
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'unzip archive.tar'
++ tq 'unzip archive.tar'
++ local 's=unzip archive.tar'
++ local 'e=unzip archive.tar'
++ adb shell 'input text '\''unzip archive.tar'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 60_unzip_tar
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -xzf archive.zip'
++ tq 'tar -xzf archive.zip'
++ local 's=tar -xzf archive.zip'
++ local 'e=tar -xzf archive.zip'
++ adb shell 'input text '\''tar -xzf archive.zip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 61_tar_zip
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'unzip missing.zip'
++ tq 'unzip missing.zip'
++ local 's=unzip missing.zip'
++ local 'e=unzip missing.zip'
++ adb shell 'input text '\''unzip missing.zip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 62_missing_zip
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -xvf nofolder.tar'
++ tq 'tar -xvf nofolder.tar'
++ local 's=tar -xvf nofolder.tar'
++ local 'e=tar -xvf nofolder.tar'
++ adb shell 'input text '\''tar -xvf nofolder.tar'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 63_missing_tar
++ adb exec-out screencap -p
++ s 'head -c 40 archive.zip > broken.zip'
++ tq 'head -c 40 archive.zip > broken.zip'
++ local 's=head -c 40 archive.zip > broken.zip'
++ local 'e=head -c 40 archive.zip > broken.zip'
++ adb shell 'input text '\''head -c 40 archive.zip > broken.zip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 2
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'unzip -l broken.zip'
++ tq 'unzip -l broken.zip'
++ local 's=unzip -l broken.zip'
++ local 'e=unzip -l broken.zip'
++ adb shell 'input text '\''unzip -l broken.zip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 64_broken_zip
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'tar -xvf archive.tar -C /data'
++ tq 'tar -xvf archive.tar -C /data'
++ local 's=tar -xvf archive.tar -C /data'
++ local 'e=tar -xvf archive.tar -C /data'
++ adb shell 'input text '\''tar -xvf archive.tar -C /data'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 65_perm
++ adb exec-out screencap -p
++ echo PROBE_DONE
+PROBE_DONE
