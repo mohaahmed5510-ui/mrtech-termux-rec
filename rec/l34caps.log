@@ -1,0 +1,732 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put secure show_ime_with_hard_keyboard 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=305ms (0ms mobile, 0ms wifi, 305ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ s 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ tq 'echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 's=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ local 'e=echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'
++ adb shell 'input text '\''echo "deb https://packages.termux.dev/apt/termux-main stable main" > $PREFIX/etc/apt/sources.list'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ s 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ tq 'for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 's=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ local 'e=for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'
++ adb shell 'input text '\''for i in 1 2 3; do pkg update -y -o Dpkg::Options::=--force-confnew && break; sleep 20; done'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 110
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'command -v ps top pgrep pkill kill sleep termux-wake-lock'
++ tq 'command -v ps top pgrep pkill kill sleep termux-wake-lock'
++ local 's=command -v ps top pgrep pkill kill sleep termux-wake-lock'
++ local 'e=command -v ps top pgrep pkill kill sleep termux-wake-lock'
++ adb shell 'input text '\''command -v ps top pgrep pkill kill sleep termux-wake-lock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 01_probe
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'pkg install -y procps > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'
++ tq 'pkg install -y procps > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'
++ local 's=pkg install -y procps > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'
++ local 'e=pkg install -y procps > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'
++ adb shell 'input text '\''pkg install -y procps > /tmp/i.log 2>&1 < /dev/null; echo RC=$?'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 90
++ c 02_install
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'command -v ps top pgrep pkill'
++ tq 'command -v ps top pgrep pkill'
++ local 's=command -v ps top pgrep pkill'
++ local 'e=command -v ps top pgrep pkill'
++ adb shell 'input text '\''command -v ps top pgrep pkill'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 03_probe2
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s ps
++ tq ps
++ local s=ps
++ local e=ps
++ adb shell 'input text '\''ps'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 10_ps
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ps -o pid,ppid,stat,tty,cmd | head -n 12'
++ tq 'ps -o pid,ppid,stat,tty,cmd | head -n 12'
++ local 's=ps -o pid,ppid,stat,tty,cmd | head -n 12'
++ local 'e=ps -o pid,ppid,stat,tty,cmd | head -n 12'
++ adb shell 'input text '\''ps -o pid,ppid,stat,tty,cmd | head -n 12'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 11_ps_cols
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ps -e | head -n 15'
++ tq 'ps -e | head -n 15'
++ local 's=ps -e | head -n 15'
++ local 'e=ps -e | head -n 15'
++ adb shell 'input text '\''ps -e | head -n 15'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 7
++ c 12_ps_e
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'ps -e | wc -l'
++ tq 'ps -e | wc -l'
++ local 's=ps -e | wc -l'
++ local 'e=ps -e | wc -l'
++ adb shell 'input text '\''ps -e | wc -l'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 13_ps_e_count
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'top -b -n 1 | head -n 18'
++ tq 'top -b -n 1 | head -n 18'
++ local 's=top -b -n 1 | head -n 18'
++ local 'e=top -b -n 1 | head -n 18'
++ adb shell 'input text '\''top -b -n 1 | head -n 18'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 9
++ c 20_top_batch
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s top
++ tq top
++ local s=top
++ local e=top
++ adb shell 'input text '\''top'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 21_top_live
++ adb exec-out screencap -p
++ k 45
++ adb shell input keyevent 45
++ sleep 3
++ c 22_top_quit
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'pgrep sleep'
++ tq 'pgrep sleep'
++ local 's=pgrep sleep'
++ local 'e=pgrep sleep'
++ adb shell 'input text '\''pgrep sleep'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 30_pgrep_none
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'sleep 300 &'
++ tq 'sleep 300 &'
++ local 's=sleep 300 &'
++ local 'e=sleep 300 &'
++ adb shell 'input text '\''sleep 300 &'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 40_bg_start
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s jobs
++ tq jobs
++ local s=jobs
++ local e=jobs
++ adb shell 'input text '\''jobs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 41_jobs_running
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'pgrep sleep'
++ tq 'pgrep sleep'
++ local 's=pgrep sleep'
++ local 'e=pgrep sleep'
++ adb shell 'input text '\''pgrep sleep'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 42_pgrep_sleep
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s ps
++ tq ps
++ local s=ps
++ local e=ps
++ adb shell 'input text '\''ps'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 43_ps_with_job
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s ls
++ tq ls
++ local s=ls
++ local e=ls
++ adb shell 'input text '\''ls'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 44_ls_while_bg
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'fg %1'
++ tq 'fg %1'
++ local 's=fg %1'
++ local 'e=fg %1'
++ adb shell 'input text '\''fg %1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 50_fg
++ adb exec-out screencap -p
++ kc 113 54
++ adb shell input keycombination 113 54
++ sleep 4
++ c 51_ctrl_z
++ adb exec-out screencap -p
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s jobs
++ tq jobs
++ local s=jobs
++ local e=jobs
++ adb shell 'input text '\''jobs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 52_jobs_stopped
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'bg %1'
++ tq 'bg %1'
++ local 's=bg %1'
++ local 'e=bg %1'
++ adb shell 'input text '\''bg %1'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 53_bg
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s jobs
++ tq jobs
++ local s=jobs
++ local e=jobs
++ adb shell 'input text '\''jobs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 54_jobs_running_again
++ adb exec-out screencap -p
+++ pid sleep
+++ adb shell pgrep sleep
+++ tr -d '\r'
+++ head -n 1
++ P=8383
++ echo PID_FOR_KILL=8383
+PID_FOR_KILL=8383
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'kill 8383'
++ tq 'kill 8383'
++ local 's=kill 8383'
++ local 'e=kill 8383'
++ adb shell 'input text '\''kill 8383'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 60_kill
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s jobs
++ tq jobs
++ local s=jobs
++ local e=jobs
++ adb shell 'input text '\''jobs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 61_jobs_after_kill
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'pgrep sleep'
++ tq 'pgrep sleep'
++ local 's=pgrep sleep'
++ local 'e=pgrep sleep'
++ adb shell 'input text '\''pgrep sleep'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 62_pgrep_after_kill
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'sleep 400 &'
++ tq 'sleep 400 &'
++ local 's=sleep 400 &'
++ local 'e=sleep 400 &'
++ adb shell 'input text '\''sleep 400 &'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 63_bg2
++ adb exec-out screencap -p
+++ pid sleep
+++ adb shell pgrep sleep
+++ tr -d '\r'
+++ head -n 1
++ P2=8817
++ echo PID_FOR_KILL9=8817
+PID_FOR_KILL9=8817
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'kill -9 8817'
++ tq 'kill -9 8817'
++ local 's=kill -9 8817'
++ local 'e=kill -9 8817'
++ adb shell 'input text '\''kill -9 8817'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 64_kill9
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s jobs
++ tq jobs
++ local s=jobs
++ local e=jobs
++ adb shell 'input text '\''jobs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 65_jobs_after_kill9
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'sleep 500 &'
++ tq 'sleep 500 &'
++ local 's=sleep 500 &'
++ local 'e=sleep 500 &'
++ adb shell 'input text '\''sleep 500 &'\'''
++ k 66
++ adb shell input keyevent 66
++ s 'sleep 600 &'
++ tq 'sleep 600 &'
++ local 's=sleep 600 &'
++ local 'e=sleep 600 &'
++ adb shell 'input text '\''sleep 600 &'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 70_two_jobs
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'pgrep sleep'
++ tq 'pgrep sleep'
++ local 's=pgrep sleep'
++ local 'e=pgrep sleep'
++ adb shell 'input text '\''pgrep sleep'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 71_two_pids
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'pkill sleep'
++ tq 'pkill sleep'
++ local 's=pkill sleep'
++ local 'e=pkill sleep'
++ adb shell 'input text '\''pkill sleep'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 72_pkill
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s jobs
++ tq jobs
++ local s=jobs
++ local e=jobs
++ adb shell 'input text '\''jobs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 73_jobs_after_pkill
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'sleep 900'
++ tq 'sleep 900'
++ local 's=sleep 900'
++ local 'e=sleep 900'
++ adb shell 'input text '\''sleep 900'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ c 80_fg_sleep
++ adb exec-out screencap -p
++ kc 113 31
++ adb shell input keycombination 113 31
++ sleep 4
++ c 81_ctrl_c
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s jobs
++ tq jobs
++ local s=jobs
++ local e=jobs
++ adb shell 'input text '\''jobs'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 82_jobs_after_ctrl_c
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s termux-wake-lock
++ tq termux-wake-lock
++ local s=termux-wake-lock
++ local e=termux-wake-lock
++ adb shell 'input text '\''termux-wake-lock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 90_wakelock
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'termux-wake-lock -u'
++ tq 'termux-wake-lock -u'
++ local 's=termux-wake-lock -u'
++ local 'e=termux-wake-lock -u'
++ adb shell 'input text '\''termux-wake-lock -u'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 91_wakelock_off
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'command -v termux-wake-lock'
++ tq 'command -v termux-wake-lock'
++ local 's=command -v termux-wake-lock'
++ local 'e=command -v termux-wake-lock'
++ adb shell 'input text '\''command -v termux-wake-lock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 92_wakelock_path
++ adb exec-out screencap -p
++ echo PROBE_DONE
+PROBE_DONE
