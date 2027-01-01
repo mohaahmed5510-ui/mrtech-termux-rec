@@ -1,0 +1,98 @@
+name: record-l34b
+
+on:
+  push:
+    paths:
+      - '.github/workflows/record-l34b.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch Termux 0.118.3
+        timeout-minutes: 10
+        run: |
+          for u in \
+            'https://f-droid.org/repo/com.termux_1002.apk' \
+            'https://mirrors.tuna.tsinghua.edu.cn/f-droid/repo/com.termux_1002.apk' ; do
+            curl -fL --retry 2 --retry-delay 3 --max-time 240 --connect-timeout 20 -o termux.apk "$u" && break || true
+          done
+          ls -l termux.apk
+
+      - name: Write recording script
+        run: |
+          cat > rec34b.sh <<'PEOF'
+          #!/usr/bin/env bash
+          set -u
+          exec > >(tee -a l34bcaps.log) 2>&1
+          mkdir -p caps
+          k(){ adb shell input keyevent "$1"; }
+          c(){ adb exec-out screencap -p > "caps/$1.png" 2>/dev/null || true; }
+          tq(){ local s="$1"; local e="${s//\'/\'\\\'\'}"; adb shell "input text '$e'"; }
+          s(){ tq "$1"; k 66; }
+          clr(){ s 'clear'; sleep 1; }
+          set -x
+
+          adb install -r termux.apk
+          adb shell wm size 720x1280
+          adb shell wm density 360
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          adb shell settings put secure show_ime_with_hard_keyboard 0
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+          sleep 25
+          k 66; sleep 4
+
+          clr; s 'termux-wake-lock'; sleep 8; c 90_wakelock
+          adb shell input tap 580 850; sleep 4
+          clr; s 'termux-wake-unlock'; sleep 6; c 91_wake_unlock
+          clr; s 'termux-wake-lock -u'; sleep 6; c 92_wake_u
+          clr; s 'command -v termux-wake-lock termux-wake-unlock'; sleep 6; c 93_wake_paths
+          clr; s 'termux-wake-lock'; sleep 5; c 94_wake_on
+          adb shell input tap 580 850; sleep 3
+          clr; s 'termux-wake-unlock'; sleep 5; c 95_wake_off_again
+
+          echo PROBE_DONE
+          PEOF
+          wc -l rec34b.sh && bash -n rec34b.sh && echo SYNTAX_OK
+
+      - name: Boot and record
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none
+          script: bash $GITHUB_WORKSPACE/rec34b.sh
+
+      - name: Publish caps
+        if: always()
+        run: |
+          mkdir -p rec
+          cp l34bcaps.log rec/l34bcaps.log 2>/dev/null || true
+          tar czf rec/l34bcaps.tgz caps 2>/dev/null || true
+          git config user.name "termux-recorder"
+          git config user.email "termux-recorder@users.noreply.github.com"
+          git add -A rec/
+          git commit -m "l34b caps $(date -u +%Y%m%d-%H%M%S)" || true
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main || true
+            if git push origin HEAD:main; then echo PUSH_OK; break; fi
+            echo "push retry $i"; sleep 5
+          done
