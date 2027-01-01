@@ -22,7 +22,7 @@ args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
 data="com.termux"
 data="android.intent.category.LAUNCHER"
 Events injected: 1
-## Network stats: elapsed time=460ms (0ms mobile, 0ms wifi, 460ms not connected)
+## Network stats: elapsed time=113ms (0ms mobile, 0ms wifi, 113ms not connected)
 + sleep 25
 + k 66
 + adb shell input keyevent 66
@@ -166,15 +166,25 @@ Events injected: 1
 + k 66
 + adb shell input keyevent 66
 + sleep 1
-+ s 'pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
-+ tq 'pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
-+ local 's=pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
-+ local 'e=pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'
-+ adb shell 'input text '\''pkg install -y -o Dpkg::Options::=--force-confnew zip xz-utils bzip2'\'''
++ s 'timeout 300 pkg install -y zip 2>&1 | tail -n 15'
++ tq 'timeout 300 pkg install -y zip 2>&1 | tail -n 15'
++ local 's=timeout 300 pkg install -y zip 2>&1 | tail -n 15'
++ local 'e=timeout 300 pkg install -y zip 2>&1 | tail -n 15'
++ adb shell 'input text '\''timeout 300 pkg install -y zip 2>&1 | tail -n 15'\'''
 + k 66
 + adb shell input keyevent 66
-+ sleep 75
++ sleep 320
 + c 07_install
++ adb exec-out screencap -p
++ s 'command -v zip'
++ tq 'command -v zip'
++ local 's=command -v zip'
++ local 'e=command -v zip'
++ adb shell 'input text '\''command -v zip'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 3
++ c 07b_zip_ok
 + adb exec-out screencap -p
 + clr
 + s clear
@@ -194,44 +204,6 @@ Events injected: 1
 + adb shell input keyevent 66
 + sleep 6
 + c 08_zip_ver
-+ adb exec-out screencap -p
-+ clr
-+ s clear
-+ tq clear
-+ local s=clear
-+ local e=clear
-+ adb shell 'input text '\''clear'\'''
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 1
-+ s 'xz --version'
-+ tq 'xz --version'
-+ local 's=xz --version'
-+ local 'e=xz --version'
-+ adb shell 'input text '\''xz --version'\'''
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 5
-+ c 09_xz_ver
-+ adb exec-out screencap -p
-+ clr
-+ s clear
-+ tq clear
-+ local s=clear
-+ local e=clear
-+ adb shell 'input text '\''clear'\'''
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 1
-+ s 'bzip2 --version 2>&1 | head -n 1'
-+ tq 'bzip2 --version 2>&1 | head -n 1'
-+ local 's=bzip2 --version 2>&1 | head -n 1'
-+ local 'e=bzip2 --version 2>&1 | head -n 1'
-+ adb shell 'input text '\''bzip2 --version 2>&1 | head -n 1'\'''
-+ k 66
-+ adb shell input keyevent 66
-+ sleep 5
-+ c 10_bz_ver
 + adb exec-out screencap -p
 + s 'mkdir -p arclab/example_folder/sub'
 + tq 'mkdir -p arclab/example_folder/sub'
