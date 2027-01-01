@@ -1,0 +1,149 @@
++ adb install -r termux.apk
+Performing Streamed Install
+Success
++ adb shell wm size 720x1280
++ adb shell wm density 360
++ adb shell settings put global window_animation_scale 0
++ adb shell settings put global transition_animation_scale 0
++ adb shell settings put global animator_duration_scale 0
++ adb shell settings put secure show_ime_with_hard_keyboard 0
++ adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1
+  bash arg: -p
+  bash arg: com.termux
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.termux, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.termux"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.termux"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=192ms (0ms mobile, 0ms wifi, 192ms not connected)
++ sleep 25
++ k 66
++ adb shell input keyevent 66
++ sleep 4
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s termux-wake-lock
++ tq termux-wake-lock
++ local s=termux-wake-lock
++ local e=termux-wake-lock
++ adb shell 'input text '\''termux-wake-lock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 8
++ c 90_wakelock
++ adb exec-out screencap -p
++ adb shell input tap 580 850
++ sleep 4
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s termux-wake-unlock
++ tq termux-wake-unlock
++ local s=termux-wake-unlock
++ local e=termux-wake-unlock
++ adb shell 'input text '\''termux-wake-unlock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 91_wake_unlock
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'termux-wake-lock -u'
++ tq 'termux-wake-lock -u'
++ local 's=termux-wake-lock -u'
++ local 'e=termux-wake-lock -u'
++ adb shell 'input text '\''termux-wake-lock -u'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 92_wake_u
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s 'command -v termux-wake-lock termux-wake-unlock'
++ tq 'command -v termux-wake-lock termux-wake-unlock'
++ local 's=command -v termux-wake-lock termux-wake-unlock'
++ local 'e=command -v termux-wake-lock termux-wake-unlock'
++ adb shell 'input text '\''command -v termux-wake-lock termux-wake-unlock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 6
++ c 93_wake_paths
++ adb exec-out screencap -p
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s termux-wake-lock
++ tq termux-wake-lock
++ local s=termux-wake-lock
++ local e=termux-wake-lock
++ adb shell 'input text '\''termux-wake-lock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 94_wake_on
++ adb exec-out screencap -p
++ adb shell input tap 580 850
++ sleep 3
++ clr
++ s clear
++ tq clear
++ local s=clear
++ local e=clear
++ adb shell 'input text '\''clear'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 1
++ s termux-wake-unlock
++ tq termux-wake-unlock
++ local s=termux-wake-unlock
++ local e=termux-wake-unlock
++ adb shell 'input text '\''termux-wake-unlock'\'''
++ k 66
++ adb shell input keyevent 66
++ sleep 5
++ c 95_wake_off_again
++ adb exec-out screencap -p
++ echo PROBE_DONE
+PROBE_DONE
