@@ -47,6 +47,7 @@ jobs:
           set -x
 
           adb install -r termux.apk
+          adb shell pm grant com.termux android.permission.POST_NOTIFICATIONS || true
           adb shell wm size 720x1280
           adb shell wm density 360
           adb shell settings put global window_animation_scale 0
@@ -80,7 +81,9 @@ jobs:
           clr; s 'tail -n 12 /tmp/i.log'; sleep 6; c 07c_log
           clr; s 'command -v zip'; sleep 5; c 07b_zip_ok
           adb shell am force-stop com.termux; sleep 4
-          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1; sleep 15
+          adb shell monkey -p com.termux -c android.intent.category.LAUNCHER 1; sleep 12
+          adb shell input tap 360 650; sleep 2
+          adb shell input tap 360 650; sleep 3
           k 66; sleep 4
           clr; s 'cd arclab'; sleep 3; c 09_restart
           clr; s 'zip --version | head -n 2'; sleep 6; c 08_zip_ver
@@ -141,8 +144,8 @@ jobs:
         if: always()
         run: |
           mkdir -p rec
-          cp l33caps.log rec/l33caps4.log 2>/dev/null || true
-          tar czf rec/l33caps4.tgz caps 2>/dev/null || true
+          cp l33caps.log rec/l33caps5.log 2>/dev/null || true
+          tar czf rec/l33caps5.tgz caps 2>/dev/null || true
           git config user.name "termux-recorder"
           git config user.email "termux-recorder@users.noreply.github.com"
           git add -A rec/
